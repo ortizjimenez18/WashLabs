@@ -1,0 +1,29 @@
+@{
+    var actual = Idiomas.Disponibles.FirstOrDefault(idioma => idioma.Codigo == CultureInfo.CurrentUICulture.Name);
+    if (actual.Codigo is null)
+    {
+        actual = Idiomas.Disponibles[0];
+    }
+    var retorno = $"{Context.Request.PathBase.ToUriComponent()}{Context.Request.Path.ToUriComponent()}{Context.Request.QueryString}";
+}
+<details class="nav-dropdown nav-idioma">
+    <summary aria-label="@T["Idioma"]">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="4" ry="9" />
+            <path d="M3 12h18" />
+        </svg>
+        <span lang="@actual.Codigo">@actual.Nombre</span>
+    </summary>
+    <form asp-controller="Idioma" asp-action="Cambiar" method="post" class="nav-dropdown-panel">
+        <input type="hidden" name="retorno" value="@retorno" />
+        @foreach (var idioma in Idiomas.Disponibles)
+        {
+            <button type="submit" name="idioma" value="@idioma.Codigo" lang="@idioma.Codigo"
+                    aria-current="@(idioma.Codigo == actual.Codigo ? "true" : null)">
+                <span class="bandera bandera-@idioma.Bandera" aria-hidden="true"></span>
+                @idioma.Nombre
+            </button>
+        }
+    </form>
+</details>

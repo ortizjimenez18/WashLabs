@@ -30,6 +30,7 @@ internal static class PruebasHttpAutenticadas
         inicio.ArgumentList.Add("--urls"); inicio.ArgumentList.Add("http://127.0.0.1:5291");
         inicio.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
         inicio.Environment["ConnectionStrings__WashLabsDB"] = cadena;
+        inicio.Environment["Recordatorios__Habilitado"] = "false";
         var sinHacienda = Environment.GetEnvironmentVariable("WASHLABS_TEST_HACIENDA_OFFLINE") == "1";
         if (sinHacienda)
         {
@@ -61,6 +62,8 @@ internal static class PruebasHttpAutenticadas
                 if (!disponible) await Task.Delay(500);
             }
             Verificar(disponible, "Servidor HTTP sobre base aislada");
+            if (Environment.GetEnvironmentVariable("WASHLABS_I18N_VISUAL_TESTS") == "1")
+                await PruebasSelectorIdioma.EjecutarAsync(comprobacion.BaseAddress!, Verificar);
             using (var anonimo = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = comprobacion.BaseAddress })
             {
                 foreach (var ruta in new[] { "/Usuarios", "/Usuarios/Detalle/1" })
@@ -84,6 +87,22 @@ internal static class PruebasHttpAutenticadas
                     ["Correo"] = usuario.Correo, ["Clave"] = clave, ["__RequestVerificationToken"] = Token(entrada) }));
                 Verificar(acceso.StatusCode == HttpStatusCode.Redirect && handler.CookieContainer.GetCookies(cliente.BaseAddress!).Cast<Cookie>()
                     .Any(c => c.Name == "WashLabs.Session"), $"Login y cookie del rol {usuario.Rol.Nombre}");
+                const string retornoIdioma = "/Reservas?origen=i18n";
+                var pantalla = await cliente.GetStringAsync(retornoIdioma);
+                foreach (var idioma in new[] { "en-US", "fr-FR", "es-CR" })
+                {
+                    using var cambio = await cliente.PostAsync("/Idioma/Cambiar", new FormUrlEncodedContent(new Dictionary<string, string>
+                    {
+                        ["idioma"] = idioma,
+                        ["retorno"] = retornoIdioma,
+                        ["__RequestVerificationToken"] = Token(pantalla)
+                    }));
+                    Verificar(cambio.StatusCode == HttpStatusCode.Redirect && cambio.Headers.Location?.OriginalString == retornoIdioma,
+                        $"{usuario.Rol.Nombre}: retorno al cambiar a {idioma}");
+                    pantalla = await cliente.GetStringAsync(retornoIdioma);
+                    Verificar(pantalla.Contains($"<html lang=\"{idioma}\">") && pantalla.Contains("/Cuenta/Salir"),
+                        $"{usuario.Rol.Nombre}: conserva la sesión en {idioma}");
+                }
                 foreach (var ruta in new[] { "/Usuarios", "/Usuarios/Detalle/" + usuarios[0].UsuarioId })
                 {
                     using var respuesta = await cliente.GetAsync(ruta);
@@ -187,7 +206,9 @@ internal static class PruebasHttpAutenticadas
                     using var crear = await cliente.PostAsync("/Reservas/Crear", new FormUrlEncodedContent(campos));
                     Verificar(crear.StatusCode == HttpStatusCode.Redirect && crear.Headers.Location!.ToString().Contains("/Reservas/Detalle/"),
                         "HTTP: cliente crea reserva con formulario MVC");
-                    reservaHttp = await db.Citas.Where(c => c.VehiculoId == referencia.VehiculoId && c.Fecha == fecha && c.HoraInicio == new TimeOnly(9, 0))
+                    var idCreado = long.Parse(crear.Headers.Location!.OriginalString.Split('/')[^1]);
+                    reservaHttp = await db.Citas.Where(c => c.CitaId == idCreado && c.VehiculoId == referencia.VehiculoId
+                        && c.Fecha == fecha && c.HoraInicio == new TimeOnly(9, 0))
                         .Select(c => c.CitaId).SingleAsync();
                     proformaHttp = await db.Facturas.Where(f => f.CitaId == reservaHttp && f.TipoDocumento == "PROFORMA").Select(f => f.FacturaId).SingleAsync();
                     Verificar(proformaHttp.HasValue && await db.DetallesFactura.CountAsync(d => d.FacturaId == proformaHttp && d.ServicioId == servicio.ServicioId) == 1,
@@ -223,8 +244,11 @@ internal static class PruebasHttpAutenticadas
                         campos[$"Reserva.Respuestas[{i}].Respuesta"] = "Prueba encargado";
                     }
                     using var crear = await cliente.PostAsync("/Reservas/Crear", new FormUrlEncodedContent(campos));
-                    Verificar(html.Contains("/Reservas/Crear") && crear.StatusCode == HttpStatusCode.Redirect, "HTTP: encargado crea reserva desde su historial");
-                    reservaHttp = await db.Citas.Where(c => c.VehiculoId == referencia.VehiculoId && c.Fecha == referencia.Fecha && c.HoraInicio == hora)
+                    Verificar(html.Contains("/Reservas/Crear") && crear.StatusCode == HttpStatusCode.Redirect
+                        && crear.Headers.Location!.ToString().Contains("/Reservas/Detalle/"), "HTTP: encargado crea reserva desde su historial");
+                    var idCreado = long.Parse(crear.Headers.Location!.OriginalString.Split('/')[^1]);
+                    reservaHttp = await db.Citas.Where(c => c.CitaId == idCreado && c.VehiculoId == referencia.VehiculoId
+                        && c.Fecha == referencia.Fecha && c.HoraInicio == hora)
                         .Select(c => c.CitaId).SingleAsync();
                     proformaHttp = await db.Facturas.Where(f => f.CitaId == reservaHttp).Select(f => f.FacturaId).SingleAsync();
                     var reservaCreada = WebUtility.HtmlDecode(await cliente.GetStringAsync(crear.Headers.Location!.ToString()));
@@ -281,6 +305,9 @@ internal static class PruebasHttpAutenticadas
                     var finalHtml = WebUtility.HtmlDecode(await cliente.GetStringAsync("/Facturacion/Detalle/" + proformaHttp));
                     Verificar(emitida.Total == emitida.DetallesFactura.Sum(l => (l.Subtotal ?? 0) + (l.Impuesto ?? 0))
                         && emitida.Impuesto == emitida.DetallesFactura.Sum(l => l.Impuesto ?? 0), "HTTP: importes e IVA de la factura coinciden con SQL");
+                    if (Environment.GetEnvironmentVariable("WASHLABS_I18N_VISUAL_TESTS") == "1")
+                        await PruebasSelectorIdioma.VerificarFacturaAsync(cliente.BaseAddress!, emitida.FacturaId,
+                            handler.CookieContainer.GetCookies(cliente.BaseAddress!)["WashLabs.Session"]!.Value, Verificar);
                     Verificar(sinHacienda ? emitida.TipoCambioVenta is null && emitida.FechaTipoCambioVenta is null &&
                             finalHtml.Contains("Equivalente en dólares no disponible")
                         : emitida.TipoCambioVenta is > 0 && emitida.FechaTipoCambioVenta.HasValue &&

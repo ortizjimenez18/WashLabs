@@ -1,63 +1,63 @@
 @model WashLabs.Models.DTOs.ReservaDTO
-@{ ViewData["Title"] = $"Reserva #{Model.CitaId}"; var vehiculos = ViewData["Vehiculos"] as IReadOnlyList<WashLabs.Models.DTOs.VehiculoDTO> ?? Array.Empty<WashLabs.Models.DTOs.VehiculoDTO>(); }
+@{ ViewData["Title"] = T["Reserva #{0}", Model.CitaId].Value; var vehiculos = ViewData["Vehiculos"] as IReadOnlyList<WashLabs.Models.DTOs.VehiculoDTO> ?? Array.Empty<WashLabs.Models.DTOs.VehiculoDTO>(); }
 <section class="shell detail-section">
-    <nav class="breadcrumbs" aria-label="Ruta de navegación"><a asp-controller="Home" asp-action="Index">Inicio</a><span>/</span><a asp-action="Index">Reservas</a><span>/</span><span>Reserva #@Model.CitaId</span></nav>
-    <div class="document-heading"><h1>Reserva #@Model.CitaId</h1><partial name="_EstadoReserva" model="Model.Estado" /></div>
-    @if (TempData["Mensaje"] is string mensaje) { <p class="notice" role="status">@mensaje</p> }
+    <nav class="breadcrumbs" aria-label="@T["Ruta de navegación"]"><a asp-controller="Home" asp-action="Index">@T["Inicio"]</a><span>/</span><a asp-action="Index">@T["Reservas"]</a><span>/</span><span>@ViewData["Title"]</span></nav>
+    <div class="document-heading"><h1>@ViewData["Title"]</h1><partial name="_EstadoReserva" model="Model.Estado" /></div>
+    @if (TempData["Mensaje"] is string mensaje) { <p class="notice" role="status">@T[mensaje]</p> }
     <div class="document-panel">
         <div class="document-meta">
-            <div><h2>Horario de la reserva</h2><p><span class="meta-label">Fecha</span> @Model.Fecha.ToString("MM/dd/yyyy")</p><p><span class="meta-label">Horario</span> @Model.HoraInicio.ToString("HH:mm") – @Model.HoraFin.ToString("HH:mm")</p><p><span class="meta-label">Creada el</span> @Model.FechaCreacion.ToString("MM/dd/yyyy HH:mm")</p></div>
-            <div><h2>Sucursal y servicio</h2><p><span class="meta-label">Sucursal</span> @Model.Sucursal</p><p><span class="meta-label">Servicio</span> @Model.Servicio</p></div>
+            <div><h2>@T["Horario de la reserva"]</h2><p><span class="meta-label">@T["Fecha"]</span> @Model.Fecha.ToString("d", CultureInfo.CurrentUICulture)</p><p><span class="meta-label">@T["Horario"]</span> @Model.HoraInicio.ToString("HH:mm") – @Model.HoraFin.ToString("HH:mm")</p><p><span class="meta-label">@T["Creada el"]</span> @Model.FechaCreacion.ToString("g", CultureInfo.CurrentUICulture)</p></div>
+            <div><h2>@T["Sucursal y servicio"]</h2><p><span class="meta-label">@T["Sucursal"]</span> @Model.Sucursal</p><p><span class="meta-label">@T["Servicio"]</span> @Model.Servicio</p></div>
         </div>
-        <h2 class="subheading">Información para el servicio</h2>
-        <p><span class="meta-label">Cliente</span> @Model.Cliente · @Model.CorreoCliente</p>
-        <p><span class="meta-label">Matrícula del vehículo</span> @Model.Matricula</p>
+        <h2 class="subheading">@T["Información para el servicio"]</h2>
+        <p><span class="meta-label">@T["Cliente"]</span> @Model.Cliente · @Model.CorreoCliente</p>
+        <p><span class="meta-label">@T["Matrícula del vehículo"]</span> @Model.Matricula</p>
         @if (Model.TieneCanjeWashPoints)
         {
-            <p class="notice">@(Model.Estado.Nombre switch
+            <p class="notice">@T[Model.Estado.Nombre switch
             {
                 "Completada" => "WashPoints aplicado. La factura incluye el descuento del Wash Express.",
                 "Cancelada" or "No asistió" => "El canje de WashPoints quedó disponible para otra reserva.",
                 _ => "Wash Express reservado con WashPoints. Tu proforma incluye el descuento del 100 % del lavado."
-            })</p>
+            }]</p>
         }
         @if (!Model.TieneCanjeWashPoints && !User.IsInRole("Cliente") && Model.Estado.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada"))
         {
             <form method="post" asp-action="AsignarVehiculo" asp-route-id="@Model.CitaId" class="vehicle-assignment">
-                <div><label for="vehiculoId">Vehículo del cliente</label><select id="vehiculoId" name="vehiculoId" required>@foreach (var vehiculo in vehiculos) { <option value="@vehiculo.VehiculoId" selected="@(vehiculo.Matricula == Model.Matricula)">@vehiculo.Matricula · @vehiculo.Marca @vehiculo.Modelo</option> }</select></div>
-                <button class="button" type="submit">Guardar vehículo</button>
+                <div><label for="vehiculoId">@T["Vehículo del cliente"]</label><select id="vehiculoId" name="vehiculoId" required>@foreach (var vehiculo in vehiculos) { <option value="@vehiculo.VehiculoId" selected="@(vehiculo.Matricula == Model.Matricula)">@vehiculo.Matricula · @vehiculo.Marca @vehiculo.Modelo</option> }</select></div>
+                <button class="button" type="submit">@T["Guardar vehículo"]</button>
             </form>
         }
         <dl class="question-list">
-            @foreach (var respuesta in Model.Respuestas) { <div><dt>@respuesta.Pregunta</dt><dd>@respuesta.Respuesta</dd></div> }
+            @foreach (var respuesta in Model.Respuestas) { <div><dt>@T[respuesta.Pregunta]</dt><dd>@respuesta.Respuesta</dd></div> }
         </dl>
-        @if (Model.Respuestas.Count == 0) { <p class="muted">Esta reserva no tiene respuestas registradas.</p> }
-        @if (!string.IsNullOrWhiteSpace(Model.Observaciones)) { <p><span class="meta-label">Observaciones</span> @Model.Observaciones</p> }
+        @if (Model.Respuestas.Count == 0) { <p class="muted">@T["Esta reserva no tiene respuestas registradas."]</p> }
+        @if (!string.IsNullOrWhiteSpace(Model.Observaciones)) { <p><span class="meta-label">@T["Observaciones"]</span> @Model.Observaciones</p> }
     </div>
     <div class="detail-actions reservation-detail-actions">
-        <a class="button" asp-action="Index">Volver al historial</a>
-        <a class="button" asp-controller="Facturacion" asp-action="Index">Consultar facturación</a>
+        <a class="button" asp-action="Index">@T["Volver al historial"]</a>
+        <a class="button" asp-controller="Facturacion" asp-action="Index">@T["Consultar facturación"]</a>
         @if (Model.FacturaId.HasValue)
         {
-            <a class="text-link" asp-controller="Facturacion" asp-action="Detalle" asp-route-id="@Model.FacturaId">Ver documento #@Model.FacturaId</a>
+            <a class="text-link" asp-controller="Facturacion" asp-action="Detalle" asp-route-id="@Model.FacturaId">@T["Ver documento #{0}", Model.FacturaId]</a>
         }
         @if (User.IsInRole("Cliente") && Model.Estado.Nombre is ("Pendiente" or "Reprogramada")
             && Model.Fecha.ToDateTime(Model.HoraInicio) > WashLabs.Models.DTOs.DisponibilidadReserva.Ahora)
         {
             <form method="post" asp-action="Confirmar" asp-route-id="@Model.CitaId">
-                <button class="button" type="submit">Confirmar cita</button>
+                <button class="button" type="submit">@T["Confirmar cita"]</button>
             </form>
         }
         @if (Model.Estado.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada"))
         {
             <form method="post" asp-action="Cancelar" asp-route-id="@Model.CitaId">
-                <button class="button" type="submit">Cancelar reserva</button>
+                <button class="button" type="submit">@T["Cancelar reserva"]</button>
             </form>
         }
         @if (!User.IsInRole("Cliente") && Model.Estado.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada"))
         {
             <form method="post" asp-action="Completar" asp-route-id="@Model.CitaId">
-                <button class="button" type="submit">Completar servicio</button>
+                <button class="button" type="submit">@T["Completar servicio"]</button>
             </form>
         }
     </div>

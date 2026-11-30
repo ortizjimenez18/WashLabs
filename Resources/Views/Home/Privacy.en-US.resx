@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="La aplicación utiliza datos de clientes, vehículos y servicios para consultar reservas, facturas y lavados acumulados." xml:space="preserve"><value>The application uses customer, vehicle, and service data to show bookings, invoices, and accumulated washes.</value></data>
+  <data name="Los registros identificados como datos de demostración se utilizan para las pruebas del proyecto académico." xml:space="preserve"><value>Records marked as demo data are used to test the academic project.</value></data>
+</root>

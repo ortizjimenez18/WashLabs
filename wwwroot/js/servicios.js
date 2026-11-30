@@ -15,14 +15,14 @@
         name.textContent = file ? file.name : initialName;
         if (!file) return;
         if (!/\.(png|jpe?g|webp)$/i.test(file.name) || !['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || !file.size || file.size > 2 * 1024 * 1024) {
-            input.setCustomValidity('Seleccione un archivo PNG, JPG/JPEG o WEBP válido, de hasta 2 MB.');
+            input.setCustomValidity(washLabsTexto('Seleccione un archivo PNG, JPG/JPEG o WEBP válido, de hasta 2 MB.'));
             input.reportValidity();
             return;
         }
         preview.onload = () => { preview.hidden = false; };
         preview.onerror = () => {
             preview.hidden = true;
-            input.setCustomValidity('No se pudo leer la imagen. Seleccione otro archivo PNG, JPG/JPEG o WEBP.');
+            input.setCustomValidity(washLabsTexto('No se pudo leer la imagen. Seleccione otro archivo PNG, JPG/JPEG o WEBP.'));
             input.reportValidity();
         };
         url = URL.createObjectURL(file);

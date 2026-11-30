@@ -19,9 +19,11 @@ internal static class PruebasHttp
         socket.Start(); var port = ((IPEndPoint)socket.LocalEndpoint).Port; socket.Stop();
         var root = Path.GetFullPath(".");
         var start = new ProcessStartInfo("dotnet") { WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden, RedirectStandardOutput = true, RedirectStandardError = true };
-        start.ArgumentList.Add(Path.Combine(root,"bin","Paula","WashLabs.dll"));
+        start.ArgumentList.Add(Path.GetFullPath(Environment.GetEnvironmentVariable("WASHLABS_PAULA_APP_PATH")
+            ?? Path.Combine(root,"bin","Paula","WashLabs.dll")));
         start.ArgumentList.Add("--urls"); start.ArgumentList.Add($"http://127.0.0.1:{port}");
         start.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
+        start.Environment["Recordatorios__Habilitado"] = "false";
         await using(var db = new WashLabsDbContext(options)) start.Environment["ConnectionStrings__WashLabsDB"] = db.Database.GetConnectionString();
         using var server = Process.Start(start) ?? throw new Exception("No se pudo iniciar WashLabs.");
         var output = server.StandardOutput.ReadToEndAsync(); var errors = server.StandardError.ReadToEndAsync();

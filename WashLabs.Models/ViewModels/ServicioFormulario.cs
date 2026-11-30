@@ -9,7 +9,8 @@ public sealed class ServicioFormulario
     public string Nombre { get; set; } = "";
     [Required(ErrorMessage = "Ingrese la descripción."), StringLength(700, ErrorMessage = "La descripción admite hasta 700 caracteres.")]
     public string Descripcion { get; set; } = "";
-    [Display(Name = "Tarifa base"), Range(typeof(decimal), "0.01", "9999999999999999.99", ErrorMessage = "Ingrese una tarifa mayor que cero.")]
+    [Display(Name = "Tarifa base"), Range(typeof(decimal), "0.01", "9999999999999999.99",
+        ParseLimitsInInvariantCulture = true, ErrorMessage = "Ingrese una tarifa mayor que cero.")]
     public decimal TarifaBase { get; set; }
     [Display(Name = "Duración en minutos"), Range(1, int.MaxValue, ErrorMessage = "La duración debe ser mayor que cero, en minutos.")]
     public int DuracionMinutos { get; set; } = 30;

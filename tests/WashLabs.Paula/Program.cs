@@ -7,6 +7,18 @@ using WashLabs.Services.Implementations;
 
 var config = new ConfigurationBuilder().AddUserSecrets("84cd4722-f2f7-45ff-80bb-b95a43666266").AddEnvironmentVariables().Build();
 var options = new DbContextOptionsBuilder<WashLabsDbContext>().UseSqlServer(config.GetConnectionString("WashLabsDB")).Options;
+if (args.Contains("--solo-http"))
+{
+    var comprobaciones = 0;
+    await PruebasHttp.Ejecutar(options, (condicion, prueba) =>
+    {
+        if (!condicion) throw new InvalidOperationException("FALLÓ: " + prueba);
+        comprobaciones++;
+        Console.WriteLine("APROBADA: " + prueba);
+    }, productos: true);
+    Console.WriteLine($"Total HTTP: {comprobaciones} pruebas aprobadas.");
+    return;
+}
 await using var db = new WashLabsDbContext(options);
 await using var transaction = await db.Database.BeginTransactionAsync();
 var service = new ServicioService(new ServicioRepository(db));

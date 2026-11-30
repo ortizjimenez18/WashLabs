@@ -10,7 +10,7 @@
         preview.hidden = true;
         if (!file) return;
         if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 2 * 1024 * 1024) {
-            input.setCustomValidity('Seleccione una imagen JPG, PNG o WEBP de hasta 2 MB.');
+            input.setCustomValidity(washLabsTexto('Seleccione una imagen JPG, PNG o WEBP de hasta 2 MB.'));
             input.reportValidity();
             return;
         }

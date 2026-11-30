@@ -1,16 +1,16 @@
-﻿@model WashLabs.Models.DTOs.ServicioAdministracionDTO
+@model WashLabs.Models.DTOs.ServicioAdministracionDTO
 @{ ViewData["Title"] = Model.Nombre; }
 @section Styles { <link rel="stylesheet" href="~/css/servicios.css" asp-append-version="true" /> }
 <section class="shell history-section servicios-modulo">
-    <nav class="servicio-breadcrumb" aria-label="Ruta de navegación"><a asp-action="Index">Servicios</a><span aria-hidden="true">/</span><span>@Model.Nombre</span></nav>
-    <header class="servicio-heading"><h1>@Model.Nombre</h1><span class="servicio-estado @(Model.Activo ? "es-activo" : "")">@(Model.Activo ? "Activo" : "Inactivo")</span></header>
+    <nav class="servicio-breadcrumb" aria-label="@T["Ruta de navegación"]"><a asp-action="Index">@T["Servicios"]</a><span aria-hidden="true">/</span><span>@Model.Nombre</span></nav>
+    <header class="servicio-heading"><h1>@Model.Nombre</h1><span class="servicio-estado @(Model.Activo ? "es-activo" : "")">@(Model.Activo ? T["Activo"].Value : T["Inactivo"].Value)</span></header>
     <div class="servicio-detalle">
         <partial name="_ServicioImagen" model="@(new WashLabs.Models.DTOs.ServicioDTO(Model.ServicioId, Model.Nombre, Model.Descripcion, Model.TarifaBase, Model.DuracionMinutos, Model.ImagenUrl))" />
         <div class="servicio-datos"><h2>@Model.Nombre</h2><p>@Model.Descripcion</p><p class="servicio-precio">₡ @Model.TarifaBase.ToString("#,##0.##", System.Globalization.CultureInfo.GetCultureInfo("es-CR"))</p>
-        <dl><dt>Duración</dt><dd>@Model.DuracionMinutos minutos</dd><dt>Tipo de lavado</dt><dd>@Model.TipoLavado</dd><dt>Nivel de detalle</dt><dd>@Model.NivelDetalle</dd><dt>Estado</dt><dd>@(Model.Activo ? "Activo" : "Inactivo")</dd></dl></div>
+        <dl><dt>@T["Duración"]</dt><dd>@T["{0} minutos", Model.DuracionMinutos]</dd><dt>@T["Tipo de lavado"]</dt><dd>@T[Model.TipoLavado switch { "EXTERIOR" => "Exterior", "INTERIOR" => "Interior", "COMPLETO" => "Completo", "PROTECCION" => "Protección", _ => Model.TipoLavado }]</dd><dt>@T["Nivel de detalle"]</dt><dd>@T[Model.NivelDetalle switch { "BASICO" => "Básico", "INTERMEDIO" => "Intermedio", "PROFUNDO" => "Profundo", "PREMIUM" => "Premium", _ => Model.NivelDetalle }]</dd><dt>@T["Estado"]</dt><dd>@(Model.Activo ? T["Activo"].Value : T["Inactivo"].Value)</dd></dl></div>
     </div>
     <div class="servicio-acciones">
-        @if (User.IsInRole("Administrador")) { <a class="button" asp-action="Editar" asp-route-id="@Model.ServicioId">Editar servicio</a> }
-        <a asp-action="Index">Volver al listado</a>
+        @if (User.IsInRole("Administrador")) { <a class="button" asp-action="Editar" asp-route-id="@Model.ServicioId">@T["Editar servicio"]</a> }
+        <a asp-action="Index">@T["Volver al listado"]</a>
     </div>
 </section>

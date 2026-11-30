@@ -60,6 +60,13 @@ if (args.Contains("--vehiculos"))
     return;
 }
 
+if (args.Contains("--selector-idioma"))
+{
+    await PruebasSelectorIdioma.EjecutarAsync(new Uri("http://127.0.0.1:5319"), Verificar);
+    Console.WriteLine($"Total: {pruebas} comprobaciones. SQL no modificado.");
+    return;
+}
+
 if (args.Contains("--imagenes-catalogo"))
 {
     await PruebasImagenesCatalogo.EjecutarAsync(Verificar);

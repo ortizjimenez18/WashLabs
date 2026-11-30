@@ -1,16 +1,16 @@
-﻿@model WashLabs.ViewModels.RegistroVehiculoViewModel
-@{ var vehiculoId = ViewData["VehiculoId"] as int?; var editar = vehiculoId.HasValue; ViewData["Title"] = editar ? "Editar vehículo" : "Registrar vehículo"; }
-<section class="shell page-heading"><p class="eyebrow">WASHLABS / VEHÍCULOS</p><h1>@ViewData["Title"]</h1><p class="lede">@(editar ? "Actualiza los datos del vehículo registrado." : "Asocia una matrícula a un cliente para identificar sus servicios y lavados.")</p></section>
+@model WashLabs.ViewModels.RegistroVehiculoViewModel
+@{ var vehiculoId = ViewData["VehiculoId"] as int?; var editar = vehiculoId.HasValue; ViewData["Title"] = editar ? T["Editar vehículo"].Value : T["Registrar vehículo"].Value; }
+<section class="shell page-heading"><p class="eyebrow">@T["WASHLABS / VEHÍCULOS"]</p><h1>@ViewData["Title"]</h1><p class="lede">@(editar ? T["Actualiza los datos del vehículo registrado."].Value : T["Asocia una matrícula a un cliente para identificar sus servicios y lavados."].Value)</p></section>
 <section class="shell detail-section"><form asp-action="@(editar ? "Editar" : "Crear")" asp-route-id="@vehiculoId" method="post" class="document-panel vehicle-form">
 <div asp-validation-summary="All" class="validation-errors" role="alert"></div>
 <div class="form-grid">
-@if (editar) { <div><label>Cliente</label><p>@Model.Clientes.First().Nombre</p><input asp-for="Vehiculo.ClienteId" type="hidden" /></div> }
-else { <div><label asp-for="Vehiculo.ClienteId">Cliente</label><select asp-for="Vehiculo.ClienteId" required><option value="">Selecciona un cliente</option>@foreach (var cliente in Model.Clientes) { <option value="@cliente.ClienteId">@cliente.Nombre</option> }</select></div> }
-<div><label asp-for="Vehiculo.Matricula">Matrícula</label><input asp-for="Vehiculo.Matricula" maxlength="15" required placeholder="ABC-123" /></div>
-<div><label asp-for="Vehiculo.Marca">Marca</label><input asp-for="Vehiculo.Marca" maxlength="60" required /></div>
-<div><label asp-for="Vehiculo.Modelo">Modelo</label><input asp-for="Vehiculo.Modelo" maxlength="80" required /></div>
-<div><label asp-for="Vehiculo.Anio">Año</label><input asp-for="Vehiculo.Anio" type="number" min="1950" max="2100" /></div>
-<div><label asp-for="Vehiculo.Color">Color</label><input asp-for="Vehiculo.Color" maxlength="40" /></div>
-<div><label asp-for="Vehiculo.CategoriaTamano">Tamaño</label><select asp-for="Vehiculo.CategoriaTamano"><option value="PEQUENO">Pequeño</option><option value="MEDIANO">Mediano</option><option value="GRANDE">Grande</option><option value="SUV">SUV</option><option value="PICKUP">Pick-up</option><option value="OTRO">Otro</option></select></div>
-</div><div class="detail-actions"><button class="button" type="submit">Guardar vehículo</button><a class="text-link" asp-action="Index">Volver al listado</a></div>
+@if (editar) { <div><label>@T["Cliente"]</label><p>@Model.Clientes.First().Nombre</p><input asp-for="Vehiculo.ClienteId" type="hidden" /></div> }
+else { <div><label asp-for="Vehiculo.ClienteId">@T["Cliente"]</label><select asp-for="Vehiculo.ClienteId" required><option value="">@T["Selecciona un cliente"]</option>@foreach (var cliente in Model.Clientes) { <option value="@cliente.ClienteId">@cliente.Nombre</option> }</select></div> }
+<div><label asp-for="Vehiculo.Matricula">@T["Matrícula"]</label><input asp-for="Vehiculo.Matricula" maxlength="15" required placeholder="ABC-123" /></div>
+<div><label asp-for="Vehiculo.Marca">@T["Marca"]</label><input asp-for="Vehiculo.Marca" maxlength="60" required /></div>
+<div><label asp-for="Vehiculo.Modelo">@T["Modelo"]</label><input asp-for="Vehiculo.Modelo" maxlength="80" required /></div>
+<div><label asp-for="Vehiculo.Anio">@T["Año"]</label><input asp-for="Vehiculo.Anio" type="number" min="1950" max="2100" /></div>
+<div><label asp-for="Vehiculo.Color">@T["Color"]</label><input asp-for="Vehiculo.Color" maxlength="40" /></div>
+<div><label asp-for="Vehiculo.CategoriaTamano">@T["Tamaño"]</label><select asp-for="Vehiculo.CategoriaTamano"><option value="PEQUENO">@T["Pequeño"]</option><option value="MEDIANO">@T["Mediano"]</option><option value="GRANDE">@T["Grande"]</option><option value="SUV">SUV</option><option value="PICKUP">Pick-up</option><option value="OTRO">@T["Otro"]</option></select></div>
+</div><div class="detail-actions"><button class="button" type="submit">@T["Guardar vehículo"]</button><a class="text-link" asp-action="Index">@T["Volver al listado"]</a></div>
 </form></section>

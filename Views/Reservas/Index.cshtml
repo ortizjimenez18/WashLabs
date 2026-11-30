@@ -1,21 +1,21 @@
 @model WashLabs.Models.DTOs.ReservasHistorialDTO
-@{ ViewData["Title"] = "Reservas"; }
-<section class="shell page-heading"><p class="eyebrow">WASHLABS / RESERVAS</p><h1>Reservas</h1><p class="lede">@(Model.EsCliente ? "Historial de tus reservas." : User.IsInRole("Administrador") ? "Historial de reservas de todas las sucursales." : "Historial de reservas de tu sucursal.")</p></section>
-<section class="shell history-section" aria-label="Historial de reservas">
-    <div class="reservation-actions"><a class="button" asp-action="Crear">Nueva reserva</a></div>
+@{ ViewData["Title"] = T["Reservas"].Value; }
+<section class="shell page-heading"><p class="eyebrow">@T["WASHLABS / RESERVAS"]</p><h1>@T["Reservas"]</h1><p class="lede">@(Model.EsCliente ? T["Historial de tus reservas."].Value : User.IsInRole("Administrador") ? T["Historial de reservas de todas las sucursales."].Value : T["Historial de reservas de tu sucursal."].Value)</p></section>
+<section class="shell history-section" aria-label="@T["Historial de reservas"]">
+    <div class="reservation-actions"><a class="button" asp-action="Crear">@T["Nueva reserva"]</a></div>
     @if (!Model.EsCliente)
     {
-        <div class="context-bar"><span><strong>Sucursal:</strong> @Model.Sucursal</span><span><strong>Encargado:</strong> @Model.Encargado</span></div>
+        <div class="context-bar"><span><strong>@T["Sucursal:"]</strong> @Model.Sucursal</span><span><strong>@T["Encargado:"]</strong> @Model.Encargado</span></div>
         <form method="get" asp-action="Index" class="filters">
-            <div><label for="cliente">Cliente</label><input name="cliente" id="cliente" type="search" value="@Model.ClienteFiltro" /></div>
-            <div><label for="fecha">Fecha</label><input name="fecha" id="fecha" type="date" value="@Model.FechaFiltro?.ToString("yyyy-MM-dd")" /></div>
-            <button class="button" type="submit">Filtrar</button>
-            <a asp-action="Index" class="text-link">Limpiar filtros</a>
+            <div><label for="cliente">@T["Cliente"]</label><input name="cliente" id="cliente" type="search" value="@Model.ClienteFiltro" /></div>
+            <div><label for="fecha">@T["Fecha"]</label><input name="fecha" id="fecha" type="date" value="@Model.FechaFiltro?.ToString("yyyy-MM-dd")" /></div>
+            <button class="button" type="submit">@T["Filtrar"]</button>
+            <a asp-action="Index" class="text-link">@T["Limpiar filtros"]</a>
         </form>
     }
     @if (Model.Reservas.Count == 0)
     {
-        <div class="empty-state"><h2>No hay reservas registradas.</h2><p>Las reservas disponibles para tu usuario aparecerán aquí.</p></div>
+        <div class="empty-state"><h2>@T["No hay reservas registradas."]</h2><p>@T["Las reservas disponibles para tu usuario aparecerán aquí."]</p></div>
     }
     else
     {
@@ -23,11 +23,11 @@
             @foreach (var reserva in Model.Reservas)
             {
                 <article class="record-card">
-                    <dl><dt>Fecha y hora</dt><dd>@reserva.Fecha.ToString("MM/dd/yyyy") · @reserva.HoraInicio.ToString("HH:mm")</dd></dl>
-                    <dl><dt>Cliente</dt><dd>@reserva.Cliente</dd></dl>
-                    <dl><dt>Servicio</dt><dd>@reserva.Servicio</dd></dl>
-                    <dl><dt>Estado</dt><dd><partial name="_EstadoReserva" model="reserva.Estado" /></dd></dl>
-                    <a class="record-link" asp-action="Detalle" asp-route-id="@reserva.CitaId" aria-label="Ver reserva @reserva.CitaId">Ver detalle </a>
+                    <dl><dt>@T["Fecha y hora"]</dt><dd>@reserva.Fecha.ToString("d", CultureInfo.CurrentUICulture) · @reserva.HoraInicio.ToString("HH:mm")</dd></dl>
+                    <dl><dt>@T["Cliente"]</dt><dd>@reserva.Cliente</dd></dl>
+                    <dl><dt>@T["Servicio"]</dt><dd>@reserva.Servicio</dd></dl>
+                    <dl><dt>@T["Estado"]</dt><dd><partial name="_EstadoReserva" model="reserva.Estado" /></dd></dl>
+                    <a class="record-link" asp-action="Detalle" asp-route-id="@reserva.CitaId" aria-label="@T["Ver reserva {0}", reserva.CitaId]">@T["Ver detalle"] </a>
                 </article>
             }
         </div>

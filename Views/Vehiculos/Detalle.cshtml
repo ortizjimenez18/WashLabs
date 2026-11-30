@@ -1,19 +1,19 @@
 @model WashLabs.Models.DTOs.VehiculoDTO
-@{ ViewData["Title"] = $"Vehículo {Model.Matricula}"; }
-<section class="shell page-heading"><h1>Detalle del vehículo</h1></section>
+@{ ViewData["Title"] = T["Vehículo {0}", Model.Matricula].Value; }
+<section class="shell page-heading"><h1>@T["Detalle del vehículo"]</h1></section>
 <section class="shell detail-section">
-    @if (TempData["Mensaje"] is string mensaje) { <p class="notice" role="status">@mensaje</p> }
+    @if (TempData["Mensaje"] is string mensaje) { <p class="notice" role="status">@T[mensaje]</p> }
     <article class="loyalty-card vehicle-detail-card">
-        <header class="loyalty-card-header"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /><span>VEHÍCULO</span></header>
+        <header class="loyalty-card-header"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /><span>@T["Vehículo"]</span></header>
         <div class="loyalty-card-body">
-            <div class="loyalty-identity"><div><span class="meta-label">Placa</span><h2>@Model.Matricula</h2><p class="muted">@Model.Marca @Model.Modelo</p></div></div>
+            <div class="loyalty-identity"><div><span class="meta-label">@T["Placa"]</span><h2>@Model.Matricula</h2><p class="muted">@Model.Marca @Model.Modelo</p></div></div>
             <dl class="vehicle-detail-data">
-            <dt>Cliente</dt><dd>@Model.Cliente</dd>
-            <dt>Año</dt><dd>@(Model.Anio?.ToString() ?? "No registrado")</dd>
-            <dt>Color</dt><dd>@(string.IsNullOrWhiteSpace(Model.Color) ? "No registrado" : Model.Color)</dd>
-            <dt>Tamaño</dt><dd>@(Model.CategoriaTamano switch { "PEQUENO" => "Pequeño", "MEDIANO" => "Mediano", "GRANDE" => "Grande", "PICKUP" => "Pick-up", "OTRO" => "Otro", _ => Model.CategoriaTamano })</dd>
+            <dt>@T["Cliente"]</dt><dd>@Model.Cliente</dd>
+            <dt>@T["Año"]</dt><dd>@(Model.Anio?.ToString() ?? T["No registrado"].Value)</dd>
+            <dt>@T["Color"]</dt><dd>@(string.IsNullOrWhiteSpace(Model.Color) ? T["No registrado"].Value : Model.Color)</dd>
+            <dt>@T["Tamaño"]</dt><dd>@T[Model.CategoriaTamano switch { "PEQUENO" => "Pequeño", "MEDIANO" => "Mediano", "GRANDE" => "Grande", "PICKUP" => "Pick-up", "OTRO" => "Otro", _ => Model.CategoriaTamano }]</dd>
             </dl>
-            <div class="detail-actions"><a class="button" asp-action="Editar" asp-route-id="@Model.VehiculoId">Editar vehículo</a><a class="text-link" asp-action="Index">Volver al listado</a></div>
+            <div class="detail-actions"><a class="button" asp-action="Editar" asp-route-id="@Model.VehiculoId">@T["Editar vehículo"]</a><a class="text-link" asp-action="Index">@T["Volver al listado"]</a></div>
         </div>
     </article>
 </section>

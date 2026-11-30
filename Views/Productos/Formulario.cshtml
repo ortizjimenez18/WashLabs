@@ -1,5 +1,5 @@
-﻿@model WashLabs.Models.ViewModels.ProductoFormulario
-@{ ViewData["Title"] = Model.ProductoId == 0 ? "Crear producto" : "Editar producto"; }
+@model WashLabs.Models.ViewModels.ProductoFormulario
+@{ ViewData["Title"] = Model.ProductoId == 0 ? T["Crear producto"].Value : T["Editar producto"].Value; }
 @section Styles { <link rel="stylesheet" href="~/css/avance4.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/catalogos-admin.css" asp-append-version="true" /> }
 <section class="shell page-heading"><h1>@ViewData["Title"]</h1></section>
 <section class="shell history-section">
@@ -8,18 +8,18 @@
         <input asp-for="ProductoId" type="hidden" />
         <div class="a4-fields">
             <div><label asp-for="Nombre"></label><input asp-for="Nombre" maxlength="120" required /><span asp-validation-for="Nombre" class="text-danger"></span></div>
-            <div><label asp-for="CategoriaProductoId"></label><select asp-for="CategoriaProductoId" required><option value="">Seleccione una categoría</option>@foreach(var c in Model.Categorias) { <option value="@c.CategoriaProductoId">@c.Nombre</option> }</select><span asp-validation-for="CategoriaProductoId" class="text-danger"></span></div>
-            <div class="col-12"><label asp-for="Descripcion">Descripción</label><textarea asp-for="Descripcion" maxlength="700" rows="3" required></textarea><span asp-validation-for="Descripcion" class="text-danger"></span></div>
-            <div><label asp-for="Precio">Precio (₡)</label><input asp-for="Precio" type="number" min="0.01" step="0.01" required /><span asp-validation-for="Precio" class="text-danger"></span></div>
+            <div><label asp-for="CategoriaProductoId"></label><select asp-for="CategoriaProductoId" required><option value="">@T["Seleccione una categoría"]</option>@foreach(var c in Model.Categorias) { <option value="@c.CategoriaProductoId">@c.Nombre</option> }</select><span asp-validation-for="CategoriaProductoId" class="text-danger"></span></div>
+            <div class="col-12"><label asp-for="Descripcion">@T["Descripción"]</label><textarea asp-for="Descripcion" maxlength="700" rows="3" required></textarea><span asp-validation-for="Descripcion" class="text-danger"></span></div>
+            <div><label asp-for="Precio">@T["Precio (₡)"]</label><input asp-for="Precio" type="number" min="0.01" step="0.01" required /><span asp-validation-for="Precio" class="text-danger"></span></div>
             <div><label asp-for="Marca"></label><input asp-for="Marca" maxlength="80" /><span asp-validation-for="Marca" class="text-danger"></span></div>
             <div><label asp-for="Presentacion"></label><input asp-for="Presentacion" maxlength="100" /><span asp-validation-for="Presentacion" class="text-danger"></span></div>
             <div><label asp-for="SKU"></label><input asp-for="SKU" maxlength="50" /><span asp-validation-for="SKU" class="text-danger"></span></div>
-            <div class="col-12"><label for="imagen">Imagen del producto</label><input id="imagen" name="imagen" type="file" required="@(Model.ProductoId == 0)" data-imagen-selector accept="image/png,image/jpeg,image/webp" /><span class="text-danger">@Html.ValidationMessage("imagen")</span><img data-imagen-preview hidden alt="Vista previa de la imagen seleccionada" width="160" height="120" style="object-fit:contain" /><p>PNG, JPEG o WEBP, máximo 2 MB. Si no selecciona otra imagen, se conserva la actual.</p>
-                <img src="@(Model.ImagenUrl ?? "/images/productos/sin-imagen.svg")" alt="Imagen actual" width="160" height="120" style="object-fit:contain" />
+            <div class="col-12"><label for="imagen">@T["Imagen del producto"]</label><input id="imagen" name="imagen" type="file" required="@(Model.ProductoId == 0)" data-imagen-selector accept="image/png,image/jpeg,image/webp" /><span class="text-danger">@Html.ValidationMessage("imagen")</span><img data-imagen-preview hidden alt="@T["Vista previa de la imagen seleccionada"]" width="160" height="120" style="object-fit:contain" /><p>@T["PNG, JPEG o WEBP, máximo 2 MB. Si no selecciona otra imagen, se conserva la actual."]</p>
+                <img src="@(Model.ImagenUrl ?? "/images/productos/sin-imagen.svg")" alt="@T["Imagen actual"]" width="160" height="120" style="object-fit:contain" />
             </div>
-            <label class="a4-check col-12"><input asp-for="Activo" /> Activo</label>
+            <label class="a4-check col-12"><input asp-for="Activo" /> @T["Activo"]</label>
         </div>
-        <div class="a4-actions"><button type="submit" class="button">Guardar producto</button><a asp-action="Mantenimiento">Cancelar</a></div>
+        <div class="a4-actions"><button type="submit" class="button">@T["Guardar producto"]</button><a asp-action="Mantenimiento">@T["Cancelar"]</a></div>
     </form>
 </section>
 

@@ -12,7 +12,8 @@ public sealed class ProductoFormulario
     public string Descripcion { get; set; } = "";
     [Display(Name = "Categoría"), Range(1, int.MaxValue, ErrorMessage = "Seleccione una categoría válida.")]
     public int CategoriaProductoId { get; set; }
-    [Range(typeof(decimal), "0.01", "9999999999999999.99", ErrorMessage = "El precio debe ser mayor que cero.")]
+    [Range(typeof(decimal), "0.01", "9999999999999999.99", ParseLimitsInInvariantCulture = true,
+        ErrorMessage = "El precio debe ser mayor que cero.")]
     public decimal Precio { get; set; }
     [Required(ErrorMessage = "Ingrese la marca."), StringLength(80, ErrorMessage = "La marca admite hasta 80 caracteres.")]
     public string? Marca { get; set; }

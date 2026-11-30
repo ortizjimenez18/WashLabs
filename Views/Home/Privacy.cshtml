@@ -1,3 +1,4 @@
-﻿@{ ViewData["Title"] = "Privacidad"; }
-<section class="shell page-heading"><h1>Privacidad</h1><p class="lede">La aplicación utiliza datos de clientes, vehículos y servicios para consultar reservas, facturas y lavados acumulados.</p></section>
-<section class="shell detail-section"><p>Los registros identificados como datos de demostración se utilizan para las pruebas del proyecto académico.</p><a class="button" asp-controller="Home" asp-action="Index">Volver al inicio</a></section>
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Privacidad
+@{ ViewData["Title"] = T["Privacidad"].Value; }
+<section class="shell page-heading"><h1>@T["Privacidad"]</h1><p class="lede">@Privacidad["La aplicación utiliza datos de clientes, vehículos y servicios para consultar reservas, facturas y lavados acumulados."].Value</p></section>
+<section class="shell detail-section"><p>@Privacidad["Los registros identificados como datos de demostración se utilizan para las pruebas del proyecto académico."].Value</p><a class="button" asp-controller="Home" asp-action="Index">@T["Volver al inicio"]</a></section>

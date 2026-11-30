@@ -1,5 +1,13 @@
-﻿(() => {
+const washLabsTextos = JSON.parse(document.getElementById('washlabs-textos')?.textContent ?? '{}');
+const washLabsTexto = texto => Object.hasOwn(washLabsTextos, texto) ? washLabsTextos[texto] : texto;
+
+(() => {
     document.documentElement.classList.add('js-ready');
+    const selectorIdioma = document.querySelector('.nav-idioma form');
+    selectorIdioma?.addEventListener('submit', () => {
+        const retorno = selectorIdioma.elements.namedItem('retorno');
+        retorno.value = location.pathname + location.search + location.hash;
+    });
     const menuButton = document.querySelector('.menu-toggle');
     const navigation = document.querySelector('.site-navigation');
     const dropdowns = [...document.querySelectorAll('.nav-dropdown')];
@@ -38,7 +46,7 @@
     let drag = null;
     let launcherDrag = null;
     let suppressLauncherClick = false;
-    launcher.title = 'Arrastra para mover; haz clic para abrir';
+    launcher.title = washLabsTexto('Arrastra para mover; haz clic para abrir');
     launcher.addEventListener('pointerdown', event => {
         if (event.button !== 0 || !event.isPrimary) return;
         suppressLauncherClick = false;
@@ -134,14 +142,14 @@
     }
     function failed(retry) {
         options.replaceChildren();
-        message('No pudimos cargar la consulta. Intenta nuevamente.');
-        choice('Reintentar', retry);
+        message(washLabsTexto('No pudimos cargar la consulta. Intenta nuevamente.'));
+        choice(washLabsTexto('Reintentar'), retry);
     }
     async function categories() {
         const current = ++requestId;
         thread.replaceChildren();
         options.replaceChildren();
-        message('¿En qué podemos ayudarte? Selecciona un tema.');
+        message(washLabsTexto('¿En qué podemos ayudarte? Selecciona un tema.'));
         setBusy(true);
         try {
             const data = await read(widget.dataset.categoriesUrl);
@@ -149,7 +157,7 @@
             data.forEach(category => {
                 if (category.preguntaInicialId) choice(category.nombre, () => question(category.preguntaInicialId, category.nombre));
             });
-            if (!options.childElementCount) message('No hay temas disponibles en este momento.');
+            if (!options.childElementCount) message(washLabsTexto('No hay temas disponibles en este momento.'));
         } catch (_) { if (current === requestId) failed(categories); }
         finally { if (current === requestId) setBusy(false); }
     }
@@ -169,12 +177,12 @@
                 options.replaceChildren();
                 if (option.respuesta) message(option.respuesta);
                 if (option.siguientePreguntaId) {
-                    choice('Continuar', () => question(option.siguientePreguntaId));
+                    choice(washLabsTexto('Continuar'), () => question(option.siguientePreguntaId));
                 } else {
-                    choice('Consultar otro tema', categories);
+                    choice(washLabsTexto('Consultar otro tema'), categories);
                 }
             }));
-            if (!data.opciones.length) { message('Esta pregunta no tiene opciones disponibles.'); choice('Volver a los temas', categories); }
+            if (!data.opciones.length) { message(washLabsTexto('Esta pregunta no tiene opciones disponibles.')); choice(washLabsTexto('Volver a los temas'), categories); }
         } catch (_) { if (current === requestId) failed(() => question(id)); }
         finally { if (current === requestId) setBusy(false); }
     }
@@ -261,8 +269,8 @@
         if (washPoints) {
             washPoints.hidden = !available;
             washPoints.textContent = applies
-                ? 'WashPoints cubre el 100 % de este Wash Express. El canje se confirma al emitir la factura.'
-                : 'Esta matrícula tiene un Wash Express gratis. Selecciona Wash Express para usar la recompensa.';
+                ? washLabsTexto('WashPoints cubre el 100 % de este Wash Express. El canje se confirma al emitir la factura.')
+                : washLabsTexto('Esta matrícula tiene un Wash Express gratis. Selecciona Wash Express para usar la recompensa.');
         }
     }
     function vehicles() {
@@ -284,10 +292,10 @@
         if (clear) time.value = '';
         slots.replaceChildren();
         if (!service.value || !date.value) {
-            status.textContent = 'Selecciona servicio y fecha para consultar los horarios disponibles.';
+            status.textContent = washLabsTexto('Selecciona servicio y fecha para consultar los horarios disponibles.');
             return;
         }
-        status.textContent = 'Consultando horarios disponibles…';
+        status.textContent = washLabsTexto('Consultando horarios disponibles…');
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 12000);
         try {
@@ -299,7 +307,7 @@
             if (!response.ok) throw new Error('Disponibilidad no disponible');
             const hours = await response.json();
             if (current !== version) return;
-            status.textContent = hours.length ? 'Selecciona un horario disponible.' : 'No hay horarios disponibles para esa fecha y servicio. Selecciona otra fecha.';
+            status.textContent = hours.length ? washLabsTexto('Selecciona un horario disponible.') : washLabsTexto('No hay horarios disponibles para esa fecha y servicio. Selecciona otra fecha.');
             hours.forEach(hour => {
                 const button = document.createElement('button');
                 button.type = 'button';
@@ -311,7 +319,7 @@
             });
             highlightTime();
         } catch (_) {
-            if (current === version) status.textContent = 'No se pudieron consultar los horarios. Cambia la fecha para intentar nuevamente.';
+            if (current === version) status.textContent = washLabsTexto('No se pudieron consultar los horarios. Cambia la fecha para intentar nuevamente.');
         } finally { clearTimeout(timeout); }
     }
     client.addEventListener('change', () => { vehicles(); clientDetails(); serviceDetails(); });
@@ -331,8 +339,8 @@
         if (!input) return;
         const visible = input.type === 'password';
         input.type = visible ? 'text' : 'password';
-        button.textContent = visible ? 'Ocultar' : 'Mostrar';
-        button.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
+        button.textContent = visible ? washLabsTexto('Ocultar') : washLabsTexto('Mostrar');
+        button.setAttribute('aria-label', visible ? washLabsTexto('Ocultar contraseña') : washLabsTexto('Mostrar contraseña'));
         button.setAttribute('aria-pressed', String(visible));
     }));
 })();

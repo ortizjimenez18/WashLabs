@@ -1,0 +1,39 @@
+@{
+    string[] claves =
+    [
+        "Arrastra para mover; haz clic para abrir",
+        "Fecha",
+        "MM/DD/AAAA",
+        "Escribe una fecha válida en formato MM/DD/AAAA dentro del rango permitido.",
+        "Hora de 24 horas: HH:mm",
+        "No pudimos cargar la consulta. Intenta nuevamente.",
+        "Reintentar",
+        "¿En qué podemos ayudarte? Selecciona un tema.",
+        "No hay temas disponibles en este momento.",
+        "Continuar",
+        "Consultar otro tema",
+        "Esta pregunta no tiene opciones disponibles.",
+        "Volver a los temas",
+        "WashPoints cubre el 100 % de este Wash Express. El canje se confirma al emitir la factura.",
+        "Esta matrícula tiene un Wash Express gratis. Selecciona Wash Express para usar la recompensa.",
+        "Selecciona servicio y fecha para consultar los horarios disponibles.",
+        "Consultando horarios disponibles…",
+        "Selecciona un horario disponible.",
+        "No hay horarios disponibles para esa fecha y servicio. Selecciona otra fecha.",
+        "No se pudieron consultar los horarios. Cambia la fecha para intentar nuevamente.",
+        "Ocultar",
+        "Mostrar",
+        "Ocultar contraseña",
+        "Mostrar contraseña",
+        "Seleccione una imagen JPG, PNG o WEBP de hasta 2 MB.",
+        "Seleccione un archivo PNG, JPG/JPEG o WEBP válido, de hasta 2 MB.",
+        "No se pudo leer la imagen. Seleccione otro archivo PNG, JPG/JPEG o WEBP.",
+        "La cantidad no cubre el descuento registrado.",
+        "Este artículo ya está en el documento.",
+        "Subtotal de línea",
+        "IVA",
+        "Total previsto",
+    ];
+    var mensajes = claves.ToDictionary(clave => clave, clave => T[clave].Value);
+}
+<script type="application/json" id="washlabs-textos">@Json.Serialize(mensajes)</script>

@@ -19,7 +19,7 @@ const equivalente = (total, tasa) => {
 };
 function mostrarPrevision(salida, linea, total) {
     const usd = equivalente(total, totalDocumento?.dataset.venta);
-    salida.textContent = `Subtotal de línea ${dinero(linea.subtotal)} · IVA ${dinero(linea.impuesto)} · Total previsto ${dinero(total)}${usd ? ` · ${usd}` : ''}`;
+    salida.textContent = `${washLabsTexto('Subtotal de línea')} ${dinero(linea.subtotal)} · ${washLabsTexto('IVA')} ${dinero(linea.impuesto)} · ${washLabsTexto('Total previsto')} ${dinero(total)}${usd ? ` · ${usd}` : ''}`;
 }
 
 document.querySelectorAll('[data-catalog-preview]').forEach(form => {
@@ -50,7 +50,7 @@ document.querySelectorAll('[data-previous]').forEach(form => {
         const { price, iva, discount, previous } = form.dataset;
         const linea = cantidad.valueAsNumber === 0 ? calcularLinea(price, 0, iva) : calcularLinea(price, cantidad.valueAsNumber, iva, discount);
         if (linea) mostrarPrevision(salida, linea, enteroDecimal(totalDocumento.dataset.billingTotal) - enteroDecimal(previous) + linea.total);
-        else salida.textContent = 'La cantidad no cubre el descuento registrado.';
+        else salida.textContent = washLabsTexto('La cantidad no cubre el descuento registrado.');
     });
 });
 
@@ -75,7 +75,7 @@ if (emision) {
             const activa = cantidad.valueAsNumber > 0;
             const repetida = activa && articulos.has(selector.value);
             selector.required = cantidad.valueAsNumber !== 0;
-            selector.setCustomValidity(repetida ? 'Este artículo ya está en el documento.' : '');
+            selector.setCustomValidity(repetida ? washLabsTexto('Este artículo ya está en el documento.') : '');
             if (activa && selector.value) articulos.add(selector.value);
             fila.querySelector('[data-emision-precio]').textContent = precio ? dinero(enteroDecimal(precio)) : '';
             const linea = precio && cantidad.validity.valid && !repetida

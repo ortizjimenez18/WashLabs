@@ -1,0 +1,721 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="¿Cómo acumulo lavados?" xml:space="preserve"><value>Comment cumuler des lavages ?</value></data>
+  <data name="¿Cuándo recibo una recompensa?" xml:space="preserve"><value>Quand est-ce que je gagne une récompense ?</value></data>
+  <data name="¿En qué podemos ayudarte?" xml:space="preserve"><value>Comment pouvons-nous vous aider ?</value></data>
+  <data name="¿En qué podemos ayudarte? Selecciona un tema." xml:space="preserve"><value>Comment pouvons-nous vous aider ? Choisissez un sujet.</value></data>
+  <data name="¿Los puntos son por cliente?" xml:space="preserve"><value>Les points sont-ils cumulés par client ?</value></data>
+  <data name="¿No tienes una cuenta?" xml:space="preserve"><value>Vous n’avez pas de compte ?</value></data>
+  <data name="¿Qué desea consultar sobre productos?" xml:space="preserve"><value>Que souhaitez-vous savoir sur nos produits ?</value></data>
+  <data name="¿Qué desea saber sobre nuestros servicios?" xml:space="preserve"><value>Que souhaitez-vous savoir sur nos services ?</value></data>
+  <data name="¿Qué desea saber sobre WashPoints?" xml:space="preserve"><value>Que souhaitez-vous savoir sur WashPoints ?</value></data>
+  <data name="¿Qué información necesita?" xml:space="preserve"><value>De quelles informations avez-vous besoin ?</value></data>
+  <data name="¿Qué necesita hacer con una cita?" xml:space="preserve"><value>Que souhaitez-vous faire avec un rendez-vous ?</value></data>
+  <data name="¿Te ayudamos?" xml:space="preserve"><value>Besoin d’aide ?</value></data>
+  <data name="{0} de {1} lavados" xml:space="preserve"><value>{0} lavages sur {1}</value></data>
+  <data name="{0} resultado(s)" xml:space="preserve"><value>Résultats : {0}</value></data>
+  <data name="+ Agregar producto o servicio" xml:space="preserve"><value>+ Ajouter un produit ou un service</value></data>
+  <data name="100 % de descuento en el Wash Express" xml:space="preserve"><value>Remise de 100 % sur le Wash Express</value></data>
+  <data name="Abre Reservas para consultar fechas, horarios, servicios, estados y respuestas de las citas de la sucursal." xml:space="preserve"><value>Ouvrez Réservations pour consulter les dates, horaires, services, états et réponses des rendez-vous de la succursale.</value></data>
+  <data name="Abrir calendario" xml:space="preserve"><value>Ouvrir le calendrier</value></data>
+  <data name="Abrir en página completa" xml:space="preserve"><value>Ouvrir en pleine page</value></data>
+  <data name="Acceso restringido" xml:space="preserve"><value>Accès restreint</value></data>
+  <data name="Acción" xml:space="preserve"><value>Action</value></data>
+  <data name="Acciones" xml:space="preserve"><value>Actions</value></data>
+  <data name="Activa" xml:space="preserve"><value>Active</value></data>
+  <data name="Activo" xml:space="preserve"><value>Actif</value></data>
+  <data name="Actualiza los datos del vehículo registrado." xml:space="preserve"><value>Mettez à jour les informations du véhicule enregistré.</value></data>
+  <data name="ADMINISTRACIÓN" xml:space="preserve"><value>ADMINISTRATION</value></data>
+  <data name="Administrador" xml:space="preserve"><value>Administrateur</value></data>
+  <data name="Agenda y disponibilidad por sucursal" xml:space="preserve"><value>Planning et disponibilité par succursale</value></data>
+  <data name="Agregar línea" xml:space="preserve"><value>Ajouter une ligne</value></data>
+  <data name="Agregar producto" xml:space="preserve"><value>Ajouter le produit</value></data>
+  <data name="Agregar productos y servicios" xml:space="preserve"><value>Ajouter des produits et services</value></data>
+  <data name="Agregar servicio" xml:space="preserve"><value>Ajouter le service</value></data>
+  <data name="Al cambiar el rol se retira la asignación actual de sucursal. Un nuevo encargado puede asignarse desde Sucursales. El usuario deberá iniciar sesión nuevamente." xml:space="preserve"><value>Changer le rôle supprime l’affectation actuelle. Vous pouvez affecter un nouveau responsable depuis Succursales. L’utilisateur devra se reconnecter.</value></data>
+  <data name="Al completar 10 lavados en la misma matrícula se habilita una recompensa." xml:space="preserve"><value>Une récompense est débloquée après 10 lavages pour la même plaque.</value></data>
+  <data name="Anio" xml:space="preserve"><value>Année</value></data>
+  <data name="Anterior" xml:space="preserve"><value>Précédent</value></data>
+  <data name="Antiguas primero" xml:space="preserve"><value>Plus anciens d’abord</value></data>
+  <data name="Anulada" xml:space="preserve"><value>Annulée</value></data>
+  <data name="Año" xml:space="preserve"><value>Année</value></data>
+  <data name="Aplicar filtros" xml:space="preserve"><value>Appliquer les filtres</value></data>
+  <data name="Arrastra para mover; haz clic para abrir" xml:space="preserve"><value>Faites glisser pour déplacer ou cliquez pour ouvrir</value></data>
+  <data name="Asistente" xml:space="preserve"><value>Assistant</value></data>
+  <data name="Asistente WashLabs" xml:space="preserve"><value>Assistant WashLabs</value></data>
+  <data name="Asistente WashLabs. Arrastra el borde para mover o usa las flechas al enfocar el panel." xml:space="preserve"><value>Assistant WashLabs. Faites glisser le bord ou utilisez les flèches lorsque le panneau a le focus.</value></data>
+  <data name="Asocia una matrícula a un cliente para identificar sus servicios y lavados." xml:space="preserve"><value>Associez une plaque à un client pour suivre ses services et lavages.</value></data>
+  <data name="AUTOLAVADO Y DETALLADO AUTOMOTRIZ" xml:space="preserve"><value>LAVAGE ET ESTHÉTIQUE AUTOMOBILE</value></data>
+  <data name="Ayuda sobre citas y reservaciones." xml:space="preserve"><value>Aide avec les rendez-vous et les réservations.</value></data>
+  <data name="Básico" xml:space="preserve"><value>De base</value></data>
+  <data name="Bienvenido a tu cuenta WashLabs." xml:space="preserve"><value>Bienvenue dans votre compte WashLabs.</value></data>
+  <data name="Bloqueo guardado correctamente." xml:space="preserve"><value>Fermeture enregistrée.</value></data>
+  <data name="Bloqueos" xml:space="preserve"><value>Fermetures</value></data>
+  <data name="Bloqueos registrados de la sucursal" xml:space="preserve"><value>Fermetures enregistrées pour la succursale</value></data>
+  <data name="Buscar documentos" xml:space="preserve"><value>Rechercher des documents</value></data>
+  <data name="Buscar producto" xml:space="preserve"><value>Rechercher un produit</value></data>
+  <data name="Cada cita completada suma un lavado a la matrícula del vehículo." xml:space="preserve"><value>Chaque rendez-vous terminé ajoute un lavage à la plaque du véhicule.</value></data>
+  <data name="Cada lavado cuenta." xml:space="preserve"><value>Chaque lavage compte.</value></data>
+  <data name="Cada matrícula conserva su propio historial de lavados." xml:space="preserve"><value>Chaque plaque conserve son propre historique de lavage.</value></data>
+  <data name="Cada respuesta admite hasta 700 caracteres." xml:space="preserve"><value>Chaque réponse peut contenir jusqu’à 700 caractères.</value></data>
+  <data name="Cambiar rol" xml:space="preserve"><value>Modifier le rôle</value></data>
+  <data name="Cambiar rol de usuario" xml:space="preserve"><value>Modifier le rôle de l’utilisateur</value></data>
+  <data name="Cancelada" xml:space="preserve"><value>Annulée</value></data>
+  <data name="Cancelar" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Cancelar reserva" xml:space="preserve"><value>Annuler la réservation</value></data>
+  <data name="Canje liberado" xml:space="preserve"><value>Récompense à nouveau disponible</value></data>
+  <data name="Cantidad" xml:space="preserve"><value>Quantité</value></data>
+  <data name="Cantidad actualizada. Los totales de la proforma se recalcularon." xml:space="preserve"><value>Quantité mise à jour. Les totaux de la pro forma ont été recalculés.</value></data>
+  <data name="Cantidad de {0}" xml:space="preserve"><value>Quantité de {0}</value></data>
+  <data name="Cantidad de unidades" xml:space="preserve"><value>Nombre d’unités</value></data>
+  <data name="Cargar sucursal" xml:space="preserve"><value>Charger la succursale</value></data>
+  <data name="Catálogo" xml:space="preserve"><value>Catalogue</value></data>
+  <data name="Catálogo de productos" xml:space="preserve"><value>Catalogue de produits</value></data>
+  <data name="Categoría" xml:space="preserve"><value>Catégorie</value></data>
+  <data name="CategoriaProductoId" xml:space="preserve"><value>Catégorie</value></data>
+  <data name="Cerrar" xml:space="preserve"><value>Fermer</value></data>
+  <data name="Cerrar asistente" xml:space="preserve"><value>Fermer l’assistant</value></data>
+  <data name="Cerrar sesión" xml:space="preserve"><value>Se déconnecter</value></data>
+  <data name="Cita #{0}" xml:space="preserve"><value>Rendez-vous nº {0}</value></data>
+  <data name="Cita completada. Factura emitida con el descuento WashPoints." xml:space="preserve"><value>Rendez-vous terminé. La facture inclut la remise WashPoints.</value></data>
+  <data name="Cita completada. Factura emitida y lavado acreditado en WashPoints." xml:space="preserve"><value>Rendez-vous terminé. La facture a été émise et le lavage crédité sur WashPoints.</value></data>
+  <data name="Clave" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="Cliente" xml:space="preserve"><value>Client</value></data>
+  <data name="Cliente o identificación" xml:space="preserve"><value>Client ou numéro d’identité</value></data>
+  <data name="Color" xml:space="preserve"><value>Couleur</value></data>
+  <data name="Combina los criterios que necesites." xml:space="preserve"><value>Combinez les critères souhaités.</value></data>
+  <data name="Completada" xml:space="preserve"><value>Terminée</value></data>
+  <data name="Completar cita y emitir factura" xml:space="preserve"><value>Terminer le rendez-vous et émettre la facture</value></data>
+  <data name="Completar servicio" xml:space="preserve"><value>Terminer le service</value></data>
+  <data name="Completo" xml:space="preserve"><value>Complet</value></data>
+  <data name="Confirmada" xml:space="preserve"><value>Confirmée</value></data>
+  <data name="Confirmar cita" xml:space="preserve"><value>Confirmer le rendez-vous</value></data>
+  <data name="Confirmar reserva" xml:space="preserve"><value>Confirmer la réservation</value></data>
+  <data name="ConfirmarClave" xml:space="preserve"><value>Confirmer le mot de passe</value></data>
+  <data name="Conoce WashPoints" xml:space="preserve"><value>Découvrir WashPoints</value></data>
+  <data name="Consulta el catálogo de cuidado automotriz." xml:space="preserve"><value>Parcourez notre catalogue d’entretien automobile.</value></data>
+  <data name="Consulta en Inicio los nombres, direcciones, teléfonos y correos de las sucursales. El detalle de una reserva muestra su fecha y horario." xml:space="preserve"><value>Consultez l’accueil pour connaître les noms, adresses, numéros de téléphone et e-mails des succursales. Le détail d’une réservation indique sa date et son horaire.</value></data>
+  <data name="Consulta tu tarjeta y los lavados que faltan para llegar a la meta de 10." xml:space="preserve"><value>Consultez votre carte pour savoir combien de lavages il vous reste avant d’en atteindre 10.</value></data>
+  <data name="Consulta tus comprobantes y gestiona las proformas de cada reserva." xml:space="preserve"><value>Consultez vos justificatifs et gérez les pro formas de chaque réservation.</value></data>
+  <data name="Consulta tus servicios" xml:space="preserve"><value>Consultez vos services</value></data>
+  <data name="Consultando horarios disponibles…" xml:space="preserve"><value>Recherche des créneaux disponibles…</value></data>
+  <data name="Consultar" xml:space="preserve"><value>Consulter</value></data>
+  <data name="Consultar asistente" xml:space="preserve"><value>Consulter l’assistant</value></data>
+  <data name="Consultar facturación" xml:space="preserve"><value>Consulter la facturation</value></data>
+  <data name="Consultar otro tema" xml:space="preserve"><value>Consulter un autre sujet</value></data>
+  <data name="Consultar sucursal" xml:space="preserve"><value>Consulter la succursale</value></data>
+  <data name="Consultar tarjetas" xml:space="preserve"><value>Consulter les cartes</value></data>
+  <data name="Consultar tema" xml:space="preserve"><value>Consulter le sujet</value></data>
+  <data name="Consultar una cita" xml:space="preserve"><value>Consulter un rendez-vous</value></data>
+  <data name="Consultar WashPoints" xml:space="preserve"><value>Consulter WashPoints</value></data>
+  <data name="Consultas de WashLabs" xml:space="preserve"><value>Liens rapides WashLabs</value></data>
+  <data name="Continuar" xml:space="preserve"><value>Continuer</value></data>
+  <data name="Contraseña" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="Correo" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Correo electrónico" xml:space="preserve"><value>Adresse e-mail</value></data>
+  <data name="Correo:" xml:space="preserve"><value>E-mail :</value></data>
+  <data name="Correo.Recordatorio.Cuerpo" xml:space="preserve"><value>Bonjour {0},&#10;&#10;Votre réservation est prévue demain, le {1}, de {2} à {3}.&#10;Succursale : {4}&#10;Service : {5}&#10;&#10;Connectez-vous à votre compte WashLabs pour consulter et confirmer le rendez-vous :&#10;{6}</value></data>
+  <data name="Creada el" xml:space="preserve"><value>Créée le</value></data>
+  <data name="Crear bloqueo" xml:space="preserve"><value>Créer une fermeture</value></data>
+  <data name="Crear cuenta" xml:space="preserve"><value>Créer un compte</value></data>
+  <data name="Crear horario" xml:space="preserve"><value>Créer un horaire</value></data>
+  <data name="Crear producto" xml:space="preserve"><value>Créer un produit</value></data>
+  <data name="Crear servicio" xml:space="preserve"><value>Créer un service</value></data>
+  <data name="Crear sucursal" xml:space="preserve"><value>Créer une succursale</value></data>
+  <data name="CUIDADO AUTOMOTRIZ" xml:space="preserve"><value>ENTRETIEN AUTOMOBILE</value></data>
+  <data name="Curso ISW-711 PAWII" xml:space="preserve"><value>Cours ISW-711 PAWII</value></data>
+  <data name="Demasiados intentos. Espera un minuto y vuelve a intentar." xml:space="preserve"><value>Trop de tentatives. Attendez une minute et réessayez.</value></data>
+  <data name="Descripcion" xml:space="preserve"><value>Description</value></data>
+  <data name="Descripción" xml:space="preserve"><value>Description</value></data>
+  <data name="Descubrir servicios" xml:space="preserve"><value>Découvrir les services</value></data>
+  <data name="Descuento:" xml:space="preserve"><value>Remise :</value></data>
+  <data name="Descuentos" xml:space="preserve"><value>Remises</value></data>
+  <data name="Desde" xml:space="preserve"><value>À partir de</value></data>
+  <data name="Detalle" xml:space="preserve"><value>Détails</value></data>
+  <data name="Detalle de bloqueo" xml:space="preserve"><value>Détail de la fermeture</value></data>
+  <data name="Detalle de horario" xml:space="preserve"><value>Détail de l’horaire</value></data>
+  <data name="Detalle de la orden" xml:space="preserve"><value>Détail de la commande</value></data>
+  <data name="Detalle de sucursal" xml:space="preserve"><value>Détail de la succursale</value></data>
+  <data name="Detalle del usuario" xml:space="preserve"><value>Détail de l’utilisateur</value></data>
+  <data name="Detalle del vehículo" xml:space="preserve"><value>Détail du véhicule</value></data>
+  <data name="Día" xml:space="preserve"><value>Jour</value></data>
+  <data name="Direccion" xml:space="preserve"><value>Adresse</value></data>
+  <data name="Dirección" xml:space="preserve"><value>Adresse</value></data>
+  <data name="Dirección exacta" xml:space="preserve"><value>Adresse complète</value></data>
+  <data name="Directorio de usuarios" xml:space="preserve"><value>Répertoire des utilisateurs</value></data>
+  <data name="Disponibilidad" xml:space="preserve"><value>Disponibilité</value></data>
+  <data name="Documento" xml:space="preserve"><value>Document</value></data>
+  <data name="Documento emitido. La emisión de esta factura no acredita un pago." xml:space="preserve"><value>Facture émise. Son émission ne constitue pas une preuve de paiement.</value></data>
+  <data name="Documentos" xml:space="preserve"><value>Documents</value></data>
+  <data name="Documentos definitivos" xml:space="preserve"><value>Documents définitifs</value></data>
+  <data name="Duración" xml:space="preserve"><value>Durée</value></data>
+  <data name="Duración de los servicios" xml:space="preserve"><value>Durée des services</value></data>
+  <data name="Duración en minutos" xml:space="preserve"><value>Durée en minutes</value></data>
+  <data name="Editar" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Editar producto" xml:space="preserve"><value>Modifier le produit</value></data>
+  <data name="Editar servicio" xml:space="preserve"><value>Modifier le service</value></data>
+  <data name="Editar sucursal" xml:space="preserve"><value>Modifier la succursale</value></data>
+  <data name="Editar vehículo" xml:space="preserve"><value>Modifier le véhicule</value></data>
+  <data name="Ej. 125" xml:space="preserve"><value>Ex. 125</value></data>
+  <data name="El año debe estar entre 1950 y 2100." xml:space="preserve"><value>L’année doit être comprise entre 1950 et 2100.</value></data>
+  <data name="El bloqueo se sobrepone con una cita existente de la sucursal." xml:space="preserve"><value>La fermeture chevauche un rendez-vous existant dans cette succursale.</value></data>
+  <data name="El bloqueo seleccionado se superpone con otro bloqueo registrado para esta sucursal." xml:space="preserve"><value>La fermeture choisie chevauche une autre fermeture de cette succursale.</value></data>
+  <data name="El bloqueo seleccionado se superpone con un horario registrado para esta sucursal." xml:space="preserve"><value>La fermeture choisie chevauche un horaire enregistré pour cette succursale.</value></data>
+  <data name="El canje de WashPoints quedó disponible para otra reserva." xml:space="preserve"><value>Votre récompense WashPoints est disponible pour une autre réservation.</value></data>
+  <data name="El contenido de la imagen no coincide con su extensión y tipo PNG, JPEG o WEBP." xml:space="preserve"><value>Le contenu de l’image ne correspond pas à son type et à son extension PNG, JPEG ou WebP.</value></data>
+  <data name="El correo admite hasta 150 caracteres." xml:space="preserve"><value>L’adresse e-mail peut contenir jusqu’à 150 caractères.</value></data>
+  <data name="El correo es obligatorio." xml:space="preserve"><value>L’adresse e-mail est obligatoire.</value></data>
+  <data name="El correo o la contraseña no son correctos." xml:space="preserve"><value>L’adresse e-mail ou le mot de passe est incorrect.</value></data>
+  <data name="El cuidado que tu vehículo merece." xml:space="preserve"><value>Le soin que mérite votre véhicule.</value></data>
+  <data name="El detalle continúa en casa." xml:space="preserve"><value>Prenez aussi soin de votre voiture à la maison.</value></data>
+  <data name="El encargado puede marcar un servicio como completado desde el detalle de una reserva. El lavado se acredita una sola vez a la matrícula." xml:space="preserve"><value>Le responsable peut marquer un service comme terminé dans le détail de la réservation. Le lavage est crédité une seule fois à la plaque.</value></data>
+  <data name="El horario acaba de cambiar. Consulta la disponibilidad nuevamente." xml:space="preserve"><value>L’horaire vient de changer. Vérifiez à nouveau les disponibilités.</value></data>
+  <data name="El horario no está disponible. Selecciona otro horario." xml:space="preserve"><value>Ce créneau est indisponible. Choisissez-en un autre.</value></data>
+  <data name="El horario seleccionado se superpone con otro horario registrado para esta sucursal." xml:space="preserve"><value>L’horaire choisi chevauche un horaire existant pour cette succursale.</value></data>
+  <data name="El horario seleccionado se superpone con un bloqueo registrado para esta sucursal." xml:space="preserve"><value>L’horaire choisi chevauche une fermeture de cette succursale.</value></data>
+  <data name="El intervalo se guardará únicamente para la fecha seleccionada. Se comprueban también los horarios recurrentes existentes." xml:space="preserve"><value>Ce créneau s’applique uniquement à la date sélectionnée. Les horaires récurrents existants sont également vérifiés.</value></data>
+  <data name="El motivo admite hasta 300 caracteres." xml:space="preserve"><value>Le motif peut contenir jusqu’à 300 caractères.</value></data>
+  <data name="El motivo del bloqueo es obligatorio." xml:space="preserve"><value>Le motif de la fermeture est obligatoire.</value></data>
+  <data name="El nombre admite hasta 100 caracteres." xml:space="preserve"><value>Le nom peut contenir jusqu’à 100 caractères.</value></data>
+  <data name="El nombre admite hasta 120 caracteres." xml:space="preserve"><value>Le nom peut contenir jusqu’à 120 caractères.</value></data>
+  <data name="El nombre es obligatorio." xml:space="preserve"><value>Le nom est obligatoire.</value></data>
+  <data name="El número de documento debe ser positivo." xml:space="preserve"><value>Le numéro de document doit être positif.</value></data>
+  <data name="El precio admite hasta dos decimales." xml:space="preserve"><value>Le prix peut comporter jusqu’à deux décimales.</value></data>
+  <data name="El precio debe ser mayor que cero." xml:space="preserve"><value>Le prix doit être supérieur à zéro.</value></data>
+  <data name="El producto solicitado no existe o no está disponible." xml:space="preserve"><value>Le produit demandé n’existe pas ou est indisponible.</value></data>
+  <data name="El producto ya no existe." xml:space="preserve"><value>Le produit n’existe plus.</value></data>
+  <data name="El progreso de cada vehículo, identificado por su matrícula." xml:space="preserve"><value>Suivez la progression de chaque véhicule par sa plaque.</value></data>
+  <data name="El registro de clientes no está disponible." xml:space="preserve"><value>L’inscription des clients est indisponible.</value></data>
+  <data name="El rol actual no es válido." xml:space="preserve"><value>Le rôle actuel n’est pas valide.</value></data>
+  <data name="El rol o la sucursal del usuario cambiaron. Vuelva a abrir el formulario antes de guardar." xml:space="preserve"><value>Le rôle ou la succursale de l’utilisateur a changé. Rouvrez le formulaire avant d’enregistrer.</value></data>
+  <data name="El servicio no tiene un precio válido." xml:space="preserve"><value>Le service ne comporte pas de prix valide.</value></data>
+  <data name="El servicio ya no existe." xml:space="preserve"><value>Le service n’existe plus.</value></data>
+  <data name="El SKU admite hasta 50 caracteres." xml:space="preserve"><value>Le SKU peut contenir jusqu’à 50 caractères.</value></data>
+  <data name="El SKU admite letras sin acentos, números, puntos, guiones y barras." xml:space="preserve"><value>Le SKU peut contenir des lettres sans accent, des chiffres, des points, des tirets et des barres obliques.</value></data>
+  <data name="El teléfono admite hasta 25 caracteres." xml:space="preserve"><value>Le numéro de téléphone peut contenir jusqu’à 25 caractères.</value></data>
+  <data name="El teléfono es obligatorio." xml:space="preserve"><value>Le numéro de téléphone est obligatoire.</value></data>
+  <data name="El tipo de lavado admite hasta 30 caracteres." xml:space="preserve"><value>Le type de lavage peut contenir jusqu’à 30 caractères.</value></data>
+  <data name="El usuario debe estar activo para cambiar su rol." xml:space="preserve"><value>L’utilisateur doit être actif pour que son rôle puisse être modifié.</value></data>
+  <data name="El usuario no existe." xml:space="preserve"><value>L’utilisateur n’existe pas.</value></data>
+  <data name="El usuario no puede registrar esta reserva." xml:space="preserve"><value>Cet utilisateur ne peut pas créer cette réservation.</value></data>
+  <data name="El usuario no tiene acceso al historial de reservas." xml:space="preserve"><value>L’utilisateur ne peut pas accéder à l’historique des réservations.</value></data>
+  <data name="El usuario ya tiene el rol seleccionado." xml:space="preserve"><value>L’utilisateur possède déjà le rôle sélectionné.</value></data>
+  <data name="El valor ingresado en {0} no es válido." xml:space="preserve"><value>La valeur saisie pour {0} est invalide.</value></data>
+  <data name="El vehículo seleccionado no pertenece al cliente." xml:space="preserve"><value>Le véhicule choisi n’appartient pas au client.</value></data>
+  <data name="El vehículo ya tiene una reserva en ese horario." xml:space="preserve"><value>Le véhicule a déjà une réservation à cette heure.</value></data>
+  <data name="Elegir hora" xml:space="preserve"><value>Choisir une heure</value></data>
+  <data name="Emisión:" xml:space="preserve"><value>Émise le :</value></data>
+  <data name="Emitida" xml:space="preserve"><value>Émise</value></data>
+  <data name="Emitir factura" xml:space="preserve"><value>Émettre la facture</value></data>
+  <data name="Encabezado" xml:space="preserve"><value>En-tête</value></data>
+  <data name="Encargado" xml:space="preserve"><value>Responsable</value></data>
+  <data name="Encargado:" xml:space="preserve"><value>Responsable :</value></data>
+  <data name="Encargados" xml:space="preserve"><value>Responsables</value></data>
+  <data name="Encargados asignados" xml:space="preserve"><value>Responsables affectés</value></data>
+  <data name="Encuentra lo que necesitas" xml:space="preserve"><value>Trouvez ce dont vous avez besoin</value></data>
+  <data name="Encuentra tu WashLabs." xml:space="preserve"><value>Trouvez votre WashLabs.</value></data>
+  <data name="Enlaces del pie de página" xml:space="preserve"><value>Liens du pied de page</value></data>
+  <data name="Entre 12 y 128 caracteres." xml:space="preserve"><value>Entre 12 et 128 caractères.</value></data>
+  <data name="Equivalente en dólares" xml:space="preserve"><value>Équivalent en dollars américains</value></data>
+  <data name="Equivalente en dólares no disponible" xml:space="preserve"><value>Équivalent en dollars indisponible</value></data>
+  <data name="Esta cita ya no se puede confirmar." xml:space="preserve"><value>Ce rendez-vous ne peut plus être confirmé.</value></data>
+  <data name="Esta matrícula tiene un Wash Express gratis. Selecciona Wash Express para usar la recompensa." xml:space="preserve"><value>Cette plaque donne droit à un Wash Express gratuit. Choisissez Wash Express pour utiliser la récompense.</value></data>
+  <data name="Esta pregunta no tiene opciones disponibles." xml:space="preserve"><value>Aucune option n’est disponible pour cette question.</value></data>
+  <data name="Esta pregunta todavía no tiene opciones disponibles." xml:space="preserve"><value>Cette question ne propose pas encore d’options.</value></data>
+  <data name="Esta reserva no tiene respuestas registradas." xml:space="preserve"><value>Aucune réponse enregistrée pour cette réservation.</value></data>
+  <data name="Estado" xml:space="preserve"><value>Statut</value></data>
+  <data name="Estado de facturación" xml:space="preserve"><value>État de facturation</value></data>
+  <data name="Estado del Usuario" xml:space="preserve"><value>État de l’utilisateur</value></data>
+  <data name="Estado:" xml:space="preserve"><value>État :</value></data>
+  <data name="Este artículo ya está en el documento." xml:space="preserve"><value>Cet article figure déjà sur le document.</value></data>
+  <data name="Este campo es obligatorio." xml:space="preserve"><value>Ce champ est obligatoire.</value></data>
+  <data name="Este cliente no tiene vehículos registrados." xml:space="preserve"><value>Ce client n’a aucun véhicule enregistré.</value></data>
+  <data name="Este vehículo aún no tiene lavados completados." xml:space="preserve"><value>Ce véhicule n’a encore aucun lavage terminé.</value></data>
+  <data name="Explora nuestros servicios" xml:space="preserve"><value>Explorez nos services</value></data>
+  <data name="Explorar catálogo" xml:space="preserve"><value>Explorer le catalogue</value></data>
+  <data name="Exterior" xml:space="preserve"><value>Extérieur</value></data>
+  <data name="Factura" xml:space="preserve"><value>Facture</value></data>
+  <data name="Factura emitida correctamente." xml:space="preserve"><value>Facture émise.</value></data>
+  <data name="Facturación" xml:space="preserve"><value>Facturation</value></data>
+  <data name="Facturado" xml:space="preserve"><value>Facturé</value></data>
+  <data name="Facturado a" xml:space="preserve"><value>Facturé à</value></data>
+  <data name="Facturas" xml:space="preserve"><value>Factures</value></data>
+  <data name="Facturas vigentes de la búsqueda. No representa pagos." xml:space="preserve"><value>Factures valides correspondant à la recherche. Ce total ne représente pas les paiements.</value></data>
+  <data name="Faltan {0} lavados para obtener un Wash Express gratis." xml:space="preserve"><value>Lavages restants pour un Wash Express gratuit : {0}.</value></data>
+  <data name="Fecha" xml:space="preserve"><value>Date</value></data>
+  <data name="Fecha / vigencia" xml:space="preserve"><value>Date / période de validité</value></data>
+  <data name="Fecha de emisión" xml:space="preserve"><value>Date d’émission</value></data>
+  <data name="Fecha de facturación:" xml:space="preserve"><value>Date de facturation :</value></data>
+  <data name="Fecha de nacimiento" xml:space="preserve"><value>Date de naissance</value></data>
+  <data name="Fecha de registro" xml:space="preserve"><value>Date d’inscription</value></data>
+  <data name="Fecha específica" xml:space="preserve"><value>Date précise</value></data>
+  <data name="Fecha final" xml:space="preserve"><value>Date de fin</value></data>
+  <data name="Fecha inicial" xml:space="preserve"><value>Date de début</value></data>
+  <data name="Fecha y hora" xml:space="preserve"><value>Date et heure</value></data>
+  <data name="FechaNacimiento" xml:space="preserve"><value>Date de naissance</value></data>
+  <data name="Fechas y servicios" xml:space="preserve"><value>Dates et services</value></data>
+  <data name="Filtrar" xml:space="preserve"><value>Filtrer</value></data>
+  <data name="Filtros de facturación" xml:space="preserve"><value>Filtres de facturation</value></data>
+  <data name="Fin" xml:space="preserve"><value>Fin</value></data>
+  <data name="Finalizar la orden" xml:space="preserve"><value>Finaliser la commande</value></data>
+  <data name="Finalizar un servicio" xml:space="preserve"><value>Terminer un service</value></data>
+  <data name="Fotografía del servicio no disponible" xml:space="preserve"><value>Photo du service indisponible</value></data>
+  <data name="Gestión de sucursales y encargados" xml:space="preserve"><value>Gestion des succursales et des responsables</value></data>
+  <data name="Gestión de usuarios y roles" xml:space="preserve"><value>Gestion des utilisateurs et des rôles</value></data>
+  <data name="Gestión de vehículos registrados" xml:space="preserve"><value>Gestion des véhicules enregistrés</value></data>
+  <data name="Grande" xml:space="preserve"><value>Grand</value></data>
+  <data name="Guardar" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Guardar bloqueo" xml:space="preserve"><value>Enregistrer la fermeture</value></data>
+  <data name="Guardar cantidad" xml:space="preserve"><value>Enregistrer la quantité</value></data>
+  <data name="Guardar horario" xml:space="preserve"><value>Enregistrer l’horaire</value></data>
+  <data name="Guardar producto" xml:space="preserve"><value>Enregistrer le produit</value></data>
+  <data name="Guardar rol" xml:space="preserve"><value>Enregistrer le rôle</value></data>
+  <data name="Guardar servicio" xml:space="preserve"><value>Enregistrer le service</value></data>
+  <data name="Guardar sucursal" xml:space="preserve"><value>Enregistrer la succursale</value></data>
+  <data name="Guardar vehículo" xml:space="preserve"><value>Enregistrer le véhicule</value></data>
+  <data name="Historial de facturas y proformas" xml:space="preserve"><value>Historique des factures et pro formas</value></data>
+  <data name="Historial de reservas" xml:space="preserve"><value>Historique des réservations</value></data>
+  <data name="Historial de reservas de todas las sucursales." xml:space="preserve"><value>Historique des réservations de toutes les succursales.</value></data>
+  <data name="Historial de reservas de tu sucursal." xml:space="preserve"><value>Historique des réservations de votre succursale.</value></data>
+  <data name="Historial de tus reservas." xml:space="preserve"><value>Historique de vos réservations.</value></data>
+  <data name="Historial y comprobantes" xml:space="preserve"><value>Historique et justificatifs</value></data>
+  <data name="Hora de inicio" xml:space="preserve"><value>Heure de début</value></data>
+  <data name="Hora final" xml:space="preserve"><value>Heure de fin</value></data>
+  <data name="Hora inicial" xml:space="preserve"><value>Heure de début</value></data>
+  <data name="Horario" xml:space="preserve"><value>Horaire</value></data>
+  <data name="Horario de la reserva" xml:space="preserve"><value>Horaire de la réservation</value></data>
+  <data name="Horario guardado correctamente." xml:space="preserve"><value>Horaire enregistré.</value></data>
+  <data name="Horarios" xml:space="preserve"><value>Horaires</value></data>
+  <data name="Horarios disponibles" xml:space="preserve"><value>Créneaux disponibles</value></data>
+  <data name="Horarios puntuales y recurrentes de la sucursal" xml:space="preserve"><value>Horaires ponctuels et récurrents de la succursale</value></data>
+  <data name="Horarios y bloqueos" xml:space="preserve"><value>Horaires et fermetures</value></data>
+  <data name="Horarios y sucursales" xml:space="preserve"><value>Horaires et succursales</value></data>
+  <data name="Id Usuario" xml:space="preserve"><value>Identifiant utilisateur</value></data>
+  <data name="Identificación" xml:space="preserve"><value>Numéro d’identité</value></data>
+  <data name="Identificación:" xml:space="preserve"><value>Numéro d’identité :</value></data>
+  <data name="Identificador:" xml:space="preserve"><value>Identifiant :</value></data>
+  <data name="Idioma" xml:space="preserve"><value>Langue</value></data>
+  <data name="Imagen actual" xml:space="preserve"><value>Image actuelle</value></data>
+  <data name="Imagen actual del servicio" xml:space="preserve"><value>Image actuelle du service</value></data>
+  <data name="Imagen del producto" xml:space="preserve"><value>Image du produit</value></data>
+  <data name="Imagen del servicio" xml:space="preserve"><value>Image du service</value></data>
+  <data name="Imagen no disponible" xml:space="preserve"><value>Image indisponible</value></data>
+  <data name="Importe antes de descuentos" xml:space="preserve"><value>Montant avant remises</value></data>
+  <data name="Imprimir" xml:space="preserve"><value>Imprimer</value></data>
+  <data name="Inactiva" xml:space="preserve"><value>Inactive</value></data>
+  <data name="Inactivo" xml:space="preserve"><value>Inactif</value></data>
+  <data name="Indica el modelo." xml:space="preserve"><value>Indiquez le modèle.</value></data>
+  <data name="Indica la marca y el modelo." xml:space="preserve"><value>Indiquez la marque et le modèle.</value></data>
+  <data name="Indica la marca." xml:space="preserve"><value>Indiquez la marque.</value></data>
+  <data name="Indica la matrícula." xml:space="preserve"><value>Indiquez la plaque d’immatriculation.</value></data>
+  <data name="Indica tu correo." xml:space="preserve"><value>Indiquez votre adresse e-mail.</value></data>
+  <data name="Indica tu dirección." xml:space="preserve"><value>Indiquez votre adresse.</value></data>
+  <data name="Indica tu fecha de nacimiento." xml:space="preserve"><value>Indiquez votre date de naissance.</value></data>
+  <data name="Indica tu identificación." xml:space="preserve"><value>Indiquez votre numéro d’identité.</value></data>
+  <data name="Indica tu nombre." xml:space="preserve"><value>Indiquez votre nom.</value></data>
+  <data name="Indica tu teléfono." xml:space="preserve"><value>Indiquez votre numéro de téléphone.</value></data>
+  <data name="Indica un correo válido." xml:space="preserve"><value>Indiquez une adresse e-mail valide.</value></data>
+  <data name="Indica una contraseña." xml:space="preserve"><value>Saisissez un mot de passe.</value></data>
+  <data name="Información de la cuenta" xml:space="preserve"><value>Informations du compte</value></data>
+  <data name="Información de sucursales" xml:space="preserve"><value>Informations sur les succursales</value></data>
+  <data name="Información general" xml:space="preserve"><value>Informations générales</value></data>
+  <data name="Información para el servicio" xml:space="preserve"><value>Informations sur le service</value></data>
+  <data name="Información sobre el programa de fidelización." xml:space="preserve"><value>Informations sur le programme de fidélité.</value></data>
+  <data name="Información sobre productos de cuidado vehicular." xml:space="preserve"><value>Informations sur les produits d’entretien automobile.</value></data>
+  <data name="Información sobre tipos de lavado y detallado." xml:space="preserve"><value>Informations sur les options de lavage et de finition.</value></data>
+  <data name="Ingrese el nombre." xml:space="preserve"><value>Saisissez le nom.</value></data>
+  <data name="Ingrese el tipo de lavado." xml:space="preserve"><value>Saisissez le type de lavage.</value></data>
+  <data name="Ingrese horas con precisión de minutos, sin segundos." xml:space="preserve"><value>Saisissez les heures et les minutes sans les secondes.</value></data>
+  <data name="Ingrese la descripción." xml:space="preserve"><value>Saisissez la description.</value></data>
+  <data name="Ingrese la marca." xml:space="preserve"><value>Saisissez la marque.</value></data>
+  <data name="Ingrese la presentación." xml:space="preserve"><value>Saisissez le conditionnement.</value></data>
+  <data name="Ingrese un correo electrónico válido." xml:space="preserve"><value>Saisissez une adresse e-mail valide.</value></data>
+  <data name="Ingrese un número válido en {0}." xml:space="preserve"><value>Saisissez un nombre valide pour {0}.</value></data>
+  <data name="Ingrese un teléfono de Costa Rica de 8 dígitos, con prefijo +506 opcional." xml:space="preserve"><value>Saisissez un numéro costaricien à 8 chiffres. Le préfixe +506 est facultatif.</value></data>
+  <data name="Ingrese una tarifa mayor que cero." xml:space="preserve"><value>Saisissez un tarif supérieur à zéro.</value></data>
+  <data name="Iniciar sesión" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Inicio" xml:space="preserve"><value>Accueil</value></data>
+  <data name="Intenta nuevamente. Si el problema continúa, comunica el identificador de la solicitud al encargado." xml:space="preserve"><value>Réessayez. Si le problème persiste, transmettez l’identifiant de la demande au responsable.</value></data>
+  <data name="Interior" xml:space="preserve"><value>Intérieur</value></data>
+  <data name="Intermedio" xml:space="preserve"><value>Intermédiaire</value></data>
+  <data name="IVA" xml:space="preserve"><value>TVA</value></data>
+  <data name="La agenda está siendo actualizada. Intente guardar de nuevo." xml:space="preserve"><value>Le planning est en cours de mise à jour. Réessayez d’enregistrer.</value></data>
+  <data name="La búsqueda de cliente admite hasta 120 caracteres." xml:space="preserve"><value>La recherche de client peut contenir jusqu’à 120 caractères.</value></data>
+  <data name="La cantidad no cubre el descuento registrado." xml:space="preserve"><value>La quantité ne couvre pas la remise enregistrée.</value></data>
+  <data name="La categoría seleccionada no existe." xml:space="preserve"><value>La catégorie sélectionnée n’existe pas.</value></data>
+  <data name="La descripción admite hasta 500 caracteres." xml:space="preserve"><value>La description peut contenir jusqu’à 500 caractères.</value></data>
+  <data name="La descripción admite hasta 700 caracteres." xml:space="preserve"><value>La description peut contenir jusqu’à 700 caractères.</value></data>
+  <data name="La descripción es obligatoria." xml:space="preserve"><value>La description est obligatoire.</value></data>
+  <data name="La dirección admite hasta 300 caracteres." xml:space="preserve"><value>L’adresse peut contenir jusqu’à 300 caractères.</value></data>
+  <data name="La dirección es obligatoria." xml:space="preserve"><value>L’adresse est obligatoire.</value></data>
+  <data name="La duración debe ser mayor que cero, en minutos." xml:space="preserve"><value>Saisissez une durée en minutes supérieure à zéro.</value></data>
+  <data name="La duración depende del servicio y se muestra en el catálogo antes de reservar." xml:space="preserve"><value>La durée varie selon le service et est indiquée dans le catalogue avant la réservation.</value></data>
+  <data name="La fecha debe ser igual o posterior a la fecha actual de Costa Rica." xml:space="preserve"><value>La date doit correspondre à aujourd’hui ou à une date ultérieure au Costa Rica.</value></data>
+  <data name="La fecha es obligatoria." xml:space="preserve"><value>La date est obligatoire.</value></data>
+  <data name="La fecha inicial no puede ser posterior a la final." xml:space="preserve"><value>La date de début ne peut pas être postérieure à la date de fin.</value></data>
+  <data name="La hora final es obligatoria." xml:space="preserve"><value>L’heure de fin est obligatoire.</value></data>
+  <data name="La hora inicial debe ser menor que la hora final." xml:space="preserve"><value>L’heure de début doit précéder l’heure de fin.</value></data>
+  <data name="La hora inicial es obligatoria." xml:space="preserve"><value>L’heure de début est obligatoire.</value></data>
+  <data name="La imagen debe contener datos y pesar como máximo 2 MB." xml:space="preserve"><value>L’image doit contenir des données et ne pas dépasser 2 Mo.</value></data>
+  <data name="La imagen supera los 2 MB." xml:space="preserve"><value>L’image dépasse 2 Mo.</value></data>
+  <data name="La marca admite hasta 80 caracteres." xml:space="preserve"><value>La marque peut contenir jusqu’à 80 caractères.</value></data>
+  <data name="La página solicitada no existe o el registro no está disponible." xml:space="preserve"><value>La page demandée n’existe pas ou le dossier est indisponible.</value></data>
+  <data name="La presentación admite hasta 100 caracteres." xml:space="preserve"><value>Le conditionnement peut contenir jusqu’à 100 caractères.</value></data>
+  <data name="La selección de encargados no es válida." xml:space="preserve"><value>La sélection des responsables n’est pas valide.</value></data>
+  <data name="La sesión no corresponde a un administrador activo." xml:space="preserve"><value>Cette session n’appartient pas à un administrateur actif.</value></data>
+  <data name="La sucursal no existe o está inactiva." xml:space="preserve"><value>La succursale n’existe pas ou est inactive.</value></data>
+  <data name="La sucursal seleccionada no está disponible para este usuario." xml:space="preserve"><value>La succursale sélectionnée n’est pas accessible à cet utilisateur.</value></data>
+  <data name="La tarifa admite hasta dos decimales." xml:space="preserve"><value>Le tarif peut comporter jusqu’à deux décimales.</value></data>
+  <data name="Las contraseñas no coinciden." xml:space="preserve"><value>Les mots de passe ne correspondent pas.</value></data>
+  <data name="Las observaciones no pueden superar los 700 caracteres." xml:space="preserve"><value>Les remarques ne peuvent pas dépasser 700 caractères.</value></data>
+  <data name="Las reservas disponibles para tu usuario aparecerán aquí." xml:space="preserve"><value>Les réservations accessibles à votre compte apparaîtront ici.</value></data>
+  <data name="lavados acumulados" xml:space="preserve"><value>lavages cumulés</value></data>
+  <data name="Limpiar" xml:space="preserve"><value>Effacer</value></data>
+  <data name="Limpiar filtros" xml:space="preserve"><value>Effacer les filtres</value></data>
+  <data name="Línea retirada. Los totales de la proforma se recalcularon." xml:space="preserve"><value>Ligne retirée. Les totaux de la pro forma ont été recalculés.</value></data>
+  <data name="Líneas de detalle" xml:space="preserve"><value>Lignes de détail</value></data>
+  <data name="Lista de Usuarios" xml:space="preserve"><value>Liste des utilisateurs</value></data>
+  <data name="Los servicios inactivos no se ofrecen en el catálogo público." xml:space="preserve"><value>Les services inactifs sont masqués dans le catalogue public.</value></data>
+  <data name="Los usuarios aparecerán aquí cuando se registren en WashLabs." xml:space="preserve"><value>Les utilisateurs apparaîtront ici après leur inscription à WashLabs.</value></data>
+  <data name="Mantener mi sesión" xml:space="preserve"><value>Rester connecté</value></data>
+  <data name="Mantenimiento de horarios y bloqueos" xml:space="preserve"><value>Gérer les horaires et les fermetures</value></data>
+  <data name="Mantenimiento de productos" xml:space="preserve"><value>Gérer les produits</value></data>
+  <data name="Mantenimiento de servicios" xml:space="preserve"><value>Gérer les services</value></data>
+  <data name="Mantenimiento de sucursales" xml:space="preserve"><value>Gérer les succursales</value></data>
+  <data name="Mantenimiento de usuarios" xml:space="preserve"><value>Gérer les utilisateurs</value></data>
+  <data name="Mantenimiento de vehículos" xml:space="preserve"><value>Gérer les véhicules</value></data>
+  <data name="Marca" xml:space="preserve"><value>Marque</value></data>
+  <data name="Marca y modelo" xml:space="preserve"><value>Marque et modèle</value></data>
+  <data name="Matricula" xml:space="preserve"><value>Immatriculation</value></data>
+  <data name="Matrícula" xml:space="preserve"><value>Immatriculation</value></data>
+  <data name="Matrícula del vehículo" xml:space="preserve"><value>Plaque d’immatriculation</value></data>
+  <data name="Matrículas registradas" xml:space="preserve"><value>Plaques immatriculées</value></data>
+  <data name="Mayor importe" xml:space="preserve"><value>Montant le plus élevé</value></data>
+  <data name="Mediano" xml:space="preserve"><value>Moyen</value></data>
+  <data name="Menor importe" xml:space="preserve"><value>Montant le plus faible</value></data>
+  <data name="Menú" xml:space="preserve"><value>Menu</value></data>
+  <data name="Mi tarjeta WashPoints" xml:space="preserve"><value>Ma carte WashPoints</value></data>
+  <data name="Mi WashLabs" xml:space="preserve"><value>Mon WashLabs</value></data>
+  <data name="Minimizar" xml:space="preserve"><value>Réduire</value></data>
+  <data name="Minimizar asistente" xml:space="preserve"><value>Réduire l’assistant</value></data>
+  <data name="Mis vehículos" xml:space="preserve"><value>Mes véhicules</value></data>
+  <data name="Modelo" xml:space="preserve"><value>Modèle</value></data>
+  <data name="Mostrar" xml:space="preserve"><value>Afficher</value></data>
+  <data name="Mostrar contraseña" xml:space="preserve"><value>Afficher le mot de passe</value></data>
+  <data name="Motivo" xml:space="preserve"><value>Motif</value></data>
+  <data name="Navegación principal" xml:space="preserve"><value>Navigation principale</value></data>
+  <data name="Ningún archivo seleccionado" xml:space="preserve"><value>Aucun fichier sélectionné</value></data>
+  <data name="Nivel de detalle" xml:space="preserve"><value>Niveau de finition</value></data>
+  <data name="NivelDetalle" xml:space="preserve"><value>Niveau de finition</value></data>
+  <data name="No" xml:space="preserve"><value>Non</value></data>
+  <data name="No asistió" xml:space="preserve"><value>Absent</value></data>
+  <data name="No encontramos documentos con estos criterios." xml:space="preserve"><value>Aucun document ne correspond à ces critères.</value></data>
+  <data name="No encontramos productos." xml:space="preserve"><value>Aucun produit trouvé.</value></data>
+  <data name="No está configurado el estado inicial de las reservas." xml:space="preserve"><value>L’état initial des réservations n’a pas été configuré.</value></data>
+  <data name="No hay bloqueos registrados." xml:space="preserve"><value>Aucune fermeture enregistrée.</value></data>
+  <data name="No hay clientes o servicios disponibles para registrar una reserva." xml:space="preserve"><value>Aucun client ou service disponible pour créer une réservation.</value></data>
+  <data name="No hay encargados disponibles." xml:space="preserve"><value>Aucun responsable disponible.</value></data>
+  <data name="No hay horarios disponibles para esa fecha y servicio. Selecciona otra fecha." xml:space="preserve"><value>Aucun créneau disponible pour cette date et ce service. Choisissez une autre date.</value></data>
+  <data name="No hay horarios registrados." xml:space="preserve"><value>Aucun horaire enregistré.</value></data>
+  <data name="No hay productos activos disponibles." xml:space="preserve"><value>Aucun produit actif disponible.</value></data>
+  <data name="No hay productos registrados." xml:space="preserve"><value>Aucun produit enregistré.</value></data>
+  <data name="No hay reservas registradas." xml:space="preserve"><value>Aucune réservation enregistrée.</value></data>
+  <data name="No hay servicios registrados." xml:space="preserve"><value>Aucun service enregistré.</value></data>
+  <data name="No hay sucursales registradas." xml:space="preserve"><value>Aucune succursale enregistrée.</value></data>
+  <data name="No hay temas disponibles en este momento." xml:space="preserve"><value>Aucun sujet disponible pour le moment.</value></data>
+  <data name="No hay temas disponibles." xml:space="preserve"><value>Aucun sujet disponible.</value></data>
+  <data name="No hay usuarios registrados." xml:space="preserve"><value>Aucun utilisateur inscrit.</value></data>
+  <data name="No hay vehículos registrados." xml:space="preserve"><value>Aucun véhicule enregistré.</value></data>
+  <data name="No pudimos cargar la consulta. Intenta nuevamente." xml:space="preserve"><value>Impossible de charger la demande. Réessayez.</value></data>
+  <data name="No registrada" xml:space="preserve"><value>Non renseignée</value></data>
+  <data name="No se permite modificar el rol de un administrador." xml:space="preserve"><value>Le rôle d’un administrateur ne peut pas être modifié.</value></data>
+  <data name="No se pudieron consultar los horarios. Cambia la fecha para intentar nuevamente." xml:space="preserve"><value>Impossible de consulter les créneaux. Modifiez la date pour réessayer.</value></data>
+  <data name="No se pudo actualizar el vehículo." xml:space="preserve"><value>Impossible de mettre à jour le véhicule.</value></data>
+  <data name="No se pudo agregar el producto. Revisa la cantidad, el estado y los permisos." xml:space="preserve"><value>Impossible d’ajouter le produit. Vérifiez la quantité, l’état et les autorisations.</value></data>
+  <data name="No se pudo agregar el servicio. Si ya está en la orden, revisa sus unidades." xml:space="preserve"><value>Impossible d’ajouter le service. S’il figure déjà dans la commande, vérifiez sa quantité.</value></data>
+  <data name="No se pudo cambiar la cantidad. Revisa las unidades, los descuentos y el estado de la proforma." xml:space="preserve"><value>Impossible de modifier la quantité. Vérifiez les unités, les remises et l’état de la pro forma.</value></data>
+  <data name="No se pudo completar el servicio. Revisa el estado, el vehículo y los permisos; si otra operación está en curso, intenta nuevamente." xml:space="preserve"><value>Impossible de terminer le service. Vérifiez l’état, le véhicule et les autorisations. Si une autre opération est en cours, réessayez.</value></data>
+  <data name="No se pudo completar la cita. Revisa el estado y los permisos de la orden." xml:space="preserve"><value>Impossible de terminer le rendez-vous. Vérifiez l’état et les autorisations de la commande.</value></data>
+  <data name="No se pudo crear la cuenta." xml:space="preserve"><value>Impossible de créer le compte.</value></data>
+  <data name="No se pudo emitir la factura. Revisa el cliente, la sucursal, las líneas y las cantidades." xml:space="preserve"><value>Impossible d’émettre la facture. Vérifiez le client, la succursale, les lignes et les quantités.</value></data>
+  <data name="No se pudo guardar el producto. Verifique los valores y la categoría seleccionada." xml:space="preserve"><value>Impossible d’enregistrer le produit. Vérifiez les valeurs et la catégorie sélectionnée.</value></data>
+  <data name="No se pudo guardar el servicio. Revise los valores e intente nuevamente." xml:space="preserve"><value>Impossible d’enregistrer le service. Vérifiez les valeurs et réessayez.</value></data>
+  <data name="No se pudo guardar la imagen. Intente nuevamente." xml:space="preserve"><value>Impossible d’enregistrer l’image. Réessayez.</value></data>
+  <data name="No se pudo leer la imagen. Seleccione otro archivo PNG, JPG/JPEG o WEBP." xml:space="preserve"><value>Impossible de lire l’image. Choisissez un autre fichier PNG, JPG/JPEG ou WebP.</value></data>
+  <data name="No se pudo procesar la solicitud" xml:space="preserve"><value>Impossible de traiter la demande</value></data>
+  <data name="No se pudo procesar la solicitud. Revisa los datos e intenta nuevamente." xml:space="preserve"><value>Impossible de traiter la demande. Vérifiez les données et réessayez.</value></data>
+  <data name="No se pudo quitar la línea. Revisa el documento y sus permisos." xml:space="preserve"><value>Impossible de retirer la ligne. Vérifiez le document et vos autorisations.</value></data>
+  <data name="No se pudo registrar el vehículo." xml:space="preserve"><value>Impossible d’enregistrer le véhicule.</value></data>
+  <data name="No se pudo registrar la reserva." xml:space="preserve"><value>Impossible de créer la réservation.</value></data>
+  <data name="No se pudo reservar ese horario. Consulta la disponibilidad nuevamente." xml:space="preserve"><value>Impossible de réserver ce créneau. Vérifiez à nouveau les disponibilités.</value></data>
+  <data name="No se puede registrar una cuenta con esos datos." xml:space="preserve"><value>Impossible de créer un compte avec ces données.</value></data>
+  <data name="No se puede registrar una cuenta con esos datos. Revisa el correo y la identificación." xml:space="preserve"><value>Impossible de créer un compte avec ces données. Vérifiez l’adresse e-mail et le numéro d’identité.</value></data>
+  <data name="No. El progreso se controla de forma independiente por matrícula." xml:space="preserve"><value>Non. La progression est suivie séparément pour chaque plaque.</value></data>
+  <data name="Nombre" xml:space="preserve"><value>Nom</value></data>
+  <data name="Nombre completo" xml:space="preserve"><value>Nom complet</value></data>
+  <data name="Nombre del producto" xml:space="preserve"><value>Nom du produit</value></data>
+  <data name="Nombre del Rol Asociado" xml:space="preserve"><value>Rôle attribué</value></data>
+  <data name="Nombre del servicio" xml:space="preserve"><value>Nom du service</value></data>
+  <data name="Nombre del Usuario" xml:space="preserve"><value>Nom de l’utilisateur</value></data>
+  <data name="Nombre o identificación" xml:space="preserve"><value>Nom ou numéro d’identité</value></data>
+  <data name="Nueva factura" xml:space="preserve"><value>Nouvelle facture</value></data>
+  <data name="Nueva reserva" xml:space="preserve"><value>Nouvelle réservation</value></data>
+  <data name="Nuevo rol" xml:space="preserve"><value>Nouveau rôle</value></data>
+  <data name="Número de documento" xml:space="preserve"><value>Numéro de document</value></data>
+  <data name="Observaciones" xml:space="preserve"><value>Remarques</value></data>
+  <data name="Observaciones (opcional)" xml:space="preserve"><value>Remarques (facultatif)</value></data>
+  <data name="Ocultar" xml:space="preserve"><value>Masquer</value></data>
+  <data name="Ocultar contraseña" xml:space="preserve"><value>Masquer le mot de passe</value></data>
+  <data name="Opciones de consulta" xml:space="preserve"><value>Options de consultation</value></data>
+  <data name="Ordenar por" xml:space="preserve"><value>Trier par</value></data>
+  <data name="Órdenes por finalizar" xml:space="preserve"><value>Commandes à finaliser</value></data>
+  <data name="Orientación sobre horarios y ubicaciones." xml:space="preserve"><value>Aide pour trouver les horaires et les adresses des succursales.</value></data>
+  <data name="Otro" xml:space="preserve"><value>Autre</value></data>
+  <data name="Página no encontrada" xml:space="preserve"><value>Page introuvable</value></data>
+  <data name="Pagos registrados" xml:space="preserve"><value>Paiements enregistrés</value></data>
+  <data name="Pendiente" xml:space="preserve"><value>En attente</value></data>
+  <data name="Pequeño" xml:space="preserve"><value>Petit</value></data>
+  <data name="Personalizable" xml:space="preserve"><value>Personnalisable</value></data>
+  <data name="Placa" xml:space="preserve"><value>Plaque</value></data>
+  <data name="PNG, JPEG o WEBP, máximo 2 MB. Si no selecciona otra imagen, se conserva la actual." xml:space="preserve"><value>PNG, JPEG ou WebP, 2 Mo maximum. Laissez vide pour conserver l’image actuelle.</value></data>
+  <data name="PNG, JPG/JPEG o WEBP. Máximo 2 MB. Puede cambiar la selección antes de guardar. Al editar sin seleccionar un archivo, se conserva la imagen actual." xml:space="preserve"><value>PNG, JPG/JPEG ou WebP. 2 Mo maximum. Vous pouvez modifier la sélection avant l’enregistrement. Laissez vide pour conserver l’image actuelle.</value></data>
+  <data name="Precio" xml:space="preserve"><value>Prix</value></data>
+  <data name="Precio (₡)" xml:space="preserve"><value>Prix (₡)</value></data>
+  <data name="Precio unitario" xml:space="preserve"><value>Prix unitaire</value></data>
+  <data name="Precio y duración" xml:space="preserve"><value>Prix et durée</value></data>
+  <data name="Premium" xml:space="preserve"><value>Premium</value></data>
+  <data name="Presentación" xml:space="preserve"><value>Conditionnement</value></data>
+  <data name="Privacidad" xml:space="preserve"><value>Confidentialité</value></data>
+  <data name="Producto" xml:space="preserve"><value>Produit</value></data>
+  <data name="Producto / Servicio" xml:space="preserve"><value>Produit / Service</value></data>
+  <data name="Producto actualizado correctamente." xml:space="preserve"><value>Produit mis à jour.</value></data>
+  <data name="Producto creado correctamente." xml:space="preserve"><value>Produit créé.</value></data>
+  <data name="Producto incluido en la proforma." xml:space="preserve"><value>Produit ajouté à la pro forma.</value></data>
+  <data name="Producto o servicio" xml:space="preserve"><value>Produit ou service</value></data>
+  <data name="Producto y precio unitario" xml:space="preserve"><value>Produit et prix unitaire</value></data>
+  <data name="Productos" xml:space="preserve"><value>Produits</value></data>
+  <data name="Productos disponibles" xml:space="preserve"><value>Produits disponibles</value></data>
+  <data name="Productos registrados" xml:space="preserve"><value>Produits enregistrés</value></data>
+  <data name="Proforma" xml:space="preserve"><value>Pro forma</value></data>
+  <data name="Proforma de la orden. La factura definitiva se emite al completar la reserva." xml:space="preserve"><value>Pro forma de cette commande. La facture définitive est émise à la fin de la réservation.</value></data>
+  <data name="Proformas" xml:space="preserve"><value>Pro formas</value></data>
+  <data name="Proformas pendientes" xml:space="preserve"><value>Pro formas en attente</value></data>
+  <data name="Profundo" xml:space="preserve"><value>Approfondi</value></data>
+  <data name="Protección" xml:space="preserve"><value>Protection</value></data>
+  <data name="Prueba otro nombre o selecciona una categoría diferente." xml:space="preserve"><value>Essayez un autre nom ou choisissez une autre catégorie.</value></data>
+  <data name="Prueba otro número, cliente o período." xml:space="preserve"><value>Essayez un autre numéro, client ou intervalle.</value></data>
+  <data name="Quitar {0}" xml:space="preserve"><value>Retirer {0}</value></data>
+  <data name="Quitar línea" xml:space="preserve"><value>Supprimer la ligne</value></data>
+  <data name="Recientes primero" xml:space="preserve"><value>Plus récents d’abord</value></data>
+  <data name="Recurrente" xml:space="preserve"><value>Récurrent</value></data>
+  <data name="Registrado por" xml:space="preserve"><value>Enregistré par</value></data>
+  <data name="Registrar un vehículo" xml:space="preserve"><value>Enregistrer un véhicule</value></data>
+  <data name="Registrar vehículo" xml:space="preserve"><value>Enregistrer le véhicule</value></data>
+  <data name="Registro de lavados" xml:space="preserve"><value>Historique des lavages</value></data>
+  <data name="Registro y edición de productos" xml:space="preserve"><value>Ajout et modification des produits</value></data>
+  <data name="Registro y edición de servicios" xml:space="preserve"><value>Ajout et modification des services</value></data>
+  <data name="Reintentar" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="Repetir el mismo producto y cantidad conserva la línea existente. Para cambiar sus unidades, usa Guardar cantidad en la orden." xml:space="preserve"><value>Ajouter le même produit et la même quantité conserve la ligne existante. Pour modifier la quantité, utilisez Enregistrer la quantité dans la commande.</value></data>
+  <data name="Repite la contraseña" xml:space="preserve"><value>Confirmez le mot de passe</value></data>
+  <data name="Reprogramada" xml:space="preserve"><value>Replanifiée</value></data>
+  <data name="Reserva #{0}" xml:space="preserve"><value>Réservation nº {0}</value></data>
+  <data name="Reserva cancelada. Su proforma se conserva anulada." xml:space="preserve"><value>Réservation annulée. La pro forma est conservée avec le statut annulé.</value></data>
+  <data name="Reserva registrada correctamente con su proforma. Puedes consultarla en Facturación." xml:space="preserve"><value>Réservation créée avec sa pro forma. Vous pouvez la consulter dans Facturation.</value></data>
+  <data name="Reservaciones" xml:space="preserve"><value>Réservations</value></data>
+  <data name="Reservar servicio" xml:space="preserve"><value>Réserver le service</value></data>
+  <data name="Reservas" xml:space="preserve"><value>Réservations</value></data>
+  <data name="Responde las preguntas de la reserva." xml:space="preserve"><value>Répondez aux questions de la réservation.</value></data>
+  <data name="Responde todas las preguntas de la reserva." xml:space="preserve"><value>Répondez à toutes les questions de la réservation.</value></data>
+  <data name="Resumen de los resultados" xml:space="preserve"><value>Résumé des résultats</value></data>
+  <data name="Revisa los importes antes de completar el servicio y emitir la factura." xml:space="preserve"><value>Vérifiez les montants avant de terminer le service et d’émettre la facture.</value></data>
+  <data name="Revisa tu fecha de nacimiento." xml:space="preserve"><value>Vérifiez votre date de naissance.</value></data>
+  <data name="Rol actual" xml:space="preserve"><value>Rôle actuel</value></data>
+  <data name="Rol actualizado correctamente. El usuario deberá iniciar sesión nuevamente." xml:space="preserve"><value>Rôle mis à jour. L’utilisateur devra se reconnecter.</value></data>
+  <data name="Ruta de navegación" xml:space="preserve"><value>Fil d’Ariane</value></data>
+  <data name="Saldo pendiente" xml:space="preserve"><value>Solde restant dû</value></data>
+  <data name="Saltar al contenido" xml:space="preserve"><value>Aller au contenu</value></data>
+  <data name="Selecciona servicio y fecha para consultar los horarios disponibles." xml:space="preserve"><value>Choisissez un service et une date pour voir les créneaux disponibles.</value></data>
+  <data name="Selecciona un cliente" xml:space="preserve"><value>Choisissez un client</value></data>
+  <data name="Selecciona un cliente disponible." xml:space="preserve"><value>Choisissez un client disponible.</value></data>
+  <data name="Selecciona un cliente para consultar las tarjetas de sus vehículos." xml:space="preserve"><value>Choisissez un client pour consulter les cartes de ses véhicules.</value></data>
+  <data name="Selecciona un cliente." xml:space="preserve"><value>Choisissez un client.</value></data>
+  <data name="Selecciona un horario disponible." xml:space="preserve"><value>Choisissez un créneau disponible.</value></data>
+  <data name="Selecciona un orden válido." xml:space="preserve"><value>Choisissez un ordre de tri valide.</value></data>
+  <data name="Selecciona un servicio" xml:space="preserve"><value>Choisissez un service</value></data>
+  <data name="Selecciona un servicio." xml:space="preserve"><value>Choisissez un service.</value></data>
+  <data name="Selecciona un tamaño válido." xml:space="preserve"><value>Choisissez une taille valide.</value></data>
+  <data name="Selecciona un tema y consulta las respuestas del asistente guiado." xml:space="preserve"><value>Choisissez un sujet pour consulter les réponses de l’assistant.</value></data>
+  <data name="Selecciona un tipo de documento válido." xml:space="preserve"><value>Choisissez un type de document valide.</value></data>
+  <data name="Selecciona un vehículo" xml:space="preserve"><value>Choisissez un véhicule</value></data>
+  <data name="Selecciona un vehículo." xml:space="preserve"><value>Choisissez un véhicule.</value></data>
+  <data name="Selecciona una fecha." xml:space="preserve"><value>Choisissez une date.</value></data>
+  <data name="Selecciona una sucursal válida." xml:space="preserve"><value>Choisissez une succursale valide.</value></data>
+  <data name="Selecciona una sucursal." xml:space="preserve"><value>Choisissez une succursale.</value></data>
+  <data name="Seleccionar" xml:space="preserve"><value>Sélectionner</value></data>
+  <data name="Seleccionar cliente" xml:space="preserve"><value>Sélectionner un client</value></data>
+  <data name="Seleccionar imagen del servicio" xml:space="preserve"><value>Sélectionner l’image du service</value></data>
+  <data name="Seleccionar o cambiar imagen" xml:space="preserve"><value>Sélectionner ou modifier l’image</value></data>
+  <data name="Seleccionar producto" xml:space="preserve"><value>Sélectionner un produit</value></data>
+  <data name="Seleccionar servicio" xml:space="preserve"><value>Sélectionner un service</value></data>
+  <data name="Seleccione el nivel de detalle." xml:space="preserve"><value>Sélectionnez le niveau de finition.</value></data>
+  <data name="Seleccione un archivo PNG, JPG/JPEG o WEBP válido, de hasta 2 MB." xml:space="preserve"><value>Sélectionnez un fichier PNG, JPG/JPEG ou WebP valide de 2 Mo maximum.</value></data>
+  <data name="Seleccione un nivel de detalle válido." xml:space="preserve"><value>Sélectionnez un niveau de finition valide.</value></data>
+  <data name="Seleccione un rol válido." xml:space="preserve"><value>Sélectionnez un rôle valide.</value></data>
+  <data name="Seleccione un tipo" xml:space="preserve"><value>Sélectionnez un type</value></data>
+  <data name="Seleccione un tipo de lavado válido." xml:space="preserve"><value>Sélectionnez un type de lavage valide.</value></data>
+  <data name="Seleccione un usuario válido." xml:space="preserve"><value>Sélectionnez un utilisateur valide.</value></data>
+  <data name="Seleccione una categoría" xml:space="preserve"><value>Sélectionnez une catégorie</value></data>
+  <data name="Seleccione una categoría válida." xml:space="preserve"><value>Sélectionnez une catégorie valide.</value></data>
+  <data name="Seleccione una imagen del producto." xml:space="preserve"><value>Sélectionnez une image du produit.</value></data>
+  <data name="Seleccione una imagen del servicio." xml:space="preserve"><value>Sélectionnez une image du service.</value></data>
+  <data name="Seleccione una imagen JPG, PNG o WEBP de hasta 2 MB." xml:space="preserve"><value>Sélectionnez une image JPG, PNG ou WebP de 2 Mo maximum.</value></data>
+  <data name="Seleccione una imagen PNG, JPEG o WEBP." xml:space="preserve"><value>Sélectionnez une image PNG, JPEG ou WebP.</value></data>
+  <data name="Seleccione una sucursal" xml:space="preserve"><value>Sélectionnez une succursale</value></data>
+  <data name="Seleccione una sucursal para consultar sus horarios y bloqueos." xml:space="preserve"><value>Sélectionnez une succursale pour consulter ses horaires et fermetures.</value></data>
+  <data name="Seleccione una sucursal." xml:space="preserve"><value>Sélectionnez une succursale.</value></data>
+  <data name="Seleccione uno o varios encargados. Solo se muestran los disponibles y los asignados a esta sucursal." xml:space="preserve"><value>Sélectionnez un ou plusieurs responsables. La liste affiche les responsables disponibles et ceux déjà affectés à cette succursale.</value></data>
+  <data name="Servicio" xml:space="preserve"><value>Service</value></data>
+  <data name="Servicio actualizado correctamente." xml:space="preserve"><value>Service mis à jour.</value></data>
+  <data name="Servicio completado y factura emitida." xml:space="preserve"><value>Service terminé et facture émise.</value></data>
+  <data name="Servicio creado correctamente." xml:space="preserve"><value>Service créé.</value></data>
+  <data name="Servicio incluido en la proforma." xml:space="preserve"><value>Service ajouté à la pro forma.</value></data>
+  <data name="Servicio y precio unitario" xml:space="preserve"><value>Service et prix unitaire</value></data>
+  <data name="Servicios" xml:space="preserve"><value>Services</value></data>
+  <data name="Servicios disponibles" xml:space="preserve"><value>Services disponibles</value></data>
+  <data name="SERVICIOS WASHLABS" xml:space="preserve"><value>SERVICES WASHLABS</value></data>
+  <data name="Sí" xml:space="preserve"><value>Oui</value></data>
+  <data name="Siguiente" xml:space="preserve"><value>Suivant</value></data>
+  <data name="Sin encargados asignados." xml:space="preserve"><value>Aucun responsable affecté.</value></data>
+  <data name="Sin preguntas disponibles" xml:space="preserve"><value>Aucune question disponible</value></data>
+  <data name="Sin sucursal asignada" xml:space="preserve"><value>Aucune succursale affectée</value></data>
+  <data name="Solicitud no válida" xml:space="preserve"><value>Demande non valide</value></data>
+  <data name="Solo se permite seleccionar Cliente o Encargado." xml:space="preserve"><value>Choisissez Client ou Responsable.</value></data>
+  <data name="Solo un administrador activo puede cambiar roles." xml:space="preserve"><value>Seul un administrateur actif peut modifier les rôles.</value></data>
+  <data name="Subtotal" xml:space="preserve"><value>Sous-total</value></data>
+  <data name="Subtotal de línea" xml:space="preserve"><value>Sous-total de la ligne</value></data>
+  <data name="Sucursal" xml:space="preserve"><value>Succursale</value></data>
+  <data name="Sucursal actual" xml:space="preserve"><value>Succursale actuelle</value></data>
+  <data name="Sucursal actualizada correctamente." xml:space="preserve"><value>Succursale mise à jour.</value></data>
+  <data name="Sucursal asignada" xml:space="preserve"><value>Succursale affectée</value></data>
+  <data name="Sucursal creada correctamente." xml:space="preserve"><value>Succursale créée.</value></data>
+  <data name="Sucursal de trabajo" xml:space="preserve"><value>Succursale de travail</value></data>
+  <data name="Sucursal y servicio" xml:space="preserve"><value>Succursale et service</value></data>
+  <data name="Sucursal:" xml:space="preserve"><value>Succursale :</value></data>
+  <data name="Sucursales" xml:space="preserve"><value>Succursales</value></data>
+  <data name="Sucursales registradas" xml:space="preserve"><value>Succursales enregistrées</value></data>
+  <data name="Tamaño" xml:space="preserve"><value>Taille</value></data>
+  <data name="Tarifa" xml:space="preserve"><value>Tarif</value></data>
+  <data name="Tarifa base" xml:space="preserve"><value>Tarif de base</value></data>
+  <data name="Tarifa en colones (₡)" xml:space="preserve"><value>Tarif en colones (₡)</value></data>
+  <data name="Tarjeta WashPoints" xml:space="preserve"><value>Carte WashPoints</value></data>
+  <data name="Telefono" xml:space="preserve"><value>Téléphone</value></data>
+  <data name="Teléfono" xml:space="preserve"><value>Téléphone</value></data>
+  <data name="Teléfono:" xml:space="preserve"><value>Téléphone :</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>Le champ {0} est obligatoire.</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>Le champ {0} doit comporter au maximum {1} caractères.</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>Le champ {0} doit être compris entre {1} et {2}.</value></data>
+  <data name="Tienes un Wash Express gratis. El descuento se aplica al reservar ese servicio para esta matrícula." xml:space="preserve"><value>Vous avez droit à un Wash Express gratuit. La remise s’applique à la réservation de ce service pour cette plaque.</value></data>
+  <data name="Tienes un Wash Express reservado con WashPoints. Los lavados se descuentan al emitir la factura." xml:space="preserve"><value>Vous avez réservé un Wash Express avec WashPoints. Les lavages sont déduits lors de l’émission de la facture.</value></data>
+  <data name="Tipo" xml:space="preserve"><value>Type</value></data>
+  <data name="Tipo de cambio de venta · Hacienda" xml:space="preserve"><value>Taux de change vendeur · Ministère des Finances</value></data>
+  <data name="Tipo de documento" xml:space="preserve"><value>Type de document</value></data>
+  <data name="Tipo de lavado" xml:space="preserve"><value>Type de lavage</value></data>
+  <data name="TipoLavado" xml:space="preserve"><value>Type de lavage</value></data>
+  <data name="Tipos de lavado" xml:space="preserve"><value>Types de lavage</value></data>
+  <data name="Todas las categorías" xml:space="preserve"><value>Toutes les catégories</value></data>
+  <data name="Todas las sucursales" xml:space="preserve"><value>Toutes les succursales</value></data>
+  <data name="Todos" xml:space="preserve"><value>Tous</value></data>
+  <data name="Todos los estados" xml:space="preserve"><value>Tous les états</value></data>
+  <data name="Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Total a pagar" xml:space="preserve"><value>Total à payer</value></data>
+  <data name="Total facturado" xml:space="preserve"><value>Total facturé</value></data>
+  <data name="Total previsto" xml:space="preserve"><value>Total estimé</value></data>
+  <data name="Tu cita está confirmada." xml:space="preserve"><value>Votre rendez-vous est confirmé.</value></data>
+  <data name="Tu cuenta no tiene permiso para acceder a esta sección." xml:space="preserve"><value>Votre compte ne dispose pas des droits d’accès à cette section.</value></data>
+  <data name="Tu matrícula lleva el progreso." xml:space="preserve"><value>Votre progression est liée à votre plaque.</value></data>
+  <data name="Tu próxima visita también cuenta." xml:space="preserve"><value>Votre prochaine visite compte aussi.</value></data>
+  <data name="Tu tarjeta de lavados" xml:space="preserve"><value>Votre carte de fidélité lavage</value></data>
+  <data name="Tus comprobantes" xml:space="preserve"><value>Vos justificatifs</value></data>
+  <data name="Un directorio para consultar las personas registradas y su rol en WashLabs." xml:space="preserve"><value>Un répertoire des utilisateurs inscrits et de leur rôle dans WashLabs.</value></data>
+  <data name="Una atención a la medida de tu vehículo." xml:space="preserve"><value>Des soins adaptés à votre véhicule.</value></data>
+  <data name="Uno de los encargados no existe, no está activo o ya pertenece a otra sucursal. Actualice la selección." xml:space="preserve"><value>Un responsable sélectionné est introuvable, inactif ou déjà affecté ailleurs. Modifiez votre sélection.</value></data>
+  <data name="Usa de 2 a 15 letras, números o guiones." xml:space="preserve"><value>Utilisez de 2 à 15 lettres, chiffres ou tirets.</value></data>
+  <data name="Usa una contraseña de entre 12 y 128 caracteres." xml:space="preserve"><value>Utilisez un mot de passe de 12 à 128 caractères.</value></data>
+  <data name="Usuarios encargados asignados" xml:space="preserve"><value>Comptes des responsables affectés</value></data>
+  <data name="Usuarios registrados y sus roles asociados" xml:space="preserve"><value>Utilisateurs inscrits et leurs rôles</value></data>
+  <data name="Vehículo" xml:space="preserve"><value>Véhicule</value></data>
+  <data name="Vehículo {0}" xml:space="preserve"><value>Véhicule {0}</value></data>
+  <data name="Vehículo actualizado correctamente." xml:space="preserve"><value>Véhicule mis à jour.</value></data>
+  <data name="Vehículo actualizado." xml:space="preserve"><value>Véhicule mis à jour.</value></data>
+  <data name="Vehículo del cliente" xml:space="preserve"><value>Véhicule du client</value></data>
+  <data name="Vehículo registrado correctamente." xml:space="preserve"><value>Véhicule enregistré.</value></data>
+  <data name="Vehículos" xml:space="preserve"><value>Véhicules</value></data>
+  <data name="Vehículos por cliente" xml:space="preserve"><value>Véhicules par client</value></data>
+  <data name="Vehículos registrados" xml:space="preserve"><value>Véhicules enregistrés</value></data>
+  <data name="Ver detalle" xml:space="preserve"><value>Voir les détails</value></data>
+  <data name="Ver documento #{0}" xml:space="preserve"><value>Voir le document nº {0}</value></data>
+  <data name="Ver más servicios" xml:space="preserve"><value>Voir plus de services</value></data>
+  <data name="Ver mi tarjeta" xml:space="preserve"><value>Voir ma carte</value></data>
+  <data name="Ver reserva {0}" xml:space="preserve"><value>Voir la réservation {0}</value></data>
+  <data name="Ver servicios anteriores" xml:space="preserve"><value>Voir les services précédents</value></data>
+  <data name="Ver todos los productos" xml:space="preserve"><value>Voir tous les produits</value></data>
+  <data name="VISÍTANOS" xml:space="preserve"><value>RENDEZ-NOUS VISITE</value></data>
+  <data name="Vista previa de la imagen seleccionada" xml:space="preserve"><value>Aperçu de l’image sélectionnée</value></data>
+  <data name="Volver a los temas" xml:space="preserve"><value>Retour aux sujets</value></data>
+  <data name="Volver al historial" xml:space="preserve"><value>Retour à l’historique</value></data>
+  <data name="Volver al inicio" xml:space="preserve"><value>Retour à l’accueil</value></data>
+  <data name="Volver al listado" xml:space="preserve"><value>Retour à la liste</value></data>
+  <data name="Wash Express reservado con WashPoints. Tu proforma incluye el descuento del 100 % del lavado." xml:space="preserve"><value>Wash Express réservé avec WashPoints. La pro forma inclut une remise de 100 % sur le lavage.</value></data>
+  <data name="WashLabs — Inicio" xml:space="preserve"><value>WashLabs — Accueil</value></data>
+  <data name="WashLabs · Recordatorio de reserva #{0}" xml:space="preserve"><value>WashLabs · Rappel de réservation nº {0}</value></data>
+  <data name="WASHLABS / ADMINISTRACIÓN" xml:space="preserve"><value>WASHLABS / ADMINISTRATION</value></data>
+  <data name="WASHLABS / AGENDA" xml:space="preserve"><value>WASHLABS / PLANNING</value></data>
+  <data name="WASHLABS / CLIENTES" xml:space="preserve"><value>WASHLABS / CLIENTS</value></data>
+  <data name="WASHLABS / COLECCIÓN" xml:space="preserve"><value>WASHLABS / COLLECTION</value></data>
+  <data name="WASHLABS / COMPROBANTE" xml:space="preserve"><value>WASHLABS / JUSTIFICATIF</value></data>
+  <data name="WASHLABS / DIRECTORIO DE USUARIOS" xml:space="preserve"><value>WASHLABS / RÉPERTOIRE DES UTILISATEURS</value></data>
+  <data name="WASHLABS / DOCUMENTOS" xml:space="preserve"><value>WASHLABS / DOCUMENTS</value></data>
+  <data name="WASHLABS / FIDELIZACIÓN" xml:space="preserve"><value>WASHLABS / FIDÉLITÉ</value></data>
+  <data name="WASHLABS / GESTIÓN" xml:space="preserve"><value>WASHLABS / GESTION</value></data>
+  <data name="WASHLABS / INFORMACIÓN" xml:space="preserve"><value>WASHLABS / INFORMATIONS</value></data>
+  <data name="WASHLABS / RESERVAS" xml:space="preserve"><value>WASHLABS / RÉSERVATIONS</value></data>
+  <data name="WASHLABS / SUCURSALES" xml:space="preserve"><value>WASHLABS / SUCCURSALES</value></data>
+  <data name="WASHLABS / USUARIOS" xml:space="preserve"><value>WASHLABS / UTILISATEURS</value></data>
+  <data name="WASHLABS / VEHÍCULOS" xml:space="preserve"><value>WASHLABS / VÉHICULES</value></data>
+  <data name="WashLabs ofrece Wash Express, Wash Complete, Interior Deep Clean, Baño Descontaminante, Nano Cerámico y Cerámico Premium." xml:space="preserve"><value>WashLabs propose Wash Express, Wash Complete, Interior Deep Clean, un lavage de décontamination, un traitement nanocéramique et un traitement céramique haut de gamme.</value></data>
+  <data name="WashLabs puede ofrecer shampoos, ceras, selladores, aromatizantes, microfibras, accesorios y kits." xml:space="preserve"><value>WashLabs peut proposer des shampoings, des cires, des protections, des désodorisants, des chiffons en microfibre, des accessoires et des kits.</value></data>
+  <data name="WashPoints aplicado. La factura incluye el descuento del Wash Express." xml:space="preserve"><value>WashPoints appliqué. La facture inclut la remise Wash Express.</value></data>
+  <data name="WashPoints cubre el 100 % de este Wash Express. El canje se confirma al emitir la factura." xml:space="preserve"><value>WashPoints couvre 100 % de ce Wash Express. L’utilisation de la récompense est confirmée à l’émission de la facture.</value></data>
+  <data name="Ya existe un servicio con ese nombre." xml:space="preserve"><value>Un service portant ce nom existe déjà.</value></data>
+  <data name="Ya tengo cuenta" xml:space="preserve"><value>J’ai déjà un compte</value></data>
+  <data name="Día completo" xml:space="preserve"><value>Journée entière</value></data>
+  <data name="Sin fecha final" xml:space="preserve"><value>Sans date de fin</value></data>
+  <data name="Desde {0} hasta {1}" xml:space="preserve"><value>Du {0} au {1}</value></data>
+  <data name="Desde {0} sin fecha final" xml:space="preserve"><value>À partir du {0}, sans date de fin</value></data>
+  <data name="No especificada" xml:space="preserve"><value>Non précisée</value></data>
+  <data name="No especificado" xml:space="preserve"><value>Non précisé</value></data>
+  <data name="No registrado" xml:space="preserve"><value>Non renseigné</value></data>
+  <data name="Ver detalle de {0}" xml:space="preserve"><value>Voir les détails de {0}</value></data>
+  <data name="Editar {0}" xml:space="preserve"><value>Modifier {0}</value></data>
+  <data name="{0} minutos" xml:space="preserve"><value>{0} minutes</value></data>
+  <data name="Inicio del horario" xml:space="preserve"><value>Début</value></data>
+  <data name="¿El vehículo presenta barro, suciedad excesiva o contaminación especial?" xml:space="preserve"><value>Le véhicule présente-t-il de la boue, des salissures excessives ou une contamination particulière ?</value></data>
+  <data name="¿El vehículo posee accesorios, modificaciones o áreas que requieran cuidado especial?" xml:space="preserve"><value>Le véhicule comporte-t-il des accessoires, des modifications ou des zones qui nécessitent des précautions particulières ?</value></data>
+  <data name="¿Desea indicar alguna observación o solicitud especial para el servicio?" xml:space="preserve"><value>Souhaitez-vous ajouter une remarque ou une demande particulière pour le service ?</value></data>
+  <data name="El cliente seleccionado no está disponible." xml:space="preserve"><value>Le client sélectionné est indisponible.</value></data>
+  <data name="El usuario está siendo actualizado. Revise sus datos e intente de nuevo." xml:space="preserve"><value>L’utilisateur est en cours de mise à jour. Vérifiez ses informations et réessayez.</value></data>
+  <data name="El vehículo no está disponible." xml:space="preserve"><value>Le véhicule est indisponible.</value></data>
+  <data name="La matrícula ya está registrada." xml:space="preserve"><value>La plaque est déjà enregistrée.</value></data>
+  <data name="La sucursal ya no existe." xml:space="preserve"><value>La succursale n’existe plus.</value></data>
+  <data name="Las asignaciones están siendo actualizadas. Intente guardar de nuevo." xml:space="preserve"><value>Les affectations sont en cours de mise à jour. Réessayez d’enregistrer.</value></data>
+  <data name="Otra operación registró el mismo nombre o correo. Revise los datos." xml:space="preserve"><value>Une autre opération a enregistré le même nom ou e-mail. Vérifiez les données.</value></data>
+  <data name="Ya existe un producto con ese SKU." xml:space="preserve"><value>Un produit utilise déjà cette référence.</value></data>
+  <data name="Ya existe una sucursal con ese nombre o correo." xml:space="preserve"><value>Une succursale utilise déjà ce nom ou cet e-mail.</value></data>
+  <data name="MM/DD/AAAA" xml:space="preserve"><value>MM/JJ/AAAA</value></data>
+  <data name="Escribe una fecha válida en formato MM/DD/AAAA dentro del rango permitido." xml:space="preserve"><value>Saisissez une date valide au format MM/JJ/AAAA dans la période autorisée.</value></data>
+  <data name="Hora de 24 horas: HH:mm" xml:space="preserve"><value>Heure sur 24 heures : HH:mm</value></data>
+</root>

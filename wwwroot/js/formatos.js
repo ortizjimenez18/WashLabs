@@ -4,8 +4,9 @@
         display.type = 'text';
         display.id = input.id;
         display.className = input.className;
-        display.placeholder = 'MM/DD/AAAA';
-        display.setAttribute('aria-label', (document.querySelector(`label[for="${input.id}"]`)?.textContent || 'Fecha') + ' (MM/DD/AAAA)');
+        display.placeholder = washLabsTexto('MM/DD/AAAA');
+        const etiqueta = document.querySelector(`label[for="${input.id}"]`)?.textContent || washLabsTexto('Fecha');
+        display.setAttribute('aria-label', `${etiqueta} (${display.placeholder})`);
         display.required = input.required;
         display.maxLength = 10;
         display.inputMode = 'numeric';
@@ -30,7 +31,7 @@
                 const candidate = `${year}-${month}-${day}`;
                 if (date.toISOString().slice(0, 10) === candidate && (!minimum || candidate >= minimum) && (!maximum || candidate <= maximum)) iso = candidate;
             }
-            display.setCustomValidity(display.value && !iso ? 'Escribe una fecha válida en formato MM/DD/AAAA dentro del rango permitido.' : '');
+            display.setCustomValidity(display.value && !iso ? washLabsTexto('Escribe una fecha válida en formato MM/DD/AAAA dentro del rango permitido.') : '');
             input.value = iso;
             input.dispatchEvent(new Event('change', { bubbles: true }));
         });
@@ -42,6 +43,6 @@
         input.pattern = '([01][0-9]|2[0-3]):[0-5][0-9]';
         input.maxLength = 5;
         input.inputMode = 'numeric';
-        input.title = 'Hora de 24 horas: HH:mm';
+        input.title = washLabsTexto('Hora de 24 horas: HH:mm');
     });
 })();

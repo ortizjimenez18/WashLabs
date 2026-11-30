@@ -1,8 +1,8 @@
-@{ ViewData["Title"] ??= "Página no encontrada"; }
+@{ ViewData["Title"] = T[(string?)ViewData["Title"] ?? "Página no encontrada"].Value; }
 <section class="shell detail-section">
     <div class="empty-state">
         <h1>@ViewData["Title"]</h1>
-        <p>@(ViewData["Mensaje"] ?? "La página solicitada no existe o el registro no está disponible.")</p>
-        <a class="button" asp-controller="Home" asp-action="Index">Volver al inicio</a>
+        <p>@T[(string?)ViewData["Mensaje"] ?? "La página solicitada no existe o el registro no está disponible."]</p>
+        <a class="button" asp-controller="Home" asp-action="Index">@T["Volver al inicio"]</a>
     </div>
 </section>

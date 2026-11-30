@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
+using Microsoft.Extensions.Localization;
+using WashLabs.Localization;
 
 var configurarAcceso = args.Contains("--configurar-acceso");
 var builder = WebApplication.CreateBuilder(args.Where(a => a != "--configurar-acceso").ToArray());
@@ -11,14 +13,28 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true)
     .AddEnvironmentVariables()
     .AddCommandLine(args.Where(a => a != "--configurar-acceso").ToArray());
 
-// Add services to the container.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.Configure<RequestLocalizationOptions>(Idiomas.Configurar);
+
 builder.Services.AddControllersWithViews(options =>
 {
-    options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((valor, campo) => $"El valor ingresado en {campo} no es válido.");
-    options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_ => "Este campo es obligatorio.");
-    options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(campo => $"Ingrese un número válido en {campo}.");
-    options.ModelBindingMessageProvider.SetUnknownValueIsInvalidAccessor(campo => $"El valor ingresado en {campo} no es válido.");
-});
+    options.Filters.Add<FiltroMensajes>();
+    options.ModelBinderProviders.Insert(0, new DecimalFormularioProvider());
+}).AddViewLocalization()
+    .AddDataAnnotationsLocalization(options =>
+    {
+        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(Textos));
+    });
+builder.Services.AddOptions<Microsoft.AspNetCore.Mvc.MvcOptions>()
+    .Configure<IStringLocalizer<Textos>>((options, textos) =>
+    {
+        options.ModelMetadataDetailsProviders.Add(new NombresDeCampos(textos));
+        options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((_, campo) =>
+            textos["El valor ingresado en {0} no es válido.", campo]);
+        options.ModelBindingMessageProvider.SetValueMustNotBeNullAccessor(_ => textos["Este campo es obligatorio."]);
+        options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(campo => textos["Ingrese un número válido en {0}.", campo]);
+        options.ModelBindingMessageProvider.SetUnknownValueIsInvalidAccessor(campo => textos["El valor ingresado en {0} no es válido.", campo]);
+    });
 builder.Services.AddWashLabsServices(builder.Configuration);
 builder.Services.AddOptions<WashLabs.Services.RecordatoriosOpciones>()
     .BindConfiguration("Recordatorios");
@@ -64,7 +80,8 @@ builder.Services.AddRateLimiter(options =>
             PermitLimit = 5, Window = TimeSpan.FromMinutes(1), QueueLimit = 0, AutoReplenishment = true }));
     options.OnRejected = async (context, ct) => {
         context.HttpContext.Response.StatusCode = 429;
-        await context.HttpContext.Response.WriteAsync("Demasiados intentos. Espera un minuto y vuelve a intentar.", ct);
+        var textos = context.HttpContext.RequestServices.GetRequiredService<IStringLocalizer<Textos>>();
+        await context.HttpContext.Response.WriteAsync(textos["Demasiados intentos. Espera un minuto y vuelve a intentar."], ct);
     };
 });
 
@@ -103,6 +120,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseRequestLocalization();
 app.UseStatusCodePagesWithReExecute("/Home/NoEncontrado", "?codigo={0}");
 app.UseStaticFiles();
 

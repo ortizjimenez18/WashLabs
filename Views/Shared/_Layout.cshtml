@@ -1,6 +1,6 @@
 @{ var controller = ViewContext.RouteData.Values["controller"]?.ToString(); }
 <!DOCTYPE html>
-<html lang="es">
+<html lang="@CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,38 +11,40 @@
     <link rel="stylesheet" href="~/css/precios.css" asp-append-version="true" />
 </head>
 <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">@T["Saltar al contenido"]</a>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="WashLabs — Inicio"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /></a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="menu-lines" aria-hidden="true"></span><span>Menú</span></button>
-            <nav id="site-navigation" class="site-navigation" aria-label="Navegación principal">
-                <a asp-controller="Home" asp-action="Index" aria-current="@(controller == "Home" ? "page" : null)">Inicio</a>
-                <a asp-controller="Home" asp-action="Index" asp-fragment="servicios">Servicios</a>
-                <a asp-controller="Productos" asp-action="Index" aria-current="@(controller == "Productos" ? "page" : null)">Productos</a>
-                <details class="nav-dropdown nav-administracion"><summary>Mi WashLabs </summary><div class="nav-dropdown-panel">
-                    @if (User.IsInRole("Administrador")) { <a asp-controller="Usuarios" asp-action="Index" aria-current="@(controller == "Usuarios" ? "page" : null)"><strong>Mantenimiento de usuarios</strong><span>Gestión de usuarios y roles</span></a> }
-                    @if (User.IsInRole("Administrador")) { <a asp-controller="Servicios" asp-action="Index"><strong>Mantenimiento de servicios</strong><span>Registro y edición de servicios</span></a> }
-                    @if (User.IsInRole("Administrador")) { <a asp-controller="Sucursales" asp-action="Index"><strong>Mantenimiento de sucursales</strong><span>Gestión de sucursales y encargados</span></a> }
-                    @if (User.IsInRole("Administrador")) { <a asp-controller="Horarios" asp-action="Index"><strong>Mantenimiento de horarios y bloqueos</strong><span>Agenda y disponibilidad por sucursal</span></a> }
-                    <a asp-controller="Reservas" asp-action="Index"><strong>Reservas</strong><span>Consulta tus servicios</span></a>
-                    <a asp-controller="WashPoints" asp-action="Index"><strong>WashPoints</strong><span>Tu tarjeta de lavados</span></a>
-                    <a asp-controller="Vehiculos" asp-action="Index"><strong>@(User.IsInRole("Administrador") || User.IsInRole("Encargado") ? "Mantenimiento de vehículos" : "Vehículos")</strong><span>@(User.IsInRole("Administrador") || User.IsInRole("Encargado") ? "Gestión de vehículos registrados" : "Matrículas registradas")</span></a>
-                    <a asp-controller="Facturacion" asp-action="Index"><strong>Facturación</strong><span>Historial y comprobantes</span></a>
-                    @if (User.IsInRole("Encargado") || User.IsInRole("Administrador")) { <a asp-controller="Productos" asp-action="Mantenimiento"><strong>Mantenimiento de productos</strong><span>Registro y edición de productos</span></a> }
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="@T["WashLabs — Inicio"]"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="menu-lines" aria-hidden="true"></span><span>@T["Menú"]</span></button>
+            <nav id="site-navigation" class="site-navigation" aria-label="@T["Navegación principal"]">
+                <a asp-controller="Home" asp-action="Index" aria-current="@(controller == "Home" ? "page" : null)">@T["Inicio"]</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="servicios">@T["Servicios"]</a>
+                <a asp-controller="Productos" asp-action="Index" aria-current="@(controller == "Productos" ? "page" : null)">@T["Productos"]</a>
+                <details class="nav-dropdown nav-administracion"><summary>@T["Mi WashLabs"] </summary><div class="nav-dropdown-panel">
+                    @if (User.IsInRole("Administrador")) { <a asp-controller="Usuarios" asp-action="Index" aria-current="@(controller == "Usuarios" ? "page" : null)"><strong>@T["Mantenimiento de usuarios"]</strong><span>@T["Gestión de usuarios y roles"]</span></a> }
+                    @if (User.IsInRole("Administrador")) { <a asp-controller="Servicios" asp-action="Index"><strong>@T["Mantenimiento de servicios"]</strong><span>@T["Registro y edición de servicios"]</span></a> }
+                    @if (User.IsInRole("Administrador")) { <a asp-controller="Sucursales" asp-action="Index"><strong>@T["Mantenimiento de sucursales"]</strong><span>@T["Gestión de sucursales y encargados"]</span></a> }
+                    @if (User.IsInRole("Administrador")) { <a asp-controller="Horarios" asp-action="Index"><strong>@T["Mantenimiento de horarios y bloqueos"]</strong><span>@T["Agenda y disponibilidad por sucursal"]</span></a> }
+                    <a asp-controller="Reservas" asp-action="Index"><strong>@T["Reservas"]</strong><span>@T["Consulta tus servicios"]</span></a>
+                    <a asp-controller="WashPoints" asp-action="Index"><strong>WashPoints</strong><span>@T["Tu tarjeta de lavados"]</span></a>
+                    <a asp-controller="Vehiculos" asp-action="Index"><strong>@(User.IsInRole("Administrador") || User.IsInRole("Encargado") ? T["Mantenimiento de vehículos"].Value : T["Vehículos"].Value)</strong><span>@(User.IsInRole("Administrador") || User.IsInRole("Encargado") ? T["Gestión de vehículos registrados"].Value : T["Matrículas registradas"].Value)</span></a>
+                    <a asp-controller="Facturacion" asp-action="Index"><strong>@T["Facturación"]</strong><span>@T["Historial y comprobantes"]</span></a>
+                    @if (User.IsInRole("Encargado") || User.IsInRole("Administrador")) { <a asp-controller="Productos" asp-action="Mantenimiento"><strong>@T["Mantenimiento de productos"]</strong><span>@T["Registro y edición de productos"]</span></a> }
                 </div></details>
-                <a class="nav-cta" asp-controller="Reservas" asp-action="Crear">Nueva reserva</a>
+                <a class="nav-cta" asp-controller="Reservas" asp-action="Crear">@T["Nueva reserva"]</a>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
-                    <details class="nav-dropdown"><summary><span class="nav-account-name">@User.Identity.Name</span></summary><div class="nav-dropdown-panel"><a asp-controller="Vehiculos" asp-action="Index">Mis vehículos</a><a asp-controller="WashPoints" asp-action="Index">Mi tarjeta WashPoints</a><form asp-controller="Cuenta" asp-action="Salir" method="post" class="account-logout"><button type="submit">Cerrar sesión</button></form></div></details>
+                    <details class="nav-dropdown"><summary><span class="nav-account-name">@User.Identity.Name</span></summary><div class="nav-dropdown-panel"><a asp-controller="Vehiculos" asp-action="Index">@T["Mis vehículos"]</a><a asp-controller="WashPoints" asp-action="Index">@T["Mi tarjeta WashPoints"]</a><form asp-controller="Cuenta" asp-action="Salir" method="post" class="account-logout"><button type="submit">@T["Cerrar sesión"]</button></form></div></details>
                 }
-                else { <a asp-controller="Cuenta" asp-action="Entrar">Iniciar sesión</a> }
+                else { <a asp-controller="Cuenta" asp-action="Entrar">@T["Iniciar sesión"]</a> }
+                <partial name="_SelectorIdioma" />
             </nav>
         </div>
     </header>
     <main id="contenido">@RenderBody()</main>
-    <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" asp-controller="Home" asp-action="Index"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /></a><nav class="footer-links" aria-label="Enlaces del pie de página"><a asp-controller="Productos" asp-action="Index">Catálogo</a><a asp-controller="WashPoints" asp-action="Index">WashPoints</a><a asp-controller="Asistente" asp-action="Index">Asistente</a></nav><span>© @DateTime.Now.Year WashLabs · EvoGroup</span><div class="footer-credits"><p>Maria Paula Murillo Rosales · Sebastian Ortiz Jiménez</p><p>Curso ISW-711 PAWII</p></div></div></footer>
+    <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" asp-controller="Home" asp-action="Index"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /></a><nav class="footer-links" aria-label="@T["Enlaces del pie de página"]"><a asp-controller="Productos" asp-action="Index">@T["Catálogo"]</a><a asp-controller="WashPoints" asp-action="Index">WashPoints</a><a asp-controller="Asistente" asp-action="Index">@T["Asistente"]</a></nav><span>© @DateTime.Now.Year WashLabs · EvoGroup</span><div class="footer-credits"><p>Maria Paula Murillo Rosales · Sebastian Ortiz Jiménez</p><p>@T["Curso ISW-711 PAWII"]</p></div></div></footer>
     <partial name="_AsistenteWidget" />
+    <partial name="_TextosJavascript" />
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
