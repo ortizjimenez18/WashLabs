@@ -118,6 +118,9 @@
   <data name="Correo" xml:space="preserve"><value>Correo</value></data>
   <data name="Correo electrónico" xml:space="preserve"><value>Correo electrónico</value></data>
   <data name="Correo:" xml:space="preserve"><value>Correo:</value></data>
+  <!-- Cuerpo del recordatorio usado por EnviarRecordatorios: {0} cliente, {1} fecha,
+       {2} hora de inicio, {3} hora de fin, {4} sucursal, {5} servicio y {6} enlace al detalle.
+       Los saltos de línea se conservan para entregar el correo como texto plano. -->
   <data name="Correo.Recordatorio.Cuerpo" xml:space="preserve"><value>Hola, {0}.&#10;&#10;Tu reserva es mañana, {1}, de {2} a {3}.&#10;Sucursal: {4}&#10;Servicio: {5}&#10;&#10;Ingresa con tu cuenta de WashLabs para ver el detalle y confirmar la cita:&#10;{6}</value></data>
   <data name="Creada el" xml:space="preserve"><value>Creada el</value></data>
   <data name="Crear bloqueo" xml:space="preserve"><value>Crear bloqueo</value></data>
@@ -671,6 +674,7 @@
   <data name="Volver al listado" xml:space="preserve"><value>Volver al listado</value></data>
   <data name="Wash Express reservado con WashPoints. Tu proforma incluye el descuento del 100 % del lavado." xml:space="preserve"><value>Wash Express reservado con WashPoints. Tu proforma incluye el descuento del 100 % del lavado.</value></data>
   <data name="WashLabs — Inicio" xml:space="preserve"><value>WashLabs — Inicio</value></data>
+  <!-- Asunto del correo de recordatorio: {0} corresponde al identificador de la reserva. -->
   <data name="WashLabs · Recordatorio de reserva #{0}" xml:space="preserve"><value>WashLabs · Recordatorio de reserva #{0}</value></data>
   <data name="WASHLABS / ADMINISTRACIÓN" xml:space="preserve"><value>WASHLABS / ADMINISTRACIÓN</value></data>
   <data name="WASHLABS / AGENDA" xml:space="preserve"><value>WASHLABS / AGENDA</value></data>

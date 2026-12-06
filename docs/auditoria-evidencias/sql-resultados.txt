@@ -1,0 +1,573 @@
+﻿
+Version     Base      
+-------     ----      
+16.0.1210.3 WashLabsDB
+
+
+
+
+name       compatibility_level
+----       -------------------
+WashLabsDB                 160
+
+
+
+
+Tabla                         Filas
+-----                         -----
+BloqueosAgenda                    0
+CategoriasAsistente               5
+CategoriasProducto                7
+Citas                            13
+ConfiguracionSistema              1
+ConfiguracionWashPoints           1
+CriteriosProducto                 4
+DetalleFacturaPersonalizacion     0
+DetallesFactura                  22
+EstadosCita                       6
+EstadosFactura                    4
+Facturas                         17
+HistorialEstadoCita              14
+HorariosSucursal                 18
+InteraccionesAsistente            0
+MetodosPago                       3
+MovimientosWashPoints             4
+NotificacionesCita                0
+OpcionesAsistente                 9
+OpcionesCriterioProducto          8
+PagosFactura                      0
+PreguntasAsistente                5
+PreguntasReserva                  3
+Productos                         7
+RecompensasWashPoints             0
+RespuestasReserva                39
+Roles                             3
+Servicios                         6
+SesionesAsistente                 0
+Sucursales                        3
+SucursalServicios                15
+sysdiagrams                       0
+TarjetasWashPoints                2
+Usuarios                          9
+Vehiculos                         5
+
+
+
+
+Tabla                         Columna                         Tipo     
+-----                         -------                         ----     
+BloqueosAgenda                BloqueoAgendaId                 bigint   
+BloqueosAgenda                SucursalId                      int      
+BloqueosAgenda                Fecha                           date     
+BloqueosAgenda                DiaCompleto                     bit      
+BloqueosAgenda                HoraInicio                      time     
+BloqueosAgenda                HoraFin                         time     
+BloqueosAgenda                Motivo                          nvarchar 
+BloqueosAgenda                CreadoPorUsuarioId              int      
+BloqueosAgenda                FechaCreacion                   datetime2
+CategoriasAsistente           CategoriaAsistenteId            int      
+CategoriasAsistente           Nombre                          nvarchar 
+CategoriasAsistente           Descripcion                     nvarchar 
+CategoriasAsistente           Orden                           int      
+CategoriasAsistente           Activa                          bit      
+CategoriasProducto            CategoriaProductoId             int      
+CategoriasProducto            Nombre                          nvarchar 
+CategoriasProducto            Descripcion                     nvarchar 
+CategoriasProducto            Activa                          bit      
+Citas                         CitaId                          bigint   
+Citas                         ClienteId                       int      
+Citas                         SucursalId                      int      
+Citas                         ServicioId                      int      
+Citas                         VehiculoId                      int      
+Citas                         EstadoCitaId                    tinyint  
+Citas                         Fecha                           date     
+Citas                         HoraInicio                      time     
+Citas                         HoraFin                         time     
+Citas                         Observaciones                   nvarchar 
+Citas                         Notificado                      bit      
+Citas                         FechaNotificacion               datetime2
+Citas                         CreadoPorUsuarioId              int      
+Citas                         MotivoCancelacion               nvarchar 
+Citas                         FechaCreacion                   datetime2
+Citas                         FechaActualizacion              datetime2
+ConfiguracionSistema          ConfiguracionSistemaId          tinyint  
+ConfiguracionSistema          NombreNegocio                   nvarchar 
+ConfiguracionSistema          DescripcionNegocio              nvarchar 
+ConfiguracionSistema          PorcentajeIVA                   decimal  
+ConfiguracionSistema          CorreoNegocio                   varchar  
+ConfiguracionSistema          TelefonoNegocio                 varchar  
+ConfiguracionSistema          Activa                          bit      
+ConfiguracionWashPoints       ConfiguracionWashPointsId       tinyint  
+ConfiguracionWashPoints       MetaLavados                     tinyint  
+ConfiguracionWashPoints       DescripcionRecompensa           nvarchar 
+ConfiguracionWashPoints       Activa                          bit      
+CriteriosProducto             CriterioProductoId              int      
+CriteriosProducto             ProductoId                      int      
+CriteriosProducto             Nombre                          nvarchar 
+CriteriosProducto             EsModificable                   bit      
+CriteriosProducto             Obligatorio                     bit      
+CriteriosProducto             Orden                           int      
+DetalleFacturaPersonalizacion DetalleFacturaPersonalizacionId bigint   
+DetalleFacturaPersonalizacion DetalleFacturaId                bigint   
+DetalleFacturaPersonalizacion CriterioProductoId              int      
+DetalleFacturaPersonalizacion OpcionCriterioId                int      
+DetallesFactura               DetalleFacturaId                bigint   
+DetallesFactura               FacturaId                       bigint   
+DetallesFactura               TipoLinea                       char     
+DetallesFactura               ServicioId                      int      
+DetallesFactura               ProductoId                      int      
+DetallesFactura               Descripcion                     nvarchar 
+DetallesFactura               Cantidad                        decimal  
+DetallesFactura               PrecioUnitario                  decimal  
+DetallesFactura               PorcentajeImpuesto              decimal  
+DetallesFactura               Descuento                       decimal  
+DetallesFactura               Subtotal                        decimal  
+DetallesFactura               Impuesto                        decimal  
+DetallesFactura               Total                           decimal  
+EstadosCita                   EstadoCitaId                    tinyint  
+EstadosCita                   Nombre                          varchar  
+EstadosCita                   ColorHex                        char     
+EstadosFactura                EstadoFacturaId                 tinyint  
+EstadosFactura                Nombre                          varchar  
+Facturas                      FacturaId                       bigint   
+Facturas                      CitaId                          bigint   
+Facturas                      ClienteId                       int      
+Facturas                      SucursalId                      int      
+Facturas                      EstadoFacturaId                 tinyint  
+Facturas                      TipoDocumento                   varchar  
+Facturas                      Origen                          varchar  
+Facturas                      Fecha                           datetime2
+Facturas                      Subtotal                        decimal  
+Facturas                      Impuesto                        decimal  
+Facturas                      Total                           decimal  
+Facturas                      RutaPdf                         nvarchar 
+Facturas                      EnviadaCorreo                   bit      
+Facturas                      FechaEnvioCorreo                datetime2
+Facturas                      Observaciones                   nvarchar 
+HistorialEstadoCita           HistorialEstadoCitaId           bigint   
+HistorialEstadoCita           CitaId                          bigint   
+HistorialEstadoCita           EstadoAnteriorId                tinyint  
+HistorialEstadoCita           EstadoNuevoId                   tinyint  
+HistorialEstadoCita           UsuarioId                       int      
+HistorialEstadoCita           FechaCambio                     datetime2
+HistorialEstadoCita           Observacion                     nvarchar 
+HorariosSucursal              HorarioSucursalId               int      
+HorariosSucursal              SucursalId                      int      
+HorariosSucursal              DiaSemana                       tinyint  
+HorariosSucursal              HoraInicio                      time     
+HorariosSucursal              HoraFin                         time     
+HorariosSucursal              FechaVigenciaDesde              date     
+HorariosSucursal              FechaVigenciaHasta              date     
+HorariosSucursal              Activo                          bit      
+InteraccionesAsistente        InteraccionAsistenteId          bigint   
+InteraccionesAsistente        SesionAsistenteId               bigint   
+InteraccionesAsistente        PreguntaAsistenteId             int      
+InteraccionesAsistente        OpcionAsistenteId               int      
+InteraccionesAsistente        Fecha                           datetime2
+MetodosPago                   MetodoPagoId                    tinyint  
+MetodosPago                   Nombre                          varchar  
+MetodosPago                   Activo                          bit      
+MovimientosWashPoints         MovimientoWashPointsId          bigint   
+MovimientosWashPoints         TarjetaWashPointsId             bigint   
+MovimientosWashPoints         CitaId                          bigint   
+MovimientosWashPoints         TipoMovimiento                  varchar  
+MovimientosWashPoints         Cantidad                        int      
+MovimientosWashPoints         Ciclo                           int      
+MovimientosWashPoints         Descripcion                     nvarchar 
+MovimientosWashPoints         Fecha                           datetime2
+NotificacionesCita            NotificacionCitaId              bigint   
+NotificacionesCita            CitaId                          bigint   
+NotificacionesCita            Canal                           varchar  
+NotificacionesCita            Destinatario                    nvarchar 
+NotificacionesCita            FechaProgramada                 datetime2
+NotificacionesCita            FechaEnvio                      datetime2
+NotificacionesCita            Estado                          varchar  
+NotificacionesCita            DetalleError                    nvarchar 
+OpcionesAsistente             OpcionAsistenteId               int      
+OpcionesAsistente             PreguntaAsistenteId             int      
+OpcionesAsistente             TextoOpcion                     nvarchar 
+OpcionesAsistente             RespuestaFinal                  nvarchar 
+OpcionesAsistente             SiguientePreguntaId             int      
+OpcionesAsistente             Orden                           int      
+OpcionesAsistente             Activa                          bit      
+OpcionesCriterioProducto      OpcionCriterioId                int      
+OpcionesCriterioProducto      CriterioProductoId              int      
+OpcionesCriterioProducto      Nombre                          nvarchar 
+OpcionesCriterioProducto      AjustePrecio                    decimal  
+OpcionesCriterioProducto      Activa                          bit      
+PagosFactura                  PagoFacturaId                   bigint   
+PagosFactura                  FacturaId                       bigint   
+PagosFactura                  MetodoPagoId                    tinyint  
+PagosFactura                  Monto                           decimal  
+PagosFactura                  Referencia                      nvarchar 
+PagosFactura                  FechaPago                       datetime2
+PreguntasAsistente            PreguntaAsistenteId             int      
+PreguntasAsistente            CategoriaAsistenteId            int      
+PreguntasAsistente            TextoPregunta                   nvarchar 
+PreguntasAsistente            EsInicial                       bit      
+PreguntasAsistente            Orden                           int      
+PreguntasAsistente            Activa                          bit      
+PreguntasReserva              PreguntaReservaId               int      
+PreguntasReserva              Pregunta                        nvarchar 
+PreguntasReserva              TipoRespuesta                   varchar  
+PreguntasReserva              Obligatoria                     bit      
+PreguntasReserva              Orden                           int      
+PreguntasReserva              Activa                          bit      
+Productos                     ProductoId                      int      
+Productos                     CategoriaProductoId             int      
+Productos                     Nombre                          nvarchar 
+Productos                     Descripcion                     nvarchar 
+Productos                     Precio                          decimal  
+Productos                     Marca                           nvarchar 
+Productos                     Presentacion                    nvarchar 
+Productos                     SKU                             varchar  
+Productos                     EsPersonalizable                bit      
+Productos                     Activo                          bit      
+Productos                     FechaCreacion                   datetime2
+Productos                     ImagenUrl                       nvarchar 
+RecompensasWashPoints         RecompensaWashPointsId          bigint   
+RecompensasWashPoints         TarjetaWashPointsId             bigint   
+RecompensasWashPoints         Ciclo                           int      
+RecompensasWashPoints         Descripcion                     nvarchar 
+RecompensasWashPoints         Estado                          varchar  
+RecompensasWashPoints         FechaGeneracion                 datetime2
+RecompensasWashPoints         FechaCanje                      datetime2
+RespuestasReserva             RespuestaReservaId              bigint   
+RespuestasReserva             CitaId                          bigint   
+RespuestasReserva             PreguntaReservaId               int      
+RespuestasReserva             Respuesta                       nvarchar 
+Roles                         RolId                           tinyint  
+Roles                         Nombre                          varchar  
+Roles                         Descripcion                     nvarchar 
+Servicios                     ServicioId                      int      
+Servicios                     Nombre                          nvarchar 
+Servicios                     Descripcion                     nvarchar 
+Servicios                     TarifaBase                      decimal  
+Servicios                     DuracionMinutos                 int      
+Servicios                     TipoLavado                      varchar  
+Servicios                     NivelDetalle                    varchar  
+Servicios                     Activo                          bit      
+Servicios                     FechaCreacion                   datetime2
+SesionesAsistente             SesionAsistenteId               bigint   
+SesionesAsistente             UsuarioId                       int      
+SesionesAsistente             FechaInicio                     datetime2
+SesionesAsistente             FechaFin                        datetime2
+Sucursales                    SucursalId                      int      
+Sucursales                    Nombre                          nvarchar 
+Sucursales                    Descripcion                     nvarchar 
+Sucursales                    Telefono                        varchar  
+Sucursales                    Direccion                       nvarchar 
+Sucursales                    Correo                          varchar  
+Sucursales                    Activa                          bit      
+Sucursales                    FechaCreacion                   datetime2
+SucursalServicios             SucursalServicioId              int      
+SucursalServicios             SucursalId                      int      
+SucursalServicios             ServicioId                      int      
+SucursalServicios             PrecioSucursal                  decimal  
+SucursalServicios             Activo                          bit      
+sysdiagrams                   name                            sysname  
+sysdiagrams                   principal_id                    int      
+sysdiagrams                   diagram_id                      int      
+sysdiagrams                   version                         int      
+sysdiagrams                   definition                      varbinary
+TarjetasWashPoints            TarjetaWashPointsId             bigint   
+TarjetasWashPoints            VehiculoId                      int      
+TarjetasWashPoints            CicloActual                     int      
+TarjetasWashPoints            LavadosAcumulados               int      
+TarjetasWashPoints            RecompensaDisponible            bit      
+TarjetasWashPoints            FechaCreacion                   datetime2
+TarjetasWashPoints            FechaActualizacion              datetime2
+Usuarios                      UsuarioId                       int      
+Usuarios                      RolId                           tinyint  
+Usuarios                      SucursalId                      int      
+Usuarios                      NombreCompleto                  nvarchar 
+Usuarios                      Telefono                        varchar  
+Usuarios                      Correo                          varchar  
+Usuarios                      Direccion                       nvarchar 
+Usuarios                      FechaNacimiento                 date     
+Usuarios                      PasswordHash                    nvarchar 
+Usuarios                      Activo                          bit      
+Usuarios                      FechaRegistro                   datetime2
+Usuarios                      FechaActualizacion              datetime2
+Usuarios                      Identificacion                  varchar  
+Vehiculos                     VehiculoId                      int      
+Vehiculos                     ClienteId                       int      
+Vehiculos                     Matricula                       varchar  
+Vehiculos                     Marca                           nvarchar 
+Vehiculos                     Modelo                          nvarchar 
+Vehiculos                     Anio                            smallint 
+Vehiculos                     Color                           nvarchar 
+Vehiculos                     CategoriaTamano                 varchar  
+Vehiculos                     Activo                          bit      
+Vehiculos                     FechaRegistro                   datetime2
+
+
+
+
+name                               is_disabled is_not_trusted
+----                               ----------- --------------
+FK_OpcionesAsistente_Pregunta            False          False
+FK_OpcionesAsistente_Siguiente           False          False
+FK_BloqueosAgenda_Sucursal               False          False
+FK_BloqueosAgenda_Usuario                False          False
+FK_SesionesAsistente_Usuario             False          False
+FK_InteraccionesAsistente_Sesion         False          False
+FK_InteraccionesAsistente_Pregunta       False          False
+FK_InteraccionesAsistente_Opcion         False          False
+FK_Citas_Cliente                         False          False
+FK_Citas_Sucursal                        False          False
+FK_Citas_Servicio                        False          False
+FK_Citas_Vehiculo                        False          False
+FK_Citas_Estado                          False          False
+FK_Citas_Creador                         False          False
+FK_RespuestasReserva_Cita                False          False
+FK_RespuestasReserva_Pregunta            False          False
+FK_HistorialEstadoCita_Cita              False          False
+FK_HistorialEstadoCita_Anterior          False          False
+FK_HistorialEstadoCita_Nuevo             False          False
+FK_HistorialEstadoCita_Usuario           False          False
+FK_NotificacionesCita_Cita               False          False
+FK_Facturas_Cita                         False          False
+FK_Facturas_Cliente                      False          False
+FK_Facturas_Sucursal                     False          False
+FK_Facturas_Estado                       False          False
+FK_DetallesFactura_Factura               False          False
+FK_DetallesFactura_Servicio              False          False
+FK_DetallesFactura_Producto              False          False
+FK_Usuarios_Roles                        False          False
+FK_Usuarios_Sucursales                   False          False
+FK_DFP_Detalle                           False          False
+FK_DFP_Criterio                          False          False
+FK_DFP_Opcion                            False          False
+FK_Vehiculos_Cliente                     False          False
+FK_PagosFactura_Factura                  False          False
+FK_PagosFactura_Metodo                   False          False
+FK_SucursalServicios_Sucursal            False          False
+FK_SucursalServicios_Servicio            False          False
+FK_TarjetasWP_Vehiculo                   False          False
+FK_Productos_Categoria                   False          False
+FK_MovimientosWP_Tarjeta                 False          False
+FK_MovimientosWP_Cita                    False          False
+FK_CriteriosProducto_Producto            False          False
+FK_RecompensasWP_Tarjeta                 False          False
+FK_OpcionesCriterio_Criterio             False          False
+FK_HorariosSucursal_Sucursal             False          False
+FK_PreguntasAsistente_Categoria          False          False
+
+
+
+
+Tabla                         PK                              
+-----                         --                              
+SesionesAsistente             PK_SesionesAsistente            
+EstadosCita                   PK_EstadosCita                  
+InteraccionesAsistente        PK_InteraccionesAsistente       
+PreguntasReserva              PK_PreguntasReserva             
+Citas                         PK_Citas                        
+RespuestasReserva             PK_RespuestasReserva            
+HistorialEstadoCita           PK_HistorialEstadoCita          
+NotificacionesCita            PK_NotificacionesCita           
+EstadosFactura                PK_EstadosFactura               
+Facturas                      PK_Facturas                     
+sysdiagrams                   PK__sysdiagr__C2B05B61B3AEC975  
+ConfiguracionSistema          PK_ConfiguracionSistema         
+Roles                         PK_Roles                        
+Sucursales                    PK_Sucursales                   
+DetallesFactura               PK_DetallesFactura              
+Usuarios                      PK_Usuarios                     
+DetalleFacturaPersonalizacion PK_DetalleFacturaPersonalizacion
+Vehiculos                     PK_Vehiculos                    
+MetodosPago                   PK_MetodosPago                  
+Servicios                     PK_Servicios                    
+PagosFactura                  PK_PagosFactura                 
+ConfiguracionWashPoints       PK_ConfiguracionWashPoints      
+SucursalServicios             PK_SucursalServicios            
+TarjetasWashPoints            PK_TarjetasWashPoints           
+CategoriasProducto            PK_CategoriasProducto           
+Productos                     PK_Productos                    
+MovimientosWashPoints         PK_MovimientosWashPoints        
+CriteriosProducto             PK_CriteriosProducto            
+RecompensasWashPoints         PK_RecompensasWashPoints        
+OpcionesCriterioProducto      PK_OpcionesCriterioProducto     
+CategoriasAsistente           PK_CategoriasAsistente          
+HorariosSucursal              PK_HorariosSucursal             
+PreguntasAsistente            PK_PreguntasAsistente           
+OpcionesAsistente             PK_OpcionesAsistente            
+BloqueosAgenda                PK_BloqueosAgenda               
+
+
+
+
+Rol           Cantidad Activos HashIdentity
+---           -------- ------- ------------
+Cliente              5       2            1
+Encargado            3       3            0
+Administrador        1       1            1
+
+
+
+
+SucursalId Nombre            Encargados
+---------- ------            ----------
+         1 WashLabs San José          1
+         2 WashLabs Alajuela          1
+         4 WashLabs Heredia           1
+
+
+
+
+ServicioId Nombre               TarifaBase DuracionMinutos TipoLavado NivelDetalle
+---------- ------               ---------- --------------- ---------- ------------
+         1 Wash Express            6000,00              40 EXTERIOR   BASICO      
+         2 Wash Complete          10000,00              60 COMPLETO   INTERMEDIO  
+         3 Interior Deep Clean    18000,00             120 INTERIOR   PROFUNDO    
+         4 Baño Descontaminante   22000,00              90 EXTERIOR   PROFUNDO    
+         5 Nano Cerámico          30000,00             120 PROTECCION PREMIUM     
+         6 Cerámico Premium       65000,00             240 PROTECCION PREMIUM     
+
+
+
+
+ProductoId Nombre                             CategoriaProductoId   Precio ImagenUrl                                    EsPersonalizable
+---------- ------                             -------------------   ------ ---------                                    ----------------
+         1 Kit WashLabs Custom Care                             7 15000,00 /images/productos/kit-cuidado.png                        True
+         2 Aromatizante para interior cítrico                   3  3000,00 /images/productos/aromatizante-citrico.png              False
+         3 Cera líquida de carnauba                             2  8500,00 /images/productos/cera-carnauba.png                     False
+         4 Limpiador de llantas y aros                          5  6000,00 /images/productos/limpiador-llantas-aros.png            False
+         5 Abrillantador de llantas                             5  6500,00 /images/productos/abrillantador-llantas.png             False
+         6 Pack de microfibras multiuso                         4  4500,00 /images/productos/microfibras-pack-3.png                False
+         7 Shampoo automotriz pH neutro                         1  5500,00 /images/productos/shampoo-ph-neutro.png                 False
+
+
+
+
+HorarioSucursalId SucursalId DiaSemana HoraInicio HoraFin  FechaVigenciaDesde FechaVigenciaHasta
+----------------- ---------- --------- ---------- -------  ------------------ ------------------
+                1          2         1 08:00:00   17:00:00 4/10/2026 00:00:00                   
+                2          2         2 08:00:00   17:00:00 4/10/2026 00:00:00                   
+                3          2         3 08:00:00   17:00:00 4/10/2026 00:00:00                   
+                4          2         4 08:00:00   17:00:00 4/10/2026 00:00:00                   
+                5          2         5 08:00:00   17:00:00 4/10/2026 00:00:00                   
+                6          2         6 08:00:00   17:00:00 4/10/2026 00:00:00                   
+                7          1         1 08:00:00   17:00:00 4/10/2026 00:00:00                   
+                8          1         2 08:00:00   17:00:00 4/10/2026 00:00:00                   
+                9          1         3 08:00:00   17:00:00 4/10/2026 00:00:00                   
+               10          1         4 08:00:00   17:00:00 4/10/2026 00:00:00                   
+               11          1         5 08:00:00   17:00:00 4/10/2026 00:00:00                   
+               12          1         6 08:00:00   17:00:00 4/10/2026 00:00:00                   
+               19          4         1 08:00:00   17:00:00 1/10/2026 00:00:00                   
+               20          4         2 08:00:00   17:00:00 1/10/2026 00:00:00                   
+               21          4         3 08:00:00   17:00:00 1/10/2026 00:00:00                   
+               22          4         4 08:00:00   17:00:00 1/10/2026 00:00:00                   
+               23          4         5 08:00:00   17:00:00 1/10/2026 00:00:00                   
+               24          4         6 08:00:00   17:00:00 1/10/2026 00:00:00                   
+
+
+
+
+Estado       Cantidad
+------       --------
+Completada          4
+Confirmada          3
+Pendiente           4
+Reprogramada        2
+
+
+
+
+VehiculoId CicloActual LavadosAcumulados RecompensaDisponible
+---------- ----------- ----------------- --------------------
+         3           1                 3                False
+         2           1                 1                False
+
+
+
+
+MetaLavados DescripcionRecompensa        Activa
+----------- ---------------------        ------
+         10 Lavado Wash Express gratuito   True
+
+
+
+
+TipoMovimiento Ciclo Cantidad Lavados
+-------------- ----- -------- -------
+ACUMULA            1        4       4
+
+
+
+
+MovimientosEstadoInvalido
+-------------------------
+                        0
+
+
+
+
+
+CitasVehiculoAjeno
+------------------
+                 0
+
+
+
+
+CompletadasSinMovimiento
+------------------------
+                       0
+
+
+
+
+Categoria             PreguntaAsistenteId TextoPregunta                              TextoOpcion                    RespuestaFinal                                                                                                                        
+---------             ------------------- -------------                              -----------                    --------------                                                                                                                        
+Servicios                               1 ¿Qué desea saber sobre nuestros servicios? Tipos de lavado                WashLabs ofrece Wash Express, Wash Complete, Interior Deep Clean, Baño Descontaminante, Nano Cerámico y Cerámico Premium.             
+Servicios                               1 ¿Qué desea saber sobre nuestros servicios? Duración de los servicios      La duración depende del servicio y se muestra en el catálogo antes de reservar.                                                       
+Reservaciones                           2 ¿Qué necesita hacer con una cita?          Consultar una cita             Abre Reservas para consultar fechas, horarios, servicios, estados y respuestas de las citas de la sucursal.                           
+Reservaciones                           2 ¿Qué necesita hacer con una cita?          Finalizar un servicio          El encargado puede marcar un servicio como completado desde el detalle de una reserva. El lavado se acredita una sola vez a la matr...
+Horarios y sucursales                   3 ¿Qué información necesita?                 Información de sucursales      Consulta en Inicio los nombres, direcciones, teléfonos y correos de las sucursales. El detalle de una reserva muestra su fecha y ho...
+Productos                               4 ¿Qué desea consultar sobre productos?      Productos disponibles          WashLabs puede ofrecer shampoos, ceras, selladores, aromatizantes, microfibras, accesorios y kits.                                    
+WashPoints                              5 ¿Qué desea saber sobre WashPoints?         ¿Cómo acumulo lavados?         Cada cita completada suma un lavado a la matrícula del vehículo.                                                                      
+WashPoints                              5 ¿Qué desea saber sobre WashPoints?         ¿Cuándo recibo una recompensa? Al completar 10 lavados en la misma matrícula se habilita una recompensa.                                                             
+WashPoints                              5 ¿Qué desea saber sobre WashPoints?         ¿Los puntos son por cliente?   No. El progreso se controla de forma independiente por matrícula.                                                                     
+
+
+
+
+Tabla                 Indice                        is_unique filter_definition                                    
+-----                 ------                        --------- -----------------                                    
+MovimientosWashPoints PK_MovimientosWashPoints           True                                                      
+MovimientosWashPoints UX_MovimientosWP_CitaAcumula       True ([CitaId] IS NOT NULL AND [TipoMovimiento]='ACUMULA')
+RecompensasWashPoints PK_RecompensasWashPoints           True                                                      
+RecompensasWashPoints UQ_RecompensasWP_TarjetaCiclo      True                                                      
+TarjetasWashPoints    PK_TarjetasWashPoints              True                                                      
+TarjetasWashPoints    UQ_TarjetasWP_Vehiculo             True                                                      
+Vehiculos             PK_Vehiculos                       True                                                      
+Vehiculos             UQ_Vehiculos_Matricula             True                                                      
+Vehiculos             IX_Vehiculos_Cliente              False                                                      
+
+
+
+
+Tabla            Restriccion                  definition                                                                                                                                                     
+-----            -----------                  ----------                                                                                                                                                     
+HorariosSucursal CK_HorariosSucursal_Horas    ([HoraInicio]<[HoraFin] AND ([FechaVigenciaHasta] IS NOT NULL AND [FechaVigenciaHasta]=[FechaVigenciaDesde] OR datediff(minute,[HoraInicio],[HoraFin])>=(480)))
+Servicios        CK_Servicios_Tarifa          ([TarifaBase]>=(0))                                                                                                                                            
+Servicios        CK_Servicios_Duracion        ([DuracionMinutos]>(0))                                                                                                                                        
+Servicios        CK_Servicios_Nivel           ([NivelDetalle]='PREMIUM' OR [NivelDetalle]='PROFUNDO' OR [NivelDetalle]='INTERMEDIO' OR [NivelDetalle]='BASICO')                                              
+HorariosSucursal CK_HorariosSucursal_Dia      ([DiaSemana]>=(1) AND [DiaSemana]<=(7))                                                                                                                        
+HorariosSucursal CK_HorariosSucursal_Vigencia ([FechaVigenciaHasta] IS NULL OR [FechaVigenciaHasta]>=[FechaVigenciaDesde])                                                                                   
+
+
+
+
+name                                 Definicion                                                                                                                                                                                                           
+----                                 ----------                                                                                                                                                                                                           
+TR_Citas_ValidarAgenda               ...                                                                                                                                                                                                                  
+TR_Citas_CrearProforma               ...                                                                                                                                                                                                                  
+TR_DetallesFactura_RecalcularTotales ...                                                                                                                                                                                                                  
+TR_Citas_HistorialEstado             ...                                                                                                                                                                                                                  
+TR_Citas_WashPoints                  ...                                                                                                                                                                                                                  
+
+
+

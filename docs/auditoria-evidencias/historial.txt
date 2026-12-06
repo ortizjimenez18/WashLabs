@@ -1,0 +1,19 @@
+b280467debd2dcd1749958739bb242a90a3080c6 MARIA PAULA MURILLO ROSALES 2026-11-01 22:10:01 -0600 Completar mejoras de servicios, imagenes y validaciones del Avance 4
+07ae3fe32f1bcd58153ec46397aee3bc878c3ec0 MARIA PAULA MURILLO ROSALES 2026-11-01 22:07:26 -0600 Estandarizar nombres y presentacion del menu de mantenimiento
+8e6b10b7d3494e01fa4a4de32bb7c16653c0c09f MARIA PAULA MURILLO ROSALES 2026-10-31 22:20:04 -0600 Avance 4 Paula: mejoras visuales, catalogo de productos y facturacion
+5879b7b9cf9e3e15bec657fbf059e6048f2b1a63 MARIA PAULA MURILLO ROSALES 2026-10-27 19:49:32 -0600 test(avance4): validar servicios y productos
+41b6f3fd0d88af37799f610f79547a9809cc2eee MARIA PAULA MURILLO ROSALES 2026-10-27 19:43:12 -0600 feat(avance4): implementar mantenimiento de productos
+5530b64bd18684114152102382c9d84935652528 MARIA PAULA MURILLO ROSALES 2026-10-27 19:40:06 -0600 feat(avance4): implementar mantenimiento de servicios
+68f50b2a503f7c9061ad7e65644bb5dab459fd12 SEBASTIAN ORTIZ JIMENEZ 2026-10-25 22:19:03 -0600 cambios en usuarios
+c4ffb827161ec01077740601ca24345f2c045157 SEBASTIAN ORTIZ JIMENEZ 2026-10-25 21:26:16 -0600 chore: retirar datos demo del avance4
+ffb829fe73a70fd284aa2087991dde684320d8fe SEBASTIAN ORTIZ JIMENEZ 2026-10-25 20:31:58 -0600 chore: retirar documentación del proyecto
+a35622c8de1646421e07ef4e69670afca32c3f59 SEBASTIAN ORTIZ JIMENEZ 2026-10-25 20:09:59 -0600 test(avance4): validar sucursales horarios y bloqueos
+ff65dbee2d8b8b51a33ba7049e56983da005e6f1 SEBASTIAN ORTIZ JIMENEZ 2026-10-25 19:48:13 -0600 feat(avance4): implementar horarios y bloqueos
+9a2980251b754074cf52a7ed2ebe6fcf61f415f1 SEBASTIAN ORTIZ JIMENEZ 2026-10-25 19:24:15 -0600 feat(avance4): implementar mantenimiento de sucursales
+975823c6c3b7ff89c4d50433ea81e742b374f9cf MARIA PAULA MURILLO ROSALES 2026-10-25 10:54:25 -0600 Completar actividad de comprobacion - Lista de Usuarios
+e48841cf99a702bd7c53f4e2278f3d69104a95a7 MARIA PAULA MURILLO ROSALES 2026-10-15 20:59:52 -0600 Nombre de los estudiantes y el curso
+d377a9526144556fbf0b205ee7e00c1aef8e5373 MARIA PAULA MURILLO ROSALES 2026-10-15 20:56:46 -0600 cambios en formato y detalles
+0b58049b8a60280020d0ccb6fcc1d40a2f5796a5 MARIA PAULA MURILLO ROSALES 2026-10-15 20:36:45 -0600 feat: completar facturación, reservas y WashPoints del Avance 3
+4bc7728f86c6b9f0689911ec5c695561e198814f SEBASTIAN ORTIZ JIMENEZ 2026-10-12 00:43:13 -0600 Avance 3 WashLabs, corregir acceso y facturacion
+67d0c6a617e8ad83dfebfeb2fa7deddc2a78dbe7 SEBASTIAN ORTIZ JIMENEZ 2026-10-10 19:24:07 -0600 feat: configurar Entity Framework Core y Database First
+ab84c4ec17218508ff529d9191d06aa690592d8d SEBASTIAN ORTIZ JIMENEZ 2026-10-10 18:08:04 -0600 chore: configurar arquitectura inicial WashLabs

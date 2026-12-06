@@ -1,5 +1,6 @@
 @{ var controller = ViewContext.RouteData.Values["controller"]?.ToString(); }
 <!DOCTYPE html>
+@* Informa a navegadores y lectores de pantalla del idioma usado para los textos. *@
 <html lang="@CultureInfo.CurrentUICulture.Name">
 <head>
     <meta charset="utf-8" />
@@ -37,6 +38,7 @@
                     <details class="nav-dropdown"><summary><span class="nav-account-name">@User.Identity.Name</span></summary><div class="nav-dropdown-panel"><a asp-controller="Vehiculos" asp-action="Index">@T["Mis vehículos"]</a><a asp-controller="WashPoints" asp-action="Index">@T["Mi tarjeta WashPoints"]</a><form asp-controller="Cuenta" asp-action="Salir" method="post" class="account-logout"><button type="submit">@T["Cerrar sesión"]</button></form></div></details>
                 }
                 else { <a asp-controller="Cuenta" asp-action="Entrar">@T["Iniciar sesión"]</a> }
+                @* Centraliza el selector para las pantallas que utilizan este layout. *@
                 <partial name="_SelectorIdioma" />
             </nav>
         </div>
@@ -44,6 +46,7 @@
     <main id="contenido">@RenderBody()</main>
     <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" asp-controller="Home" asp-action="Index"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /></a><nav class="footer-links" aria-label="@T["Enlaces del pie de página"]"><a asp-controller="Productos" asp-action="Index">@T["Catálogo"]</a><a asp-controller="WashPoints" asp-action="Index">WashPoints</a><a asp-controller="Asistente" asp-action="Index">@T["Asistente"]</a></nav><span>© @DateTime.Now.Year WashLabs · EvoGroup</span><div class="footer-credits"><p>Maria Paula Murillo Rosales · Sebastian Ortiz Jiménez</p><p>@T["Curso ISW-711 PAWII"]</p></div></div></footer>
     <partial name="_AsistenteWidget" />
+    @* Publica los mensajes traducidos antes de cargar los scripts que los consultan. *@
     <partial name="_TextosJavascript" />
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

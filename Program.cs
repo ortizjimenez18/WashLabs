@@ -13,21 +13,28 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true)
     .AddEnvironmentVariables()
     .AddCommandLine(args.Where(a => a != "--configurar-acceso").ToArray());
 
+// i18n: registra los localizadores y busca las traducciones en la carpeta Resources.
+// IStringLocalizer<Textos> utiliza Resources/Localization.Textos.<cultura>.resx.
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+// Centraliza los idiomas admitidos y la lectura de la preferencia desde la cookie.
 builder.Services.Configure<RequestLocalizationOptions>(Idiomas.Configurar);
 
 builder.Services.AddControllersWithViews(options =>
 {
+    // Traduce los errores de ModelState antes de presentar una vista.
     options.Filters.Add<FiltroMensajes>();
+    // Admite los decimales enviados por formularios HTML con independencia del idioma visual.
     options.ModelBinderProviders.Insert(0, new DecimalFormularioProvider());
-}).AddViewLocalization()
+}).AddViewLocalization() // Habilita recursos propios de cada vista, como los de Privacy.
     .AddDataAnnotationsLocalization(options =>
     {
+        // Las validaciones de los modelos comparten el mismo recurso de traducciones.
         options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(Textos));
     });
 builder.Services.AddOptions<Microsoft.AspNetCore.Mvc.MvcOptions>()
     .Configure<IStringLocalizer<Textos>>((options, textos) =>
     {
+        // Localiza las etiquetas de los campos y los mensajes de conversión de datos de MVC.
         options.ModelMetadataDetailsProviders.Add(new NombresDeCampos(textos));
         options.ModelBindingMessageProvider.SetAttemptedValueIsInvalidAccessor((_, campo) =>
             textos["El valor ingresado en {0} no es válido.", campo]);
@@ -35,12 +42,19 @@ builder.Services.AddOptions<Microsoft.AspNetCore.Mvc.MvcOptions>()
         options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(campo => textos["Ingrese un número válido en {0}.", campo]);
         options.ModelBindingMessageProvider.SetUnknownValueIsInvalidAccessor(campo => textos["El valor ingresado en {0} no es válido.", campo]);
     });
+/* Sistema recordatorios  */
+// Registra los servicios de las capas de la aplicación y sus dependencias de datos.
 builder.Services.AddWashLabsServices(builder.Configuration);
+// Enlaza horarios, remitente y medio de entrega con la sección Recordatorios de configuración.
 builder.Services.AddOptions<WashLabs.Services.RecordatoriosOpciones>()
     .BindConfiguration("Recordatorios");
+// Cada ámbito de ejecución obtiene su repositorio y servicio de envío.
 builder.Services.AddScoped<WashLabs.Data.Repositories.RecordatorioRepository>();
 builder.Services.AddScoped<WashLabs.Services.EnviarRecordatorios>();
+// El host mantiene el programador en segundo plano durante la vida de la aplicación.
 builder.Services.AddHostedService<WashLabs.Services.ProgramadorRecordatorios>();
+/* Fin sistema recordatorios  */
+
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpClient(nameof(WashLabs.Services.TipoCambioHacienda), cliente =>
 {
@@ -120,6 +134,8 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+// Lee la cookie de idioma en cada solicitud y establece CurrentCulture y CurrentUICulture
+// antes de ejecutar las vistas y los demás componentes que generan mensajes traducidos.
 app.UseRequestLocalization();
 app.UseStatusCodePagesWithReExecute("/Home/NoEncontrado", "?codigo={0}");
 app.UseStaticFiles();

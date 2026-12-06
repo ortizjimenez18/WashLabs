@@ -1,4 +1,8 @@
 @model IReadOnlyList<WashLabs.Models.DTOs.ServicioAdministracionDTO>
+@*
+    Ejemplo de i18n: T usa el texto español como clave y devuelve la traducción de CurrentUICulture.
+   El título y las etiquetas cambian de idioma; los nombres de servicios conservan el dato almacenado. *@
+
 @{ ViewData["Title"] = T["Mantenimiento de servicios"].Value; }
 @section Styles { <link rel="stylesheet" href="~/css/avance4.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/servicios.css" asp-append-version="true" /> }
 <section class="shell history-section servicios-modulo">

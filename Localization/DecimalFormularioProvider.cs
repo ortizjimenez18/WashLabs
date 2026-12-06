@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc.ModelBinding.Binders;
 
 namespace WashLabs.Localization;
 
+// Complementa i18n: interpreta importes de formularios sin depender del idioma de la interfaz.
+// Solo interviene en decimal y decimal?; los demás tipos utilizan los binders habituales de MVC.
 public sealed class DecimalFormularioProvider : IModelBinderProvider
 {
     public IModelBinder? GetBinder(ModelBinderProviderContext context)

@@ -5,6 +5,7 @@ using Microsoft.Extensions.Localization;
 
 namespace WashLabs.Localization;
 
+// Localiza los errores de ModelState cuando el resultado es una vista, antes de renderizarla.
 public sealed class FiltroMensajes(IStringLocalizer<Textos> textos) : IResultFilter
 {
     public void OnResultExecuting(ResultExecutingContext context)
@@ -22,6 +23,7 @@ public sealed class FiltroMensajes(IStringLocalizer<Textos> textos) : IResultFil
                 if (error.Exception is null && !string.IsNullOrEmpty(error.ErrorMessage))
                 {
                     var localizado = textos[error.ErrorMessage];
+                    // Conserva el mensaje original cuando no existe una traducción registrada.
                     if (!localizado.ResourceNotFound && localizado.Value != error.ErrorMessage)
                     {
                         entrada.Errors[i] = new ModelError(localizado.Value);

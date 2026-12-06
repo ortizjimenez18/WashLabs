@@ -2,5 +2,7 @@
 @using WashLabs.Models
 @using WashLabs.Localization
 @using System.Globalization
+@* Comparte el localizador T con las vistas: T["Servicios"] busca esa clave en el idioma actual.
+   .Value obtiene el texto como string cuando se necesita fuera del contenido HTML. *@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<Textos> T
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

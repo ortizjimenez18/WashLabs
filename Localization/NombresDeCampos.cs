@@ -3,6 +3,7 @@ using Microsoft.Extensions.Localization;
 
 namespace WashLabs.Localization;
 
+// Traduce las etiquetas de las propiedades utilizadas por los helpers de formularios de MVC.
 public sealed class NombresDeCampos(IStringLocalizer<Textos> textos) : IDisplayMetadataProvider
 {
     public void CreateDisplayMetadata(DisplayMetadataProviderContext context)
@@ -14,6 +15,7 @@ public sealed class NombresDeCampos(IStringLocalizer<Textos> textos) : IDisplayM
 
         var nombre = context.DisplayMetadata.DisplayName;
         var propiedad = context.Key.Name;
+        // Resuelve el texto al consultar la etiqueta para respetar el idioma de cada solicitud.
         context.DisplayMetadata.DisplayName = () =>
         {
             var original = nombre?.Invoke() ?? propiedad;

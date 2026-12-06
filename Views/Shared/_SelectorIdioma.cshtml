@@ -1,9 +1,11 @@
 @{
+    // Identifica el idioma aplicado por el middleware para mostrarlo como selección actual.
     var actual = Idiomas.Disponibles.FirstOrDefault(idioma => idioma.Codigo == CultureInfo.CurrentUICulture.Name);
     if (actual.Codigo is null)
     {
         actual = Idiomas.Disponibles[0];
     }
+    // Conserva la ruta y los parámetros de consulta para regresar a la misma pantalla.
     var retorno = $"{Context.Request.PathBase.ToUriComponent()}{Context.Request.Path.ToUriComponent()}{Context.Request.QueryString}";
 }
 <details class="nav-dropdown nav-idioma">
@@ -15,8 +17,10 @@
         </svg>
         <span lang="@actual.Codigo">@actual.Nombre</span>
     </summary>
+    @* El Form Tag Helper genera el token antifalsificación que valida IdiomaController.Cambiar. *@
     <form asp-controller="Idioma" asp-action="Cambiar" method="post" class="nav-dropdown-panel">
         <input type="hidden" name="retorno" value="@retorno" />
+        @* Cada botón envía el código de idioma; aria-current identifica la opción activa. *@
         @foreach (var idioma in Idiomas.Disponibles)
         {
             <button type="submit" name="idioma" value="@idioma.Codigo" lang="@idioma.Codigo"

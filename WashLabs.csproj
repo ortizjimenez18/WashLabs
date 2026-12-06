@@ -23,6 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Interpreta la expresión Cron con la que ProgramadorRecordatorios calcula el próximo envío. -->
     <PackageReference Include="Cronos" Version="0.13.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.31">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
