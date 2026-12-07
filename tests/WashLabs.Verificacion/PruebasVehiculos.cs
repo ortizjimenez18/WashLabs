@@ -17,10 +17,13 @@ internal static class PruebasVehiculos
         await using var db = new WashLabsDbContext(new DbContextOptionsBuilder<WashLabsDbContext>().UseSqlServer(cadena).Options);
         await using var transaccion = await db.Database.BeginTransactionAsync();
         var cliente = await db.Usuarios.FirstAsync(u => u.Activo && u.Rol.Nombre == "Cliente");
-        var marca = Guid.NewGuid().ToString("N")[..8].ToUpperInvariant();
-        var primero = new Vehiculo { ClienteId = cliente.UsuarioId, Matricula = "VA" + marca,
+        var matriculas = await db.Vehiculos.Select(v => v.Matricula).ToListAsync();
+        var ocupadas = matriculas.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var libres = Enumerable.Range(0, 1000).Select(i => $"VQA-{i:D3}")
+            .Where(matricula => !ocupadas.Contains(matricula)).Take(3).ToArray();
+        var primero = new Vehiculo { ClienteId = cliente.UsuarioId, Matricula = libres[0],
             Marca = "Hyundai", Modelo = "Accent", CategoriaTamano = "MEDIANO", Activo = true };
-        var segundo = new Vehiculo { ClienteId = cliente.UsuarioId, Matricula = "VB" + marca,
+        var segundo = new Vehiculo { ClienteId = cliente.UsuarioId, Matricula = libres[1],
             Marca = "Kia", Modelo = "Rio", CategoriaTamano = "MEDIANO", Activo = true };
         db.Vehiculos.AddRange(primero, segundo);
         await db.SaveChangesAsync();
@@ -36,14 +39,19 @@ internal static class PruebasVehiculos
             "Detalle devuelve el vehículo del cliente");
         Verificar(await servicio.VehiculoAsync(primero.VehiculoId, int.MaxValue) is null,
             "Cliente ajeno no puede consultar el detalle");
-        var solicitud = new RegistroVehiculoDTO { ClienteId = cliente.UsuarioId, Matricula = "vc" + marca.ToLowerInvariant(),
+        var solicitud = new RegistroVehiculoDTO { ClienteId = cliente.UsuarioId, Matricula = libres[2].ToLowerInvariant(),
             Marca = " Toyota ", Modelo = " Yaris ", Anio = 2020, Color = " Blanco ", CategoriaTamano = "PEQUENO" };
         Verificar(!(await servicio.EditarVehiculoAsync(primero.VehiculoId, solicitud, int.MaxValue)).Exito,
             "Cliente ajeno no puede editar");
         solicitud.Matricula = segundo.Matricula;
         Verificar(!(await servicio.EditarVehiculoAsync(primero.VehiculoId, solicitud, cliente.UsuarioId)).Exito,
             "Matrícula duplicada rechazada");
-        solicitud.Matricula = "vc" + marca.ToLowerInvariant();
+        solicitud.Matricula = "ABC123";
+        Verificar(!(await servicio.RegistrarVehiculoAsync(solicitud)).Exito, "Alta rechaza matrícula sin guion");
+        solicitud.Matricula = "AB1-234";
+        Verificar(!(await servicio.EditarVehiculoAsync(primero.VehiculoId, solicitud, cliente.UsuarioId)).Exito,
+            "Edición rechaza un número en el bloque de letras");
+        solicitud.Matricula = libres[2].ToLowerInvariant();
         solicitud.Anio = 1800;
         Verificar(!(await servicio.EditarVehiculoAsync(primero.VehiculoId, solicitud, cliente.UsuarioId)).Exito,
             "Año fuera de rango rechazado");
@@ -52,7 +60,7 @@ internal static class PruebasVehiculos
             "Edición válida guardada");
         var editado = await servicio.VehiculoAsync(primero.VehiculoId, null);
         Verificar(editado is { Marca: "Toyota", Modelo: "Yaris", Anio: 2020, Color: "Blanco", CategoriaTamano: "PEQUENO" }
-            && editado.Matricula == "VC" + marca && editado.ClienteId == cliente.UsuarioId,
+            && editado.Matricula == libres[2] && editado.ClienteId == cliente.UsuarioId,
             "Detalle refleja cambios normalizados y conserva propietario e identificador");
         await transaccion.RollbackAsync();
         Console.WriteLine($"Total: {total} comprobaciones. Transacción revertida.");

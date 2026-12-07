@@ -7,10 +7,13 @@ public sealed record VehiculoDTO(int VehiculoId, int ClienteId, string Cliente, 
     string Marca, string Modelo, short? Anio, string? Color, string CategoriaTamano);
 public sealed class RegistroVehiculoDTO
 {
+    public const string FormatoMatricula = "[A-Za-z]{3}-[0-9]{3}";
+    public const string MensajeFormatoMatricula = "Usá tres letras, un guion y tres números, como ABC-123.";
+
     [Range(1, int.MaxValue, ErrorMessage = "Selecciona un cliente.")]
     public int ClienteId { get; set; }
-    [Required(ErrorMessage = "Indica la matrícula."), StringLength(15)]
-    [RegularExpression(@"^[A-Za-z0-9-]{2,15}$", ErrorMessage = "Usa de 2 a 15 letras, números o guiones.")]
+    [Required(ErrorMessage = "Indica la matrícula.")]
+    [RegularExpression(FormatoMatricula, ErrorMessage = MensajeFormatoMatricula)]
     public string Matricula { get; set; } = "";
     [Required(ErrorMessage = "Indica la marca."), StringLength(60)]
     public string Marca { get; set; } = "";

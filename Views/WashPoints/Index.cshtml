@@ -12,7 +12,19 @@
         var faltantes = Math.Max(0, puntos.Meta - puntos.Lavados);
         <article class="loyalty-card">
             <header class="loyalty-card-header"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /><span>WASHPOINTS</span></header>
-            <div class="loyalty-card-body"><p class="eyebrow">@puntos.Vehiculo.Cliente</p><div class="loyalty-identity"><div><span class="meta-label">@T["Matrícula"]</span><h2>@puntos.Vehiculo.Matricula</h2><p class="muted">@puntos.Vehiculo.Marca @puntos.Vehiculo.Modelo</p></div><div class="points-total"><strong>@puntos.Lavados <span>/ @puntos.Meta</span></strong><span>@T["lavados acumulados"]</span></div></div>
+            <div class="loyalty-card-body">
+                <p class="eyebrow">@puntos.Vehiculo.Cliente</p>
+                <div class="loyalty-identity">
+                    <div class="loyalty-plate">
+                        <div>
+                            <span class="meta-label">@T["Matrícula"]</span>
+                            <h2>@puntos.Vehiculo.Matricula</h2>
+                            <p class="muted">@puntos.Vehiculo.Marca @puntos.Vehiculo.Modelo</p>
+                        </div>
+                        <partial name="_LogoVehiculo" model="puntos.Vehiculo.Marca" />
+                    </div>
+                    <div class="points-total"><strong>@puntos.Lavados <span>/ @puntos.Meta</span></strong><span>@T["lavados acumulados"]</span></div>
+                </div>
                 <div class="wash-stamps" role="img" aria-label="@T["{0} de {1} lavados", puntos.Lavados, puntos.Meta]">
                 @for (var i = 1; i <= puntos.Meta; i++) { <span class="wash-stamp @(i <= puntos.Lavados ? "earned" : "")" aria-hidden="true">@(i <= puntos.Lavados ? "✓" : "")</span> }
                 </div>
@@ -99,3 +111,7 @@
     }
     </div>
 </section>
+
+@section Scripts {
+    <script src="~/js/logo-vehiculo.js" asp-append-version="true"></script>
+}

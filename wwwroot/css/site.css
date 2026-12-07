@@ -250,10 +250,15 @@ details>p { font-size:14px; color:var(--muted); margin-top:12px; white-space:pre
 .loyalty-claim { border-top:0!important; margin:14px 0 22px; }
 .loyalty-claim>summary { list-style:none; }
 .loyalty-claim>summary::-webkit-details-marker { display:none; }
-.loyalty-identity { display:flex; justify-content:space-between; gap:20px; align-items:center; }
-.loyalty-identity .meta-label { font-size:11px; display:block; margin-bottom:8px; }
-.loyalty-identity h2 { font-size:28px; letter-spacing:1px; }
-.loyalty-identity p { font-size:12px; margin:10px 0 0; }
+.loyalty-identity { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; }
+.loyalty-plate { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; flex:1 1 304px; min-width:0; }
+.loyalty-plate > div { container-type:inline-size; }
+.loyalty-plate .meta-label { display:block; margin-bottom:3px; }
+.loyalty-plate h2 { margin:0; font-size:clamp(16px,9cqi,30px); line-height:1.15; letter-spacing:.03em; overflow-wrap:anywhere; }
+.loyalty-plate p { margin:5px 0 0; line-height:1.35; overflow-wrap:anywhere; }
+.loyalty-vehicle-image { display:grid; place-items:center; width:48px; height:48px; color:var(--muted); }
+.loyalty-vehicle-image svg { width:32px; height:32px; }
+.loyalty-vehicle-image img { display:block; width:100%; height:100%; object-fit:contain; }
 .loyalty-card .points-total strong { font-size:34px; }
 .loyalty-card .points-total strong span { font-size:22px; }
 .wash-stamps { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; padding-block:32px 24px; }

@@ -1,0 +1,11 @@
+@model string
+@{
+    var marca = WashLabs.ViewModels.RegistroVehiculoViewModel.Marcas
+        .FirstOrDefault(opcion => string.Equals(opcion, Model, StringComparison.OrdinalIgnoreCase));
+    var logo = marca is null ? null : $"https://carimagesapi.com/brand-logo?make={Uri.EscapeDataString(marca)}";
+}
+<span class="loyalty-vehicle-image" data-vehicle-logo="@logo" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="m5 10 1.6-4.2A1.5 1.5 0 0 1 8 5h8a1.5 1.5 0 0 1 1.4.8L19 10m-14 0h14a2 2 0 0 1 2 2v5H3v-5a2 2 0 0 1 2-2Zm0 7v2m14-2v2M7 14h1m8 0h1" />
+    </svg>
+</span>

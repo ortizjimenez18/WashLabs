@@ -6,7 +6,16 @@
     <article class="loyalty-card vehicle-detail-card">
         <header class="loyalty-card-header"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /><span>@T["Vehículo"]</span></header>
         <div class="loyalty-card-body">
-            <div class="loyalty-identity"><div><span class="meta-label">@T["Placa"]</span><h2>@Model.Matricula</h2><p class="muted">@Model.Marca @Model.Modelo</p></div></div>
+            <div class="loyalty-identity">
+                <div class="loyalty-plate">
+                    <div>
+                        <span class="meta-label">@T["Placa"]</span>
+                        <h2>@Model.Matricula</h2>
+                        <p class="muted">@Model.Marca @Model.Modelo</p>
+                    </div>
+                    <partial name="_LogoVehiculo" model="Model.Marca" />
+                </div>
+            </div>
             <dl class="vehicle-detail-data">
             <dt>@T["Cliente"]</dt><dd>@Model.Cliente</dd>
             <dt>@T["Año"]</dt><dd>@(Model.Anio?.ToString() ?? T["No registrado"].Value)</dd>
@@ -17,3 +26,7 @@
         </div>
     </article>
 </section>
+
+@section Scripts {
+    <script src="~/js/logo-vehiculo.js" asp-append-version="true"></script>
+}

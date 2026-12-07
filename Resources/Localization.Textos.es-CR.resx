@@ -873,4 +873,11 @@
   <data name="Esta recompensa ya no está disponible o no corresponde a esta operación." xml:space="preserve"><value>Esta recompensa ya no está disponible o no corresponde a esta operación.</value></data>
   <data name="Elegí la recompensa desde tu cuenta WashPoints." xml:space="preserve"><value>Elegí la recompensa desde tu cuenta WashPoints.</value></data>
   <data name="Canje WashPoints" xml:space="preserve"><value>Canje WashPoints</value></data>
+  <data name="Seleccioná una marca" xml:space="preserve"><value>Seleccioná una marca</value></data>
+  <data name="Otra marca" xml:space="preserve"><value>Otra marca</value></data>
+  <data name="Nombre de la marca" xml:space="preserve"><value>Nombre de la marca</value></data>
+  <data name="Seleccioná una marca." xml:space="preserve"><value>Seleccioná una marca.</value></data>
+  <data name="Escribí una marca de 1 a 60 caracteres." xml:space="preserve"><value>Escribí una marca de 1 a 60 caracteres.</value></data>
+  <data name="Escribí el nombre de la marca del vehículo." xml:space="preserve"><value>Escribí el nombre de la marca del vehículo.</value></data>
+  <data name="Usá tres letras, un guion y tres números, como ABC-123." xml:space="preserve"><value>Usá tres letras, un guion y tres números, como ABC-123.</value></data>
 </root>

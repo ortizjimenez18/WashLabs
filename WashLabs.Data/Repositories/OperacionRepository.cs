@@ -47,7 +47,8 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
         if (await context.Vehiculos.AnyAsync(v => v.VehiculoId != actual.VehiculoId && v.Matricula == vehiculo.Matricula, ct))
             return "La matrícula ya está registrada.";
         actual.Matricula = vehiculo.Matricula;
-        actual.Marca = vehiculo.Marca;
+        if (!string.Equals(actual.Marca.Trim(), vehiculo.Marca, StringComparison.Ordinal))
+            actual.Marca = vehiculo.Marca;
         actual.Modelo = vehiculo.Modelo;
         actual.Anio = vehiculo.Anio;
         actual.Color = vehiculo.Color;
