@@ -18,6 +18,7 @@ public sealed class CrearReservaDTO
     [StringLength(700, ErrorMessage = "Las observaciones no pueden superar los 700 caracteres.")]
     public string? Observaciones { get; set; }
     public List<CrearRespuestaReservaDTO> Respuestas { get; set; } = [];
+    public string? Recompensa { get; set; }
 }
 public sealed class CrearRespuestaReservaDTO
 {

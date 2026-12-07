@@ -33,7 +33,7 @@ public sealed class RecordatoriosOpciones
 
 // Coordina la selección de reservas de mañana y la entrega individual de sus recordatorios.
 public sealed class EnviarRecordatorios(RecordatorioRepository repo, IOptions<RecordatoriosOpciones> opciones,
-    ILogger<EnviarRecordatorios> logger, IStringLocalizer<Textos> textos, IConfiguration configuracion)
+    ILogger<EnviarRecordatorios> logger, IStringLocalizer<Textos> textos, IConfiguration configuracion, ContenidoOficial? contenido = null)
 {
     public async Task EjecutarAsync(CancellationToken ct)
     {
@@ -87,9 +87,11 @@ public sealed class EnviarRecordatorios(RecordatorioRepository repo, IOptions<Re
             // Selecciona los recursos del destinatario y aplica su cultura a la fecha y las horas.
             CultureInfo.CurrentUICulture = cultura;
             asunto = textos["WashLabs · Recordatorio de reserva #{0}", cita.CitaId];
+            var servicio = contenido is null ? textos[cita.Servicio.Nombre].Value
+                : await contenido.MostrarAsync("Servicio", cita.ServicioId, "Nombre", cita.Servicio.Nombre, nombreComercial: true);
             cuerpo = textos["Correo.Recordatorio.Cuerpo",
                 cita.Cliente.NombreCompleto, cita.Fecha.ToString("d", cultura), cita.HoraInicio.ToString("HH:mm", cultura),
-                cita.HoraFin.ToString("HH:mm", cultura), cita.Sucursal.Nombre, cita.Servicio.Nombre, detalle];
+                cita.HoraFin.ToString("HH:mm", cultura), cita.Sucursal.Nombre, servicio, detalle];
         }
         finally
         {

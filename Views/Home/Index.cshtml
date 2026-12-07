@@ -3,7 +3,7 @@
 @section Styles { <link rel="stylesheet" href="~/css/servicios.css" asp-append-version="true" /> }
 <section class="home-hero">
     <div class="shell home-intro">
-        <div class="hero-copy"><p class="eyebrow">@T["AUTOLAVADO Y DETALLADO AUTOMOTRIZ"]</p><h1>@T["El cuidado que tu vehículo merece."]</h1>@if (Model.Negocio is not null) { <p class="lede">@Model.Negocio.Descripcion</p> }<div class="hero-actions"><a class="button" href="#servicios">@T["Descubrir servicios"] </a><a class="hero-catalog-link" asp-controller="Productos" asp-action="Index">@T["Explorar catálogo"] </a></div></div>
+        <div class="hero-copy"><p class="eyebrow">@T["AUTOLAVADO Y DETALLADO AUTOMOTRIZ"]</p><h1>@T["El cuidado que tu vehículo merece."]</h1>@if (Model.Negocio is not null) { <p class="lede">@T[Model.Negocio.Descripcion]</p> }<div class="hero-actions"><a class="button" href="#servicios">@T["Descubrir servicios"] </a><a class="hero-catalog-link" asp-controller="Productos" asp-action="Index">@T["Explorar catálogo"] </a></div></div>
         <div class="hero-brand"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /><a class="hero-loyalty-link" asp-controller="WashPoints" asp-action="Index"><span>@T["Tu próxima visita también cuenta."]</span><strong>@T["Conoce WashPoints"] </strong></a></div>
     </div>
     <div class="hero-bottom shell"><a href="#servicios">@T["Explora nuestros servicios"] </a></div>
@@ -11,10 +11,23 @@
 @if (Model.Servicios.Count > 0)
 {
     <section id="servicios" class="shell experience-section services-section"><div class="section-heading"><div><p class="eyebrow">@T["SERVICIOS WASHLABS"]</p><h2>@T["Una atención a la medida de tu vehículo."]</h2></div><div class="rail-controls"><button type="button" data-rail="service-rail" data-direction="-1" aria-label="@T["Ver servicios anteriores"]">@T["Anterior"]</button><button type="button" data-rail="service-rail" data-direction="1" aria-label="@T["Ver más servicios"]">@T["Siguiente"]</button></div></div>
+    @if (ViewData["TiposLavado"] is string[] tipos && tipos.Length > 1)
+    {
+        <form method="get" asp-action="Index" asp-fragment="servicios" class="filters">
+            <div><label for="tipoLavado">@T["Tipo de lavado"]</label><select id="tipoLavado" name="tipoLavado">
+                <option value="">@T["Todos"]</option>
+                @foreach (var tipo in tipos)
+                {
+                    <option value="@tipo" selected="@(tipo == ViewData["TipoLavado"] as string)">@T[tipo switch { "EXTERIOR" => "Exterior", "INTERIOR" => "Interior", "COMPLETO" => "Completo", "PROTECCION" => "Protección", _ => tipo }]</option>
+                }
+            </select></div>
+            <button class="button" type="submit">@T["Filtrar"]</button>
+        </form>
+    }
     <div id="service-rail" class="service-rail" tabindex="0" aria-label="@T["Servicios disponibles"]">
         @foreach (var servicio in Model.Servicios)
         {
-            <article class="experience-service"><partial name="_ServicioImagen" model="servicio" /><span class="service-duration">@servicio.DuracionMinutos min</span><h3>@servicio.Nombre</h3><p>@servicio.Descripcion</p><div class="service-bottom"><span>@T["Desde"]</span><strong class="washlabs-price">₡ @servicio.TarifaBase.ToString("#,##0.##", culture)</strong></div><a class="service-reservation" asp-controller="Reservas" asp-action="Crear" asp-route-servicioId="@servicio.ServicioId">@T["Reservar servicio"]</a></article>
+            <article class="experience-service"><partial name="_ServicioImagen" model="servicio" /><span class="service-duration">@servicio.DuracionMinutos min</span><h3>@(await Contenido.MostrarAsync("Servicio", servicio.ServicioId, "Nombre", servicio.Nombre, nombreComercial: true))</h3><p>@(await Contenido.MostrarAsync("Servicio", servicio.ServicioId, "Descripcion", servicio.Descripcion))</p><div class="service-bottom"><span>@T["Desde"]</span><strong class="washlabs-price">₡ @servicio.TarifaBase.ToString("#,##0.##", culture)</strong></div><a class="service-reservation" asp-controller="Reservas" asp-action="Crear" asp-route-servicioId="@servicio.ServicioId">@T["Reservar servicio"]</a></article>
         }
     </div></section>
 }
@@ -30,4 +43,3 @@
     </div></section>
 }
 </div></section>
-}

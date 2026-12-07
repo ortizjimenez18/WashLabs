@@ -8,8 +8,8 @@ using WashLabs.Models;
 namespace WashLabs.Controllers;
 
 [Authorize(Roles = "Cliente,Encargado,Administrador")]
-public sealed class ReservasController(IReservaService reservas, IOperacionService operaciones,
-    WashLabs.Services.TipoCambioHacienda hacienda) : Controller
+public sealed class ReservasController(IReservaService reservas, IOperacionService operaciones, IFacturaService facturas,
+    WashLabs.Services.TipoCambioHacienda hacienda, IProductoService productos) : Controller
 {
     // Para evaluar otra sucursal desde una sesión administrativa, indicar aquí su encargado.
     internal const int EncargadoDePruebaId = 0;
@@ -25,21 +25,30 @@ public sealed class ReservasController(IReservaService reservas, IOperacionServi
         if (User.IsInRole("Cliente")) model.Clientes = model.Clientes.Where(c => c.ClienteId == User.Id()).ToArray();
         var tarjetas = await operaciones.WashPointsAsync(ct, User.IsInRole("Cliente") ? User.Id() : null);
         model.Vehiculos = tarjetas.Select(t => t.Vehiculo).ToArray();
-        model.VehiculosConCanje = tarjetas.Where(t => t.RecompensaDisponible).Select(t => t.Vehiculo.VehiculoId).ToHashSet();
+        if (model.Reserva.Recompensa?.StartsWith("P:", StringComparison.Ordinal) == true &&
+            int.TryParse(model.Reserva.Recompensa.AsSpan(2), out var premioId))
+            model.Premio = (await productos.ObtenerAsync(premioId, ct))?.Nombre;
+        else if (model.Reserva.Recompensa?.StartsWith("S:", StringComparison.Ordinal) == true &&
+            int.TryParse(model.Reserva.Recompensa.AsSpan(2), out var servicioId))
+            model.Premio = model.Formulario.Servicios.FirstOrDefault(s => s.ServicioId == servicioId)?.Nombre;
         if (model.Reserva.Fecha.HasValue && model.Reserva.ServicioId > 0)
             model.Horarios = await reservas.HorariosAsync(EncargadoUsuarioId, model.Reserva.ServicioId, model.Reserva.Fecha.Value, ct, model.Reserva.SucursalId);
         return true;
     }
 
     [HttpGet]
-    public async Task<IActionResult> Crear(int? servicioId, int? sucursalId, CancellationToken ct)
+    public async Task<IActionResult> Crear(int? servicioId, int? sucursalId, CancellationToken ct, int? vehiculoId = null, string? recompensa = null)
     {
         var model = new CrearReservaViewModel();
         model.Reserva.SucursalId = sucursalId ?? 0;
+        if (User.IsInRole("Cliente")) model.Reserva.Recompensa = recompensa;
         if (!await CargarFormulario(model, ct)) return NotFound();
         if (model.Clientes.Count == 1) model.Reserva.ClienteId = model.Clientes[0].ClienteId;
         var propios = model.Vehiculos.Where(v => v.ClienteId == model.Reserva.ClienteId).ToArray();
         if (propios.Length == 1) model.Reserva.VehiculoId = propios[0].VehiculoId;
+        if (User.IsInRole("Cliente") && vehiculoId.HasValue && propios.Any(v => v.VehiculoId == vehiculoId))
+            model.Reserva.VehiculoId = vehiculoId.Value;
+        else model.Reserva.Recompensa = null;
         if (servicioId.HasValue && model.Formulario!.Servicios.Any(s => s.ServicioId == servicioId.Value))
             model.Reserva.ServicioId = servicioId.Value;
         model.Reserva.Respuestas = model.Formulario!.Preguntas.Select(p => new CrearRespuestaReservaDTO { PreguntaId = p.PreguntaId }).ToList();
@@ -75,11 +84,11 @@ public sealed class ReservasController(IReservaService reservas, IOperacionServi
         return View(model);
     }
 
-    public async Task<IActionResult> Index(CancellationToken cancellationToken, string? cliente = null, DateOnly? fecha = null)
+    public async Task<IActionResult> Index(CancellationToken cancellationToken, string? cliente = null, DateOnly? fecha = null, string? estado = null, string? tipoLavado = null)
     {
         if (User.IsInRole("Cliente")) return View(await reservas.ListarClienteAsync(User.Id(), cancellationToken));
         if (!ModelState.IsValid) return BadRequest();
-        var historial = await reservas.ListarAsync(EncargadoUsuarioId, cancellationToken, cliente, fecha);
+        var historial = await reservas.ListarAsync(EncargadoUsuarioId, cancellationToken, cliente, fecha, estado, tipoLavado);
         return historial is null ? NotFound("El usuario no tiene acceso al historial de reservas.") : View(historial);
     }
 
@@ -89,7 +98,13 @@ public sealed class ReservasController(IReservaService reservas, IOperacionServi
         var reserva = User.IsInRole("Cliente") ? await reservas.ObtenerClienteAsync(id, User.Id(), cancellationToken)
             : await reservas.ObtenerAsync(id, EncargadoUsuarioId, cancellationToken);
         if (reserva is not null)
+        {
             ViewData["Vehiculos"] = await operaciones.VehiculosAsync(cancellationToken, reserva.ClienteId);
+            if (reserva.FacturaId.HasValue)
+                ViewData["Documento"] = await facturas.ObtenerAsync(reserva.FacturaId.Value, cancellationToken, User.Id());
+            if (User.IsInRole("Encargado"))
+                ViewData["ServiciosReprogramar"] = (await reservas.FormularioAsync(User.Id(), cancellationToken))?.Servicios;
+        }
         return reserva is null ? NotFound() : View(reserva);
     }
 
@@ -117,23 +132,42 @@ public sealed class ReservasController(IReservaService reservas, IOperacionServi
     }
 
     [HttpPost, ValidateAntiForgeryToken]
-    [Authorize(Roles = "Cliente")]
     public async Task<IActionResult> Confirmar(long id, CancellationToken ct)
     {
         if (!ModelState.IsValid) return BadRequest();
-        if (await reservas.ObtenerClienteAsync(id, User.Id(), ct) is null) return NotFound();
+        var reserva = User.IsInRole("Cliente") ? await reservas.ObtenerClienteAsync(id, User.Id(), ct)
+            : await reservas.ObtenerAsync(id, User.Id(), ct);
+        if (reserva is null) return NotFound();
         TempData["Mensaje"] = await reservas.ConfirmarAsync(id, User.Id(), ct)
-            ? "Tu cita está confirmada."
+            ? "Cita confirmada."
             : "Esta cita ya no se puede confirmar.";
         return RedirectToAction(nameof(Detalle), new { id });
     }
 
-    [HttpPost, ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Cliente,Encargado")]
     public async Task<IActionResult> Cancelar(long id, CancellationToken ct)
     {
         if (!ModelState.IsValid) return BadRequest();
-        if (!await operaciones.CancelarCitaAsync(id, EncargadoUsuarioId, ct)) return NotFound();
-        TempData["Mensaje"] = "Reserva cancelada. Su proforma se conserva anulada.";
+        var cliente = User.IsInRole("Cliente");
+        var reserva = cliente ? await reservas.ObtenerClienteAsync(id, User.Id(), ct) : await reservas.ObtenerAsync(id, User.Id(), ct);
+        if (reserva is null) return NotFound();
+        TempData["Mensaje"] = !DisponibilidadReserva.DentroDelPlazoDeCancelacion(
+                reserva.Fecha.ToDateTime(reserva.HoraInicio), DisponibilidadReserva.Ahora, cliente)
+            ? (cliente ? "El plazo para cancelar vence 24 horas antes de la cita." : "El plazo para cancelar vence 10 minutos antes de la cita.")
+            : await operaciones.CancelarCitaAsync(id, User.Id(), ct)
+                ? "Reserva cancelada. Su proforma se conserva anulada."
+                : "No se pudo cancelar. Revisa el plazo y el estado de la cita.";
+        return RedirectToAction(nameof(Detalle), new { id });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Encargado")]
+    public async Task<IActionResult> Reprogramar(long id, DateOnly? fecha, TimeOnly? hora, CancellationToken ct, int? servicioId = null)
+    {
+        if (await reservas.ObtenerAsync(id, User.Id(), ct) is not { } reserva) return NotFound();
+        TempData["Mensaje"] = ModelState.IsValid &&
+            await reservas.ReprogramarAsync(id, User.Id(), fecha ?? reserva.Fecha, hora ?? reserva.HoraInicio, ct, servicioId)
+            ? "Reserva reprogramada correctamente."
+            : "No se pudo reprogramar la reserva. Revisa la fecha, el horario y el estado.";
         return RedirectToAction(nameof(Detalle), new { id });
     }
 }

@@ -19,6 +19,16 @@
             <div><dt>@T["Fecha de registro"]</dt><dd>@Model.FechaRegistro.ToString("dd/MM/yyyy HH:mm")</dd></div>
             <div><dt>@T["Sucursal asignada"]</dt><dd>@(Model.Sucursal ?? T["Sin sucursal asignada"].Value)</dd></div>
         </dl>
+        @if (Model.Activo && Model.Rol is ("Cliente" or "Encargado"))
+        {
+            var edicion = ViewData["Edicion"] as WashLabs.Models.DTOs.EditarUsuarioDTO;
+            <form method="post" asp-action="Editar" asp-route-id="@Model.UsuarioId" class="filters">
+                <div asp-validation-summary="All" class="validation-errors"></div>
+                <div><label for="Nombre">@T["Nombre completo"]</label><input id="Nombre" name="Nombre" maxlength="150" required value="@(edicion?.Nombre ?? Model.NombreCompleto)" /></div>
+                <div><label for="Telefono">@T["Teléfono"]</label><input id="Telefono" name="Telefono" type="tel" maxlength="25" required value="@(edicion?.Telefono ?? Model.Telefono)" /></div>
+                <button class="button" type="submit">@T["Guardar cambios"]</button>
+            </form>
+        }
         @if (Model.Activo && Model.Rol is "Cliente" or "Encargado") { <a class="text-link users-detail-link" asp-action="CambiarRol" asp-route-id="@Model.UsuarioId">@T["Cambiar rol"]</a><span> · </span> }
         <a class="text-link users-detail-link" asp-action="Index">@T["Volver al listado"]</a>
     </article>

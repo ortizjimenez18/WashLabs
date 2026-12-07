@@ -10,7 +10,7 @@
 <div><label asp-for="Direccion"></label><textarea asp-for="Direccion" rows="3"></textarea><span asp-validation-for="Direccion"></span></div>
 <div><label asp-for="Correo"></label><input asp-for="Correo" type="email" /><span asp-validation-for="Correo"></span></div>
 <fieldset><legend>@T["Usuarios encargados asignados"]</legend><p>@T["Seleccione uno o varios encargados. Solo se muestran los disponibles y los asignados a esta sucursal."]</p>
-@foreach (var u in Model.Disponibles) { <label class="a4-check"><input type="checkbox" name="EncargadoIds" value="@u.UsuarioId" checked="@Model.EncargadoIds.Contains(u.UsuarioId)" /> @u.Nombre @(u.Activo ? "" : "(inactivo, ya asignado)")</label> }
+@foreach (var u in Model.Disponibles) { <label class="a4-check"><input type="checkbox" name="EncargadoIds" value="@u.UsuarioId" checked="@Model.EncargadoIds.Contains(u.UsuarioId)" /> @u.Nombre @(u.Activo ? "" : T["(inactivo, ya asignado)"].Value)</label> }
 @if (Model.Disponibles.Count == 0) { <p>@T["No hay encargados disponibles."]</p> }</fieldset>
 <div class="a4-actions"><button class="button" type="submit">@T["Guardar sucursal"]</button><a asp-action="Index">@T["Cancelar"]</a></div></form></section>
 

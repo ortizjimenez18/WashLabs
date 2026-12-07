@@ -48,14 +48,22 @@ public sealed class OperacionService(IOperacionRepository repository) : IOperaci
         var config = await repository.ConfiguracionPuntosAsync(ct);
         var vehiculos = await repository.VehiculosAsync(ct, clienteId);
         var reservados = (await repository.VehiculosConCanjeReservadoAsync(clienteId, ct)).ToHashSet();
-        return vehiculos.Select(v => new WashPointsVehiculoDTO(Map(v), v.TarjetasWashPoints?.LavadosAcumulados ?? 0,
-            config?.MetaLavados ?? 10, config?.DescripcionRecompensa ?? CanjeWashPoints.Servicio,
-            config is not null && v.TarjetasWashPoints?.LavadosAcumulados >= config.MetaLavados
+        return vehiculos.Select(v =>
+        {
+            var tarjeta = v.TarjetasWashPoints;
+            var ciclo = tarjeta?.CicloActual ?? 0;
+            var recompensaDisponible = tarjeta?.RecompensasWashPoints.Any(r => r.Estado == "DISPONIBLE") == true
+                || tarjeta?.RecompensaDisponible == true && tarjeta.LavadosAcumulados >= CanjeWashPoints.Meta;
+            return new WashPointsVehiculoDTO(Map(v), tarjeta?.LavadosAcumulados ?? 0,
+            CanjeWashPoints.Meta, config?.DescripcionRecompensa ?? CanjeWashPoints.Servicio,
+            recompensaDisponible
                 && !reservados.Contains(v.VehiculoId),
-            (v.TarjetasWashPoints?.MovimientosWashPoints ?? []).Where(m => m.TipoMovimiento == "ACUMULA" && m.CitaId.HasValue)
+            (tarjeta?.MovimientosWashPoints ?? []).Where(m => m.Ciclo == ciclo
+                    && (m.TipoMovimiento == "CANJE" || m.TipoMovimiento == "ACUMULA" && m.CitaId.HasValue))
                 .OrderByDescending(m => m.Fecha).ThenByDescending(m => m.MovimientoWashPointsId)
-                .Select(m => new MovimientoLavadoDTO(m.CitaId!.Value, m.Fecha, m.Descripcion, m.Cantidad)).ToArray(),
-            reservados.Contains(v.VehiculoId))).ToArray();
+                .Select(m => new MovimientoLavadoDTO(m.CitaId, m.Fecha, m.Descripcion, m.Cantidad, m.TipoMovimiento == "CANJE")).ToArray(),
+            reservados.Contains(v.VehiculoId));
+        }).ToArray();
     }
     public async Task<IReadOnlyList<CategoriaAsistenteDTO>> CategoriasAsistenteAsync(CancellationToken ct = default) =>
         (await repository.CategoriasAsistenteAsync(ct)).Select(c => new CategoriaAsistenteDTO(c.CategoriaAsistenteId,

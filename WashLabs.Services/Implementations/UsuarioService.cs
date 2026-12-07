@@ -18,6 +18,10 @@ public sealed class UsuarioService(IUsuarioRepository repository) : IUsuarioServ
         return usuario is null ? null : UsuarioMapper.ToDTO(usuario);
     }
 
+    public Task<bool> EditarAsync(int id, EditarUsuarioDTO datos, int administradorId, CancellationToken ct) =>
+        Validator.TryValidateObject(datos, new ValidationContext(datos), null, true)
+            ? repository.EditarAsync(id, datos, administradorId, ct) : Task.FromResult(false);
+
     public async Task<CambiarRolFormulario?> FormularioRolAsync(int id, CancellationToken ct = default)
     {
         var usuario = id > 0 ? await repository.ObtenerAsync(id, ct) : null;

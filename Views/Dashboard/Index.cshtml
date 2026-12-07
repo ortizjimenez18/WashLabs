@@ -1,0 +1,25 @@
+﻿@model WashLabs.Models.DTOs.DashboardDTO
+@{ ViewData["Title"] = T["Panel de control"].Value; }
+<section class="shell history-section">
+    <h1>@ViewData["Title"]</h1>
+    <section class="document-panel">
+        <h2>@T["Tres productos con más unidades pedidas"]</h2>
+        <partial name="_Grafico" model="Model.Productos" />
+    </section>
+    <section class="document-panel">
+        <h2>@T["Reservaciones por estado"]</h2>
+        <p>@Model.Fecha.ToString("d", CultureInfo.CurrentUICulture)</p>
+        <partial name="_Grafico" model="Model.Reservas" />
+    </section>
+    @if (User.IsInRole("Administrador"))
+    {
+        <section class="document-panel">
+            <h2>@T["Reservaciones de hoy por sucursal"]</h2>
+            <partial name="_Grafico" model="Model.ReservasPorSucursal" />
+        </section>
+        <section class="document-panel">
+            <h2>@T["Tres servicios más vendidos"]</h2>
+            <partial name="_Grafico" model="Model.Servicios" />
+        </section>
+    }
+</section>

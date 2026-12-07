@@ -62,13 +62,13 @@ public sealed class ProductosController(IProductoService productos, IImagenServi
         ViewData["Mantenimiento"] = true;
         return producto is null ? NotFound() : View("Detalle", producto);
     }
-    public async Task<IActionResult> Index(int? categoriaId, string? busqueda, CancellationToken cancellationToken)
+    public async Task<IActionResult> Index(int? categoriaId, string? busqueda, CancellationToken cancellationToken, bool masVendidos = false)
     {
         if (!ModelState.IsValid) return BadRequest();
         busqueda = busqueda?.Trim();
-        var lista = await productos.ListarAsync(categoriaId, busqueda, cancellationToken);
+        var lista = await productos.ListarAsync(categoriaId, busqueda, cancellationToken, masVendidos);
         var categorias = await productos.ListarCategoriasAsync(cancellationToken);
-        return View(new ProductosIndexViewModel(lista, categorias, categoriaId, busqueda));
+        return View(new ProductosIndexViewModel(lista, categorias, categoriaId, busqueda, masVendidos));
     }
 
     public async Task<IActionResult> Detalle(int id, CancellationToken cancellationToken)

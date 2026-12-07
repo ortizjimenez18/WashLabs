@@ -38,7 +38,13 @@ public sealed class CuentaService(ICuentaRepository repository) : ICuentaService
         var usuario = await repository.PorIdAsync(id, ct);
         return Disponible(usuario) ? Map(usuario!) : null;
     }
-    public async Task<RegistroCuentaResultadoDTO> RegistrarAsync(RegistroCuentaDTO solicitud, CancellationToken ct = default)
+    public Task<RegistroCuentaResultadoDTO> RegistrarAsync(RegistroCuentaDTO solicitud, CancellationToken ct = default) =>
+        RegistrarAsync(solicitud, usuario => repository.RegistrarAsync(usuario, ct));
+
+    public Task<RegistroCuentaResultadoDTO> RegistrarEncargadoAsync(RegistroCuentaDTO solicitud, int administradorId, CancellationToken ct = default) =>
+        RegistrarAsync(solicitud, usuario => repository.RegistrarEncargadoAsync(usuario, administradorId, ct));
+
+    private static async Task<RegistroCuentaResultadoDTO> RegistrarAsync(RegistroCuentaDTO solicitud, Func<Usuario, Task<string?>> guardar)
     {
         var errores = new List<ValidationResult>();
         if (!Validator.TryValidateObject(solicitud, new ValidationContext(solicitud), errores, true)) return new(false, errores[0].ErrorMessage);
@@ -48,7 +54,7 @@ public sealed class CuentaService(ICuentaRepository repository) : ICuentaService
             Telefono = solicitud.Telefono.Trim(), Correo = solicitud.Correo.Trim().ToLowerInvariant(), Direccion = solicitud.Direccion.Trim(),
             FechaNacimiento = solicitud.FechaNacimiento!.Value };
         usuario.PasswordHash = Hasher.HashPassword(usuario, solicitud.Clave);
-        var error = await repository.RegistrarAsync(usuario, ct);
+        var error = await guardar(usuario);
         return new(error is null, error);
     }
     public async Task<bool> ConfigurarClaveLocalAsync(string correo, string clave, CancellationToken ct = default)

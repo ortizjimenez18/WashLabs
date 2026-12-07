@@ -1,25 +1,46 @@
 @model WashLabs.ViewModels.EmitirFacturaViewModel
 @{
-    ViewData["Title"] = T["Nueva factura"].Value;
+    ViewData["Title"] = T[Model.Solicitud.VehiculoCanjeId.HasValue ? "Confirmar compra" : "Nueva factura"].Value;
     var invariant = System.Globalization.CultureInfo.InvariantCulture;
     var tasa = Model.Tasa;
+    var canje = Model.Solicitud.VehiculoCanjeId.HasValue;
+    var accion = canje ? "CanjearCompra" : "Crear";
 }
 @section Styles { <link rel="stylesheet" href="~/css/facturacion.css" asp-append-version="true" /> }
 <section class="shell billing-page">
-    <header class="billing-heading"><h1>@T["Nueva factura"]</h1><a class="text-link" asp-action="Index">@T["Volver al historial"]</a></header>
+    <header class="billing-heading"><h1>@ViewData["Title"]</h1><a class="text-link" asp-action="Index">@T["Volver al historial"]</a></header>
     @if (Model.Formulario.Sucursales.Count > 1)
     {
-        <form method="get" asp-action="Crear" class="filters">
+        <form method="get" asp-action="@accion" class="filters">
+            @if (canje)
+            {
+                <input type="hidden" name="vehiculoId" value="@Model.Solicitud.VehiculoCanjeId" />
+                <input type="hidden" name="recompensa" value="@Model.Solicitud.Recompensa" />
+            }
             <div><label for="sucursalId">@T["Sucursal de trabajo"]</label><select id="sucursalId" name="sucursalId">
                 @foreach (var sucursal in Model.Formulario.Sucursales) { <option value="@sucursal.SucursalId" selected="@(sucursal.SucursalId == Model.Solicitud.SucursalId)">@sucursal.Nombre</option> }
             </select></div>
             <button class="button" type="submit">@T["Cargar sucursal"]</button>
         </form>
     }
-    <form method="post" asp-action="Crear" class="billing-invoice" data-billing-write data-emision data-venta="@tasa?.Valor.ToString(invariant)">
+    <form method="post" asp-action="@accion" class="billing-invoice" data-billing-write data-emision data-venta="@tasa?.Valor.ToString(invariant)" data-recompensa="@Model.Solicitud.Recompensa" data-premio-precio="@(ViewData["Premio"] is WashLabs.Models.DTOs.ProductoDTO premioDato ? premioDato.Precio.ToString(invariant) : "")">
         <input type="hidden" asp-for="Solicitud.SolicitudId" /><input type="hidden" asp-for="Solicitud.SucursalId" />
         <input type="hidden" name="cotizacion" value="@Model.Cotizacion" />
         <div asp-validation-summary="All" class="validation-errors" role="alert"></div>
+        @if (canje)
+        {
+            <input type="hidden" asp-for="Solicitud.VehiculoCanjeId" />
+            <input type="hidden" asp-for="Solicitud.Recompensa" />
+            <p class="notice">
+                @if (ViewData["Premio"] is WashLabs.Models.DTOs.ProductoDTO premio)
+                {
+                    <span data-beneficio-premio>@T["Premio"] · @(await Contenido.MostrarAsync("Producto", premio.ProductoId, "Nombre", premio.Nombre, nombreComercial: true)) · @T["Beneficio WashPoints"] ₡ @WashLabs.Models.DTOs.CanjeWashPoints.TotalLinea(premio.Precio, 13m).ToString("N2", CultureInfo.GetCultureInfo("es-CR"))</span>
+                    <span data-beneficio-descuento hidden>@T["Aplicar hasta ₡10 000 de descuento"]</span>
+                }
+                else { <span data-beneficio-descuento>@T["Aplicar hasta ₡10 000 de descuento"]</span> }
+                · <a asp-controller="WashPoints" asp-action="Index">@T["Cambiar recompensa"]</a>
+            </p>
+        }
         <div class="billing-invoice-meta">
             <section><h2>@T["Encabezado"]</h2><p>@T["Fecha de facturación:"] @WashLabs.Models.DTOs.DisponibilidadReserva.Ahora.ToString("d")</p><p>@T["Sucursal:"] <strong>@Model.Formulario.Sucursal</strong></p><p>@T["Encargado:"] <strong>@Model.Encargado</strong></p></section>
             <section><label asp-for="Solicitud.ClienteId">@T["Cliente"]</label><select asp-for="Solicitud.ClienteId" required>
@@ -33,14 +54,17 @@
                 @for (var i = 0; i < Model.Solicitud.Lineas.Count; i++)
                 {
                     <div class="billing-add-product" data-emision-linea>
-                        <div><label asp-for="Solicitud.Lineas[i].Articulo">@T["Producto o servicio"]</label><select asp-for="Solicitud.Lineas[i].Articulo" required>
+                        <div><label asp-for="Solicitud.Lineas[i].Articulo">@T["Producto o servicio"]</label><select asp-for="Solicitud.Lineas[i].Articulo" required="@(Model.Solicitud.Lineas[i].Cantidad > 0)">
                             <option value="">@T["Seleccionar"]</option>
-                            <optgroup label="Productos">
-                                @foreach (var producto in Model.Productos) { <option value="P:@producto.ProductoId" data-price="@producto.Precio.ToString(invariant)">@producto.Nombre</option> }
+                            <optgroup label="@T["Productos"]">
+                                @foreach (var producto in Model.Productos) { <option value="P:@producto.ProductoId" data-price="@producto.Precio.ToString(invariant)">@(await Contenido.MostrarAsync("Producto", producto.ProductoId, "Nombre", producto.Nombre, nombreComercial: true))</option> }
                             </optgroup>
-                            <optgroup label="Servicios">
-                                @foreach (var servicio in Model.Formulario.Servicios) { <option value="S:@servicio.ServicioId" data-price="@servicio.Precio.ToString(invariant)">@WashLabs.Services.Mappers.NombreCatalogo.ParaMostrar(servicio.Nombre)</option> }
+                            @if (!canje)
+                            {
+                            <optgroup label="@T["Servicios"]">
+                                @foreach (var servicio in Model.Formulario.Servicios) { <option value="S:@servicio.ServicioId" data-price="@servicio.Precio.ToString(invariant)">@(await Contenido.MostrarAsync("Servicio", servicio.ServicioId, "Nombre", WashLabs.Services.Mappers.NombreCatalogo.ParaMostrar(servicio.Nombre), nombreComercial: true))</option> }
                             </optgroup>
+                            }
                         </select><output class="washlabs-price" data-emision-precio></output></div>
                         <div><label asp-for="Solicitud.Lineas[i].Cantidad">@T["Cantidad"]</label><input asp-for="Solicitud.Lineas[i].Cantidad" type="number" min="0" max="99999999" step="1" required /></div>
                         <button type="button" class="billing-inline-button billing-remove" data-emision-quitar>@T["Quitar línea"]</button>
@@ -51,6 +75,10 @@
             <button type="button" class="button billing-secondary" data-emision-agregar>@T["Agregar línea"]</button>
         </fieldset>
         <dl class="billing-totals" aria-live="polite">
+            @if (canje)
+            {
+                <div><dt>@T[Model.Solicitud.Recompensa == "D" ? "Descuento WashPoints" : "Beneficio WashPoints"]</dt><dd class="washlabs-price" data-emision-beneficio>₡ 0,00</dd></div>
+            }
             <div><dt>@T["Subtotal"]</dt><dd class="washlabs-price" data-emision-neto>₡ 0,00</dd></div>
             <div><dt>@T["IVA"]</dt><dd class="washlabs-price" data-emision-iva>₡ 0,00</dd></div>
             <div class="billing-grand-total"><dt>@T["Total a pagar"]</dt><dd class="washlabs-price" data-emision-total>₡ 0,00</dd></div>
@@ -61,7 +89,7 @@
             }
             else { <div class="billing-usd-note"><dt>@T["Equivalente en dólares no disponible"]</dt><dd></dd></div> }
         </dl>
-        <div class="detail-actions"><button class="button" type="submit">@T["Emitir factura"]</button></div>
+        <div class="detail-actions"><button class="button" type="submit">@T[canje ? "Confirmar compra" : "Emitir factura"]</button></div>
     </form>
 </section>
 @section Scripts { <script src="~/js/facturacion.js" asp-append-version="true"></script> }

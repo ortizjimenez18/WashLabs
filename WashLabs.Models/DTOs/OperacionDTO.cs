@@ -23,7 +23,7 @@ public sealed class RegistroVehiculoDTO
     public string CategoriaTamano { get; set; } = "MEDIANO";
 }
 public sealed record RegistroVehiculoResultadoDTO(bool Exito, string? Error);
-public sealed record MovimientoLavadoDTO(long CitaId, DateTime Fecha, string Descripcion, int Cantidad);
+public sealed record MovimientoLavadoDTO(long? CitaId, DateTime Fecha, string Descripcion, int Cantidad, bool EsCanje = false);
 public sealed record WashPointsVehiculoDTO(VehiculoDTO Vehiculo, int Lavados, int Meta, string Recompensa,
     bool RecompensaDisponible, IReadOnlyList<MovimientoLavadoDTO> Movimientos, bool CanjeReservado = false);
 public sealed record CategoriaAsistenteDTO(int CategoriaId, string Nombre, string? Descripcion, int? PreguntaInicialId);

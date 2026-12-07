@@ -5,6 +5,8 @@ namespace WashLabs.Services.Interfaces;
 
 public interface IAgendaAdministracionService
 {
+    Task<IReadOnlyList<AgendaSucursalDTO>> SucursalesPermitidasAsync(int usuarioId, CancellationToken ct);
+    Task<AgendaSemanal> SemanaAsync(int sucursalId, DateOnly lunes, IReadOnlyList<AgendaSucursalDTO> sucursales, CancellationToken ct);
     Task<AgendaListado> ListarAsync(int? sucursalId, CancellationToken ct=default);
     Task CargarSucursalesAsync(AgendaFormulario form, CancellationToken ct=default);
     Task<HorarioAdministracionDTO?> HorarioAsync(int id, CancellationToken ct=default);

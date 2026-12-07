@@ -718,4 +718,155 @@
   <data name="MM/DD/AAAA" xml:space="preserve"><value>MM/JJ/AAAA</value></data>
   <data name="Escribe una fecha válida en formato MM/DD/AAAA dentro del rango permitido." xml:space="preserve"><value>Saisissez une date valide au format MM/JJ/AAAA dans la période autorisée.</value></data>
   <data name="Hora de 24 horas: HH:mm" xml:space="preserve"><value>Heure sur 24 heures : HH:mm</value></data>
+  <data name="Panel de control" xml:space="preserve"><value>Tableau de bord</value></data>
+  <data name="Productos y reservaciones" xml:space="preserve"><value>Produits et réservations</value></data>
+  <data name="Tres productos con más unidades pedidas" xml:space="preserve"><value>Trois produits les plus commandés</value></data>
+  <data name="Reservaciones por estado" xml:space="preserve"><value>Réservations par statut</value></data>
+  <data name="Reservaciones de hoy por sucursal" xml:space="preserve"><value>Réservations du jour par agence</value></data>
+  <data name="Tres servicios más vendidos" xml:space="preserve"><value>Trois services les plus vendus</value></data>
+  <data name="No hay registros para mostrar." xml:space="preserve"><value>Aucun résultat à afficher.</value></data>
+  <data name="1 producto encontrado" xml:space="preserve"><value>1 produit trouvé</value></data>
+  <data name="{0} productos encontrados" xml:space="preserve"><value>{0} produits trouvés</value></data>
+  <data name="Más vendidos" xml:space="preserve"><value>Meilleures ventes</value></data>
+  <data name="Autolavado y centro de detallado automotriz administrado por EvoGroup, con gestión de citas, servicios y venta de productos para cuidado vehicular." xml:space="preserve"><value>EvoGroup gère ce centre de lavage et d’entretien automobile, avec réservation en ligne, services et produits d’entretien.</value></data>
+  <data name="Shampoo" xml:space="preserve"><value>Shampooing</value></data>
+  <data name="Ceras y selladores" xml:space="preserve"><value>Cires et scellants</value></data>
+  <data name="Aromatizantes" xml:space="preserve"><value>Désodorisants</value></data>
+  <data name="Microfibras y accesorios" xml:space="preserve"><value>Microfibres et accessoires</value></data>
+  <data name="Llantas y plásticos" xml:space="preserve"><value>Pneus et plastiques</value></data>
+  <data name="Vidrios" xml:space="preserve"><value>Vitres</value></data>
+  <data name="Kits" xml:space="preserve"><value>Kits</value></data>
+  <data name="Lavado exterior" xml:space="preserve"><value>Lavage extérieur</value></data>
+  <data name="Limpieza interior" xml:space="preserve"><value>Nettoyage intérieur</value></data>
+  <data name="Lavado completo" xml:space="preserve"><value>Lavage complet</value></data>
+  <data name="Protección de pintura" xml:space="preserve"><value>Protection de la peinture</value></data>
+  <data name="Lavado de motor" xml:space="preserve"><value>Nettoyage du moteur</value></data>
+  <data name="Baño Descontaminante" xml:space="preserve"><value>Lavage décontaminant</value></data>
+  <data name="Nano Cerámico" xml:space="preserve"><value>Traitement nanocéramique</value></data>
+  <data name="Cerámico Premium" xml:space="preserve"><value>Traitement céramique haut de gamme</value></data>
+  <data name="Lavado exterior, shampoo pH neutro, limpieza de aros y secado." xml:space="preserve"><value>Lavage extérieur au shampooing à pH neutre, nettoyage des jantes et séchage.</value></data>
+  <data name="Lavado exterior, aspirado, limpieza interior básica y brillo de llantas." xml:space="preserve"><value>Lavage extérieur, aspiration, nettoyage intérieur de base et lustrage des pneus.</value></data>
+  <data name="Aspirado profundo, limpieza de tapicería y alfombras y acondicionamiento interior." xml:space="preserve"><value>Aspiration complète, nettoyage des sièges et des tapis et entretien de l’intérieur.</value></data>
+  <data name="Lavado técnico y remoción química o mecánica de contaminantes adheridos a la pintura." xml:space="preserve"><value>Lavage technique et retrait chimique ou mécanique des contaminants de la peinture.</value></data>
+  <data name="Lavado de preparación y protección nano-cerámica de mantenimiento con acabado hidrofóbico." xml:space="preserve"><value>Lavage préparatoire et protection nanocéramique d’entretien à finition hydrophobe.</value></data>
+  <data name="Descontaminación, preparación de superficie y aplicación de protección cerámica de mayor duración." xml:space="preserve"><value>Décontamination, préparation de surface et application d’une protection céramique longue durée.</value></data>
+  <data name="Servicio de prueba de lavado exterior." xml:space="preserve"><value>Service de démonstration de lavage extérieur.</value></data>
+  <data name="Servicio de prueba de limpieza interior." xml:space="preserve"><value>Service de démonstration de nettoyage intérieur.</value></data>
+  <data name="Lavado completo." xml:space="preserve"><value>Lavage complet.</value></data>
+  <data name="Servicio de prueba de protección de pintura." xml:space="preserve"><value>Service de démonstration de protection de la peinture.</value></data>
+  <data name="Aromatizante para interior cítrico" xml:space="preserve"><value>Désodorisant intérieur aux agrumes</value></data>
+  <data name="Cera líquida de carnauba" xml:space="preserve"><value>Cire liquide de carnauba</value></data>
+  <data name="Limpiador de llantas y aros" xml:space="preserve"><value>Nettoyant pour pneus et jantes</value></data>
+  <data name="Abrillantador de llantas" xml:space="preserve"><value>Lustrant pour pneus</value></data>
+  <data name="Pack de microfibras multiuso 5pk" xml:space="preserve"><value>Lot de cinq chiffons microfibres multiusages</value></data>
+  <data name="Shampoo automotriz pH neutro" xml:space="preserve"><value>Shampooing automobile à pH neutre</value></data>
+  <data name="Cera" xml:space="preserve"><value>Cire</value></data>
+  <data name="Aromatizante" xml:space="preserve"><value>Désodorisant</value></data>
+  <data name="Microfibra" xml:space="preserve"><value>Microfibre</value></data>
+  <data name="Abrillantador de llantas premium" xml:space="preserve"><value>Lustrant haut de gamme pour pneus</value></data>
+  <data name="Limpiador de vidrios" xml:space="preserve"><value>Nettoyant pour vitres</value></data>
+  <data name="Kit de cuidado vehicular configurable por el cliente." xml:space="preserve"><value>Kit personnalisable d’entretien automobile.</value></data>
+  <data name="Aromatizante en atomizador para refrescar el ambiente del habitáculo con fragancia cítrica." xml:space="preserve"><value>Spray parfumé aux agrumes pour rafraîchir l’habitacle.</value></data>
+  <data name="Cera líquida para proteger la pintura y mejorar el brillo después del lavado y secado." xml:space="preserve"><value>Cire liquide qui protège la peinture et rehausse la brillance après lavage et séchage.</value></data>
+  <data name="Limpiador para desprender suciedad de llantas y aros con ayuda de un cepillo y posterior enjuague." xml:space="preserve"><value>Nettoyant pour déloger la saleté des pneus et des jantes à la brosse avant rinçage.</value></data>
+  <data name="Acabado satinado para los costados de las llantas; aplicar con espuma sobre la superficie limpia y seca." xml:space="preserve"><value>Finition satinée pour les flancs des pneus. Appliquer à la mousse sur une surface propre et sèche.</value></data>
+  <data name="Cinco paños de microfibra de 40 x 40 cm para limpieza y acabado de superficies del vehículo." xml:space="preserve"><value>Cinq chiffons microfibres de 40 × 40 cm pour nettoyer et finir les surfaces du véhicule.</value></data>
+  <data name="Shampoo concentrado para lavado manual de carrocería; remueve suciedad y facilita el enjuague." xml:space="preserve"><value>Shampooing concentré pour laver la carrosserie à la main. Enlève la saleté et facilite le rinçage.</value></data>
+  <data name="Producto de prueba para mantenimiento de shampoo." xml:space="preserve"><value>Shampooing automobile de démonstration.</value></data>
+  <data name="Producto de prueba para mantenimiento de cera." xml:space="preserve"><value>Cire de démonstration.</value></data>
+  <data name="Producto de prueba para mantenimiento de aromatizante." xml:space="preserve"><value>Désodorisant de démonstration.</value></data>
+  <data name="Producto de prueba para mantenimiento de microfibras." xml:space="preserve"><value>Microfibre de démonstration.</value></data>
+  <data name="Limpiador de Vidrios multiuso." xml:space="preserve"><value>Nettoyant multiusage pour vitres.</value></data>
+  <data name="Agenda semanal" xml:space="preserve"><value>Agenda hebdomadaire</value></data>
+  <data name="Buscar" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="Cerrado" xml:space="preserve"><value>Fermé</value></data>
+  <data name="Con saldo pendiente" xml:space="preserve"><value>Solde restant dû</value></data>
+  <data name="Conservar servicio actual" xml:space="preserve"><value>Conserver le service actuel</value></data>
+  <data name="Crear encargado" xml:space="preserve"><value>Ajouter un responsable</value></data>
+  <data name="Datos del usuario actualizados." xml:space="preserve"><value>Coordonnées de l’utilisateur mises à jour.</value></data>
+  <data name="Encargado registrado. Asignale una sucursal desde Mantenimiento de sucursales." xml:space="preserve"><value>Responsable inscrit. Attribuez-lui une agence dans la gestion des agences.</value></data>
+  <data name="Estado de pago" xml:space="preserve"><value>État du paiement</value></data>
+  <data name="Guardar cambios" xml:space="preserve"><value>Enregistrer les modifications</value></data>
+  <data name="Imprimir o guardar PDF" xml:space="preserve"><value>Imprimer ou enregistrer en PDF</value></data>
+  <data name="Indica un rango de fechas válido." xml:space="preserve"><value>Saisissez une plage de dates valide.</value></data>
+  <data name="Método de pago" xml:space="preserve"><value>Mode de paiement</value></data>
+  <data name="Monto recibido en efectivo" xml:space="preserve"><value>Montant reçu en espèces</value></data>
+  <data name="No hay usuarios para mostrar." xml:space="preserve"><value>Aucun utilisateur à afficher.</value></data>
+  <data name="No se pudieron actualizar los datos del usuario." xml:space="preserve"><value>Impossible de mettre à jour les coordonnées de l’utilisateur.</value></data>
+  <data name="Nombre o correo" xml:space="preserve"><value>Nom ou e-mail</value></data>
+  <data name="Nueva fecha" xml:space="preserve"><value>Nouvelle date</value></data>
+  <data name="Nueva hora" xml:space="preserve"><value>Nouvelle heure</value></data>
+  <data name="Número de reserva" xml:space="preserve"><value>Numéro de réservation</value></data>
+  <data name="Pagado" xml:space="preserve"><value>Payé</value></data>
+  <data name="Registrada por" xml:space="preserve"><value>Réservée par</value></data>
+  <data name="Registrar pago" xml:space="preserve"><value>Enregistrer le paiement</value></data>
+  <data name="Repetir horario" xml:space="preserve"><value>Répéter les horaires</value></data>
+  <data name="Repetir semanalmente hasta" xml:space="preserve"><value>Répéter chaque semaine jusqu’au</value></data>
+  <data name="Reprogramar" xml:space="preserve"><value>Replanifier</value></data>
+  <data name="Se repetirá el intervalo cada siete días a partir de la fecha inicial." xml:space="preserve"><value>Le créneau se répète tous les sept jours à compter de la date de début.</value></data>
+  <data name="Selecciona un método" xml:space="preserve"><value>Sélectionnez un mode de paiement</value></data>
+  <data name="Semana actual" xml:space="preserve"><value>Semaine en cours</value></data>
+  <data name="Semana anterior" xml:space="preserve"><value>Semaine précédente</value></data>
+  <data name="Semana siguiente" xml:space="preserve"><value>Semaine suivante</value></data>
+  <data name="Vuelto" xml:space="preserve"><value>Monnaie à rendre</value></data>
+  <data name="El plazo para cancelar vence 10 minutos antes de la cita." xml:space="preserve"><value>L’annulation est possible jusqu’à 10 minutes avant le rendez-vous.</value></data>
+  <data name="El plazo para cancelar vence 24 horas antes de la cita." xml:space="preserve"><value>L’annulation est possible jusqu’à 24 heures avant le rendez-vous.</value></data>
+  <data name="El rango de repetición debe terminar a partir de la fecha inicial y abarcar como máximo 366 días." xml:space="preserve"><value>La répétition doit prendre fin à partir de la date de début et durer au maximum 366 jours.</value></data>
+  <data name="El registro para este rol no está disponible." xml:space="preserve"><value>L’inscription pour ce rôle est indisponible.</value></data>
+  <data name="Indica un monto recibido válido que cubra el saldo, con un máximo de dos decimales." xml:space="preserve"><value>Saisissez un montant valide couvrant le solde, avec deux décimales au maximum.</value></data>
+  <data name="La factura ya fue cobrada o no está disponible para cobrar." xml:space="preserve"><value>La facture a déjà été réglée ou ne peut pas être payée.</value></data>
+  <data name="La sesión no tiene permiso para modificar la agenda de esta sucursal." xml:space="preserve"><value>Vous ne pouvez pas modifier l’agenda de cette agence.</value></data>
+  <data name="Los registros identificados como datos de demostración se utilizan para las pruebas del proyecto académico." xml:space="preserve"><value>Les données identifiées comme exemples servent aux tests du projet universitaire.</value></data>
+  <data name="No se pudo cancelar. Revisa el plazo y el estado de la cita." xml:space="preserve"><value>Annulation impossible. Vérifiez le délai et le statut du rendez-vous.</value></data>
+  <data name="No se pudo reprogramar la reserva. Revisa la fecha, el horario y el estado." xml:space="preserve"><value>Impossible de replanifier. Vérifiez la date, le créneau et le statut de la réservation.</value></data>
+  <data name="Selecciona un método de pago activo." xml:space="preserve"><value>Sélectionnez un mode de paiement actif.</value></data>
+  <data name="Cita confirmada." xml:space="preserve"><value>Rendez-vous confirmé.</value></data>
+  <data name="Reserva reprogramada correctamente." xml:space="preserve"><value>Réservation replanifiée.</value></data>
+  <data name="Horarios repetidos correctamente." xml:space="preserve"><value>Horaires récurrents enregistrés.</value></data>
+  <data name="Pago registrado." xml:space="preserve"><value>Paiement enregistré.</value></data>
+  <data name="Falta el estado de factura completada." xml:space="preserve"><value>Le statut de facture réglée est manquant.</value></data>
+  <data name="La factura no tiene saldo pendiente." xml:space="preserve"><value>Cette facture ne présente aucun solde restant dû.</value></data>
+  <data name="Efectivo" xml:space="preserve"><value>Espèces</value></data>
+  <data name="Tarjeta" xml:space="preserve"><value>Carte</value></data>
+  <data name="SINPE" xml:space="preserve"><value>SINPE</value></data>
+  <data name="Ningún producto encontrado" xml:space="preserve"><value>Aucun produit trouvé</value></data>
+  <data name="{0} usuarios registrados" xml:space="preserve"><value>{0} utilisateurs inscrits</value></data>
+  <data name="{0} servicios registrados" xml:space="preserve"><value>{0} services enregistrés</value></data>
+  <data name="Subtotal {0} · IVA {1}" xml:space="preserve"><value>Sous-total {0} · TVA {1}</value></data>
+  <data name="(inactivo)" xml:space="preserve"><value>(inactif)</value></data>
+  <data name="(inactivo, ya asignado)" xml:space="preserve"><value>(inactif, déjà affecté)</value></data>
+  <data name="Imagen no disponible de {0}" xml:space="preserve"><value>Aucune image disponible pour {0}</value></data>
+  <data name="WashPoints" xml:space="preserve"><value>WashPoints</value></data>
+  <data name="{0}: {1}" xml:space="preserve"><value>{0} : {1}</value></data>
+  <data name="Completa este campo." xml:space="preserve"><value>Renseignez ce champ.</value></data>
+  <data name="Revisa el valor de este campo." xml:space="preserve"><value>Vérifiez la valeur de ce champ.</value></data>
+  <data name="Elegí tu recompensa" xml:space="preserve"><value>Choisissez votre récompense</value></data>
+  <data name="Producto de regalo" xml:space="preserve"><value>Produit offert</value></data>
+  <data name="Lavado de regalo" xml:space="preserve"><value>Lavage offert</value></data>
+  <data name="Descuento sobre la factura" xml:space="preserve"><value>Remise sur la facture</value></data>
+  <data name="Elegí el producto de regalo" xml:space="preserve"><value>Choisissez un produit offert</value></data>
+  <data name="Elegí el lavado de regalo" xml:space="preserve"><value>Choisissez un lavage offert</value></data>
+  <data name="Añadir a Facturación" xml:space="preserve"><value>Ajouter à la facturation</value></data>
+  <data name="Reservar lavado de regalo" xml:space="preserve"><value>Réserver un lavage offert</value></data>
+  <data name="Aplicar a una reserva" xml:space="preserve"><value>Appliquer à une réservation</value></data>
+  <data name="Aplicar a una compra" xml:space="preserve"><value>Appliquer à un achat</value></data>
+  <data name="Descuento WashPoints" xml:space="preserve"><value>Remise WashPoints</value></data>
+  <data name="Regalo WashPoints quitado. La recompensa quedó disponible nuevamente." xml:space="preserve"><value>Le cadeau WashPoints a été retiré. La récompense est de nouveau disponible.</value></data>
+  <data name="Canjear un premio" xml:space="preserve"><value>Échanger contre une récompense</value></data>
+  <data name="Aplicar hasta ₡10 000 de descuento" xml:space="preserve"><value>Appliquer jusqu’à 10 000 ₡ de remise</value></data>
+  <data name="Seleccioná un premio disponible." xml:space="preserve"><value>Sélectionnez une récompense disponible.</value></data>
+  <data name="Premio" xml:space="preserve"><value>Article offert</value></data>
+  <data name="Recompensa disponible" xml:space="preserve"><value>Récompense disponible</value></data>
+  <data name="Reclamar recompensa" xml:space="preserve"><value>Réclamer la récompense</value></data>
+  <data name="Cambiar recompensa" xml:space="preserve"><value>Modifier la récompense</value></data>
+  <data name="Continuar a la reserva" xml:space="preserve"><value>Continuer vers la réservation</value></data>
+  <data name="Continuar a la compra" xml:space="preserve"><value>Continuer vers l’achat</value></data>
+  <data name="Confirmar compra" xml:space="preserve"><value>Confirmer l’achat</value></data>
+  <data name="Beneficio WashPoints" xml:space="preserve"><value>Avantage WashPoints</value></data>
+  <data name="Tenés una recompensa reservada. Se canjea al finalizar la operación." xml:space="preserve"><value>Votre récompense est réservée. Elle sera utilisée à la clôture de l’opération.</value></data>
+  <data name="Faltan {0} lavados para elegir una recompensa." xml:space="preserve"><value>Encore {0} lavages pour choisir une récompense.</value></data>
+  <data name="Total estimado con WashPoints: {0}" xml:space="preserve"><value>Total estimé avec WashPoints : {0}</value></data>
+  <data name="Esta recompensa ya no está disponible o no corresponde a esta operación." xml:space="preserve"><value>Cette récompense est indisponible ou ne s’applique pas à cette opération.</value></data>
+  <data name="Elegí la recompensa desde tu cuenta WashPoints." xml:space="preserve"><value>Choisissez votre récompense depuis votre compte WashPoints.</value></data>
+  <data name="Canje WashPoints" xml:space="preserve"><value>Utilisation de WashPoints</value></data>
 </root>

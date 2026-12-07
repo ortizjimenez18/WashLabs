@@ -35,6 +35,7 @@ public partial class WashLabsDbContext : DbContext
     public virtual DbSet<EstadoFactura> EstadosFactura { get; set; }
 
     public virtual DbSet<Factura> Facturas { get; set; }
+    public DbSet<CanjeFacturaWashPoints> CanjesFacturaWashPoints => Set<CanjeFacturaWashPoints>();
 
     public virtual DbSet<HistorialEstadoCita> HistorialEstadoCita { get; set; }
 
@@ -82,6 +83,18 @@ public partial class WashLabsDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<CanjeFacturaWashPoints>(entity =>
+        {
+            entity.HasKey(c => c.FacturaId);
+            entity.HasIndex(c => new { c.TarjetaWashPointsId, c.Ciclo }).IsUnique().HasFilter("[Estado] < 2")
+                .HasDatabaseName("UX_CanjesWP_TarjetaCiclo");
+            entity.Property(c => c.Modo).HasColumnType("char(1)");
+            entity.Property(c => c.Beneficio).HasPrecision(18, 2);
+            entity.HasOne<Factura>().WithOne(f => f.CanjeSeleccionado)
+                .HasForeignKey<CanjeFacturaWashPoints>(c => c.FacturaId);
+            entity.HasOne(c => c.DetallePremio).WithMany()
+                .HasForeignKey(c => c.DetalleFacturaId).OnDelete(DeleteBehavior.Restrict);
+        });
         modelBuilder.Entity<BloqueoAgenda>(entity =>
         {
             entity.ToTable("BloqueosAgenda", "dbo");

@@ -7,18 +7,30 @@
         <div><label for="categoriaId">@T["Categoría"]</label><select id="categoriaId" name="categoriaId"><option value="">@T["Todas las categorías"]</option>
             @foreach (var categoria in Model.Categorias)
             {
-                <option value="@categoria.CategoriaProductoId" selected="@(Model.CategoriaId == categoria.CategoriaProductoId)">@categoria.Nombre</option>
+                <option value="@categoria.CategoriaProductoId" selected="@(Model.CategoriaId == categoria.CategoriaProductoId)">@(await Contenido.MostrarAsync("CategoriaProducto", categoria.CategoriaProductoId, "Nombre", categoria.Nombre))</option>
             }
+        </select></div>
+        <div><label for="masVendidos">@T["Ordenar por"]</label><select id="masVendidos" name="masVendidos">
+            <option value="false">@T["Nombre"]</option>
+            <option value="true" selected="@Model.MasVendidos">@T["Más vendidos"]</option>
         </select></div>
         <button class="button" type="submit">@T["Aplicar filtros"] </button><a class="text-link" asp-action="Index">@T["Limpiar"]</a>
     </form>
-    <p class="result-count" role="status">@Model.Productos.Count productos encontrados</p>
+    <p class="result-count" role="status">@(Model.Productos.Count switch { 0 => T["Ningún producto encontrado"], 1 => T["1 producto encontrado"], _ => T["{0} productos encontrados", Model.Productos.Count] })</p>
     @if (Model.Productos.Count == 0)
     {
         <div class="empty-state"><h2>@T["No encontramos productos."]</h2><p>@T["Prueba otro nombre o selecciona una categoría diferente."]</p><a class="button" asp-action="Index">@T["Ver todos los productos"]</a></div>
     }
     else
     {
-        <div class="product-grid">@foreach (var producto in Model.Productos) { <partial name="_ProductoCard" model="producto" /> }</div>
+        var categoria = Model.Categorias.FirstOrDefault(c => c.CategoriaProductoId == Model.CategoriaId);
+        var titulo = categoria is null ? T["Todas las categorías"].Value
+            : await Contenido.MostrarAsync("CategoriaProducto", categoria.CategoriaProductoId, "Nombre", categoria.Nombre);
+        <section aria-labelledby="catalogo-categoria">
+            <h2 id="catalogo-categoria" class="catalog-category-heading">@titulo</h2>
+            <div class="product-grid">
+                @foreach (var producto in Model.Productos) { <partial name="_ProductoCard" model="producto" /> }
+            </div>
+        </section>
     }
 </section>

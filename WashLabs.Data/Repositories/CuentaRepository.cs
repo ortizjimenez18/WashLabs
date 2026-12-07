@@ -10,12 +10,22 @@ public sealed class CuentaRepository(WashLabsDbContext context) : ICuentaReposit
         .Include(u => u.Rol).Include(u => u.Sucursal).SingleOrDefaultAsync(u => u.Correo == correo, ct);
     public Task<Usuario?> PorIdAsync(int id, CancellationToken ct) => context.Usuarios.AsNoTracking()
         .Include(u => u.Rol).Include(u => u.Sucursal).SingleOrDefaultAsync(u => u.UsuarioId == id, ct);
-    public async Task<string?> RegistrarAsync(Usuario usuario, CancellationToken ct)
+    public Task<string?> RegistrarAsync(Usuario usuario, CancellationToken ct) => RegistrarConRolAsync(usuario, "Cliente", ct);
+
+    public async Task<string?> RegistrarEncargadoAsync(Usuario usuario, int administradorId, CancellationToken ct)
+    {
+        if (!await context.Usuarios.AnyAsync(u => u.UsuarioId == administradorId && u.Activo &&
+            u.Rol.Nombre == "Administrador", ct))
+            return "Solo un administrador activo puede registrar encargados.";
+        return await RegistrarConRolAsync(usuario, "Encargado", ct);
+    }
+
+    private async Task<string?> RegistrarConRolAsync(Usuario usuario, string nombreRol, CancellationToken ct)
     {
         if (await context.Usuarios.AnyAsync(u => u.Correo == usuario.Correo || u.Identificacion == usuario.Identificacion, ct))
             return "No se puede registrar una cuenta con esos datos. Revisa el correo y la identificación.";
-        var rol = await context.Roles.Where(r => r.Nombre == "Cliente").Select(r => (byte?)r.RolId).SingleOrDefaultAsync(ct);
-        if (!rol.HasValue) return "El registro de clientes no está disponible.";
+        var rol = await context.Roles.Where(r => r.Nombre == nombreRol).Select(r => (byte?)r.RolId).SingleOrDefaultAsync(ct);
+        if (!rol.HasValue) return "El registro para este rol no está disponible.";
         usuario.RolId = rol.Value;
         usuario.Activo = true;
         context.Usuarios.Add(usuario);

@@ -8,7 +8,7 @@
         <input asp-for="ProductoId" type="hidden" />
         <div class="a4-fields">
             <div><label asp-for="Nombre"></label><input asp-for="Nombre" maxlength="120" required /><span asp-validation-for="Nombre" class="text-danger"></span></div>
-            <div><label asp-for="CategoriaProductoId"></label><select asp-for="CategoriaProductoId" required><option value="">@T["Seleccione una categoría"]</option>@foreach(var c in Model.Categorias) { <option value="@c.CategoriaProductoId">@c.Nombre</option> }</select><span asp-validation-for="CategoriaProductoId" class="text-danger"></span></div>
+            <div><label asp-for="CategoriaProductoId"></label><select asp-for="CategoriaProductoId" required><option value="">@T["Seleccione una categoría"]</option>@foreach(var c in Model.Categorias) { <option value="@c.CategoriaProductoId">@(await Contenido.MostrarAsync("CategoriaProducto", c.CategoriaProductoId, "Nombre", c.Nombre))</option> }</select><span asp-validation-for="CategoriaProductoId" class="text-danger"></span></div>
             <div class="col-12"><label asp-for="Descripcion">@T["Descripción"]</label><textarea asp-for="Descripcion" maxlength="700" rows="3" required></textarea><span asp-validation-for="Descripcion" class="text-danger"></span></div>
             <div><label asp-for="Precio">@T["Precio (₡)"]</label><input asp-for="Precio" type="number" min="0.01" step="0.01" required /><span asp-validation-for="Precio" class="text-danger"></span></div>
             <div><label asp-for="Marca"></label><input asp-for="Marca" maxlength="80" /><span asp-validation-for="Marca" class="text-danger"></span></div>

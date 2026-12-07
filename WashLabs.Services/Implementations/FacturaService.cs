@@ -8,8 +8,13 @@ namespace WashLabs.Services.Implementations;
 
 public sealed class FacturaService(IFacturaRepository repository) : IFacturaService
 {
+    public Task<IReadOnlyList<MetodoCobroDTO>> MetodosCobroAsync(CancellationToken ct) => repository.MetodosCobroAsync(ct);
+    public Task<ResultadoCobroDTO> CobrarAsync(long id, int usuarioId, byte metodoId, decimal? recibido, CancellationToken ct) =>
+        repository.CobrarAsync(id, usuarioId, metodoId, recibido, ct);
     public Task<long?> EmitirAsync(EmitirFacturaDTO solicitud, int usuarioId, TipoCambioVentaDTO? tasa, CancellationToken ct) =>
         repository.EmitirAsync(solicitud, usuarioId, tasa, ct);
+    public Task<long?> ReservarPremioProformaAsync(int clienteId, int vehiculoId, int productoId, CancellationToken ct) =>
+        repository.ReservarPremioProformaAsync(clienteId, vehiculoId, productoId, ct);
     public Task<HistorialFacturacionDTO> OpcionesAsync(int usuarioId, CancellationToken ct) => repository.OpcionesAsync(usuarioId, ct);
     public Task<HistorialFacturacionDTO> ConsultarAsync(FiltroFacturacionDTO filtro, int usuarioId, CancellationToken ct)
     {

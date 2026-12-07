@@ -15,6 +15,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IProductoService, ProductoService>();
         services.AddScoped<IServicioService, ServicioService>();
         services.AddScoped<IInicioService, InicioService>();
+        services.AddScoped<DashboardService>();
         services.AddScoped<IFacturaService, FacturaService>();
         services.AddScoped<IReservaService, ReservaService>();
         services.AddScoped<IOperacionService, OperacionService>();

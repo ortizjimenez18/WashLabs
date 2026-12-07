@@ -1,5 +1,6 @@
 @model WashLabs.Models.DTOs.ReservaDTO
 @{ ViewData["Title"] = T["Reserva #{0}", Model.CitaId].Value; var vehiculos = ViewData["Vehiculos"] as IReadOnlyList<WashLabs.Models.DTOs.VehiculoDTO> ?? Array.Empty<WashLabs.Models.DTOs.VehiculoDTO>(); }
+@section Styles { <link rel="stylesheet" href="~/css/facturacion.css" asp-append-version="true" /> }
 <section class="shell detail-section">
     <nav class="breadcrumbs" aria-label="@T["Ruta de navegación"]"><a asp-controller="Home" asp-action="Index">@T["Inicio"]</a><span>/</span><a asp-action="Index">@T["Reservas"]</a><span>/</span><span>@ViewData["Title"]</span></nav>
     <div class="document-heading"><h1>@ViewData["Title"]</h1><partial name="_EstadoReserva" model="Model.Estado" /></div>
@@ -7,10 +8,13 @@
     <div class="document-panel">
         <div class="document-meta">
             <div><h2>@T["Horario de la reserva"]</h2><p><span class="meta-label">@T["Fecha"]</span> @Model.Fecha.ToString("d", CultureInfo.CurrentUICulture)</p><p><span class="meta-label">@T["Horario"]</span> @Model.HoraInicio.ToString("HH:mm") – @Model.HoraFin.ToString("HH:mm")</p><p><span class="meta-label">@T["Creada el"]</span> @Model.FechaCreacion.ToString("g", CultureInfo.CurrentUICulture)</p></div>
-            <div><h2>@T["Sucursal y servicio"]</h2><p><span class="meta-label">@T["Sucursal"]</span> @Model.Sucursal</p><p><span class="meta-label">@T["Servicio"]</span> @Model.Servicio</p></div>
+            <div><h2>@T["Sucursal y servicio"]</h2><p><span class="meta-label">@T["Sucursal"]</span> @Model.Sucursal</p><p><span class="meta-label">@T["Servicio"]</span> @(await Contenido.MostrarAsync("Servicio", Model.ServicioId, "Nombre", Model.Servicio, nombreComercial: true))</p></div>
         </div>
         <h2 class="subheading">@T["Información para el servicio"]</h2>
         <p><span class="meta-label">@T["Cliente"]</span> @Model.Cliente · @Model.CorreoCliente</p>
+        <p><span class="meta-label">@T["Duración"]</span> @T["{0} minutos", (int)(Model.HoraFin - Model.HoraInicio).TotalMinutes]</p>
+        @if (Model.Responsable is not null) { <p><span class="meta-label">@T["Registrada por"]</span> @Model.Responsable</p> }
+        @if (Model.TipoLavado is { } tipo) { <p><span class="meta-label">@T["Tipo de lavado"]</span> @T[tipo switch { "EXTERIOR" => "Exterior", "INTERIOR" => "Interior", "COMPLETO" => "Completo", "PROTECCION" => "Protección", _ => tipo }]</p> }
         <p><span class="meta-label">@T["Matrícula del vehículo"]</span> @Model.Matricula</p>
         @if (Model.TieneCanjeWashPoints)
         {
@@ -23,32 +27,65 @@
         }
         @if (!Model.TieneCanjeWashPoints && !User.IsInRole("Cliente") && Model.Estado.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada"))
         {
-            <form method="post" asp-action="AsignarVehiculo" asp-route-id="@Model.CitaId" class="vehicle-assignment">
+            <form method="post" asp-action="AsignarVehiculo" asp-route-id="@Model.CitaId" class="vehicle-assignment billing-no-print">
                 <div><label for="vehiculoId">@T["Vehículo del cliente"]</label><select id="vehiculoId" name="vehiculoId" required>@foreach (var vehiculo in vehiculos) { <option value="@vehiculo.VehiculoId" selected="@(vehiculo.Matricula == Model.Matricula)">@vehiculo.Matricula · @vehiculo.Marca @vehiculo.Modelo</option> }</select></div>
                 <button class="button" type="submit">@T["Guardar vehículo"]</button>
             </form>
         }
         <dl class="question-list">
-            @foreach (var respuesta in Model.Respuestas) { <div><dt>@T[respuesta.Pregunta]</dt><dd>@respuesta.Respuesta</dd></div> }
+            @foreach (var respuesta in Model.Respuestas)
+            {
+                <div><dt>@(await Contenido.MostrarAsync("PreguntaReserva", respuesta.PreguntaId, "Pregunta", respuesta.Pregunta))</dt><dd>@respuesta.Respuesta</dd></div>
+            }
         </dl>
         @if (Model.Respuestas.Count == 0) { <p class="muted">@T["Esta reserva no tiene respuestas registradas."]</p> }
         @if (!string.IsNullOrWhiteSpace(Model.Observaciones)) { <p><span class="meta-label">@T["Observaciones"]</span> @Model.Observaciones</p> }
+        @if (ViewData["Documento"] is WashLabs.Models.DTOs.FacturaDTO documento)
+        {
+            var moneda = CultureInfo.GetCultureInfo("es-CR");
+            <div class="billing-invoice-table-wrap">
+                <table class="billing-invoice-lines">
+                    <caption>@T["Detalle de la orden"]</caption>
+                    <thead><tr><th>@T["Producto / Servicio"]</th><th>@T["Cantidad"]</th><th>@T["Precio unitario"]</th><th>@T["Subtotal"]</th><th>@T["IVA"]</th><th>@T["Descuentos"]</th></tr></thead>
+                    <tbody>
+                        @foreach (var linea in documento.Lineas)
+                        {
+                            <tr><th scope="row">@Contenido.LineaHistorica(linea.Descripcion)</th><td>@linea.Cantidad.ToString("0.##", moneda)</td>
+                                <td>₡ @linea.PrecioUnitario.ToString("N2", moneda)</td><td>₡ @linea.Subtotal.ToString("N2", moneda)</td>
+                                <td>₡ @linea.Impuesto.ToString("N2", moneda)</td><td>₡ @linea.Descuento.ToString("N2", moneda)</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>@T["Subtotal"]</strong> ₡ @documento.Subtotal.ToString("N2", moneda)</p>
+            <p><strong>@T["IVA"]</strong> ₡ @documento.Impuestos.Sum(i => i.Monto).ToString("N2", moneda)</p>
+            <p><strong>@T["Total"]</strong> ₡ @documento.Total.ToString("N2", moneda)</p>
+            @if (documento.BeneficioWashPoints is > 0)
+            {
+                <p><strong>@T["Beneficio WashPoints"]</strong> ₡ @documento.BeneficioWashPoints.Value.ToString("N2", moneda)</p>
+            }
+            @if (documento.MetodosPago.Count > 0)
+            {
+                <p><strong>@T["Método de pago"]</strong> @string.Join(", ", documento.MetodosPago.Select(m => T[m].Value))</p>
+            }
+        }
     </div>
-    <div class="detail-actions reservation-detail-actions">
+    <div class="detail-actions reservation-detail-actions billing-no-print">
+        <button class="button" type="button" data-print-document>@T["Imprimir o guardar PDF"]</button>
         <a class="button" asp-action="Index">@T["Volver al historial"]</a>
         <a class="button" asp-controller="Facturacion" asp-action="Index">@T["Consultar facturación"]</a>
         @if (Model.FacturaId.HasValue)
         {
             <a class="text-link" asp-controller="Facturacion" asp-action="Detalle" asp-route-id="@Model.FacturaId">@T["Ver documento #{0}", Model.FacturaId]</a>
         }
-        @if (User.IsInRole("Cliente") && Model.Estado.Nombre is ("Pendiente" or "Reprogramada")
+        @if (Model.Estado.Nombre is ("Pendiente" or "Reprogramada")
             && Model.Fecha.ToDateTime(Model.HoraInicio) > WashLabs.Models.DTOs.DisponibilidadReserva.Ahora)
         {
             <form method="post" asp-action="Confirmar" asp-route-id="@Model.CitaId">
                 <button class="button" type="submit">@T["Confirmar cita"]</button>
             </form>
         }
-        @if (Model.Estado.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada"))
+        @if ((User.IsInRole("Cliente") || User.IsInRole("Encargado")) && Model.Estado.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada"))
         {
             <form method="post" asp-action="Cancelar" asp-route-id="@Model.CitaId">
                 <button class="button" type="submit">@T["Cancelar reserva"]</button>
@@ -56,9 +93,28 @@
         }
         @if (!User.IsInRole("Cliente") && Model.Estado.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada"))
         {
+            @if (User.IsInRole("Encargado"))
+            {
+            <form method="post" asp-action="Reprogramar" asp-route-id="@Model.CitaId" class="filters">
+                <div><label for="fecha">@T["Nueva fecha"]</label><input type="date" id="fecha" name="fecha" value="@Model.Fecha.ToString("yyyy-MM-dd")" min="@DateOnly.FromDateTime(WashLabs.Models.DTOs.DisponibilidadReserva.Ahora).ToString("yyyy-MM-dd")" /></div>
+                <div><label for="hora">@T["Nueva hora"]</label><input type="time" id="hora" name="hora" step="60" value="@Model.HoraInicio.ToString("HH:mm")" /></div>
+                <div><label for="servicioId">@T["Servicio"]</label><select id="servicioId" name="servicioId">
+                    <option value="">@T["Conservar servicio actual"]</option>
+                    @if (ViewData["ServiciosReprogramar"] is IReadOnlyList<WashLabs.Models.DTOs.ServicioReservaDTO> servicios)
+                    {
+                        @foreach (var servicio in servicios)
+                        {
+                            <option value="@servicio.ServicioId">@(await Contenido.MostrarAsync("Servicio", servicio.ServicioId, "Nombre", servicio.Nombre, nombreComercial: true)) · @servicio.DuracionMinutos min</option>
+                        }
+                    }
+                </select></div>
+                <button class="button" type="submit">@T["Reprogramar"]</button>
+            </form>
+            }
             <form method="post" asp-action="Completar" asp-route-id="@Model.CitaId">
                 <button class="button" type="submit">@T["Completar servicio"]</button>
             </form>
         }
     </div>
 </section>
+@section Scripts { <script src="~/js/facturacion.js" asp-append-version="true"></script> }

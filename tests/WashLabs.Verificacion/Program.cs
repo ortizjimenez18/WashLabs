@@ -41,6 +41,21 @@ Verificar(ReservaMapper.ToDTO(new EstadoCita { Nombre = "Prueba", ColorHex = "ja
 
 if (args.Contains("--solo-unitarias"))
 {
+    foreach (var (neto, total) in new[] { (14601.77m, 6500m), (8849.56m, 0m), (7079.65m, 0m) })
+    {
+        var descontado = WashLabs.Models.DTOs.CanjeWashPoints.NetoConDescuento(neto, 13m, 10000m);
+        Verificar(WashLabs.Models.DTOs.CanjeWashPoints.TotalLinea(descontado, 13m) == total,
+            $"El beneficio WashPoints conserva el redondeo de IVA y deja un total de {total:0.00}");
+    }
+    var ahora = new DateTime(2026, 12, 6, 23, 55, 0);
+    foreach (var (cliente, plazo) in new[] { (true, TimeSpan.FromHours(24)), (false, TimeSpan.FromMinutes(10)) })
+    {
+        var perfil = cliente ? "Cliente" : "Encargado";
+        Verificar(WashLabs.Models.DTOs.DisponibilidadReserva.DentroDelPlazoDeCancelacion(ahora + plazo, ahora, cliente),
+            $"{perfil}: se permite cancelar justo en el límite");
+        Verificar(!WashLabs.Models.DTOs.DisponibilidadReserva.DentroDelPlazoDeCancelacion(ahora + plazo, ahora.AddSeconds(1), cliente),
+            $"{perfil}: se rechaza un segundo después del límite");
+    }
     foreach (var nombre in new[] { "Lavado exterior", "Limpieza interior", "Lavado completo", "Aromatizante", "Cera", "Microfibra" })
         Verificar(NombreCatalogo.ParaMostrar("A4 Paula - " + nombre) == nombre, "Prefijo exacto eliminado: " + nombre);
     foreach (var nombre in new[] { "Cera", "Edición A4 Paula - Cera", "a4 paula - Cera", "Paula - Cera", "" })
@@ -212,5 +227,6 @@ sealed class CuentaEnMemoria(Usuario usuario) : ICuentaRepository
     public Task<Usuario?> PorCorreoAsync(string correo, CancellationToken ct) => Task.FromResult<Usuario?>(correo == usuario.Correo ? usuario : null);
     public Task<Usuario?> PorIdAsync(int id, CancellationToken ct) => Task.FromResult<Usuario?>(id == usuario.UsuarioId ? usuario : null);
     public Task<string?> RegistrarAsync(Usuario nuevo, CancellationToken ct) => throw new NotSupportedException();
+    public Task<string?> RegistrarEncargadoAsync(Usuario nuevo, int administradorId, CancellationToken ct) => throw new NotSupportedException();
     public Task GuardarClaveAsync(int id, string hash, CancellationToken ct) { usuario.PasswordHash = hash; return Task.CompletedTask; }
 }

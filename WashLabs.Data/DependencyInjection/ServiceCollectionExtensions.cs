@@ -25,6 +25,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IProductoRepository, ProductoRepository>();
         services.AddScoped<IServicioRepository, ServicioRepository>();
         services.AddScoped<IInicioRepository, InicioRepository>();
+        services.AddScoped<DashboardRepository>();
         services.AddScoped<IFacturaRepository, FacturaRepository>();
         services.AddScoped<IReservaRepository, ReservaRepository>();
         services.AddScoped<IOperacionRepository, OperacionRepository>();

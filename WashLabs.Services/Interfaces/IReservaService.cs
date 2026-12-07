@@ -5,7 +5,8 @@ namespace WashLabs.Services.Interfaces;
 public interface IReservaService
 {
     Task<bool> ConfirmarAsync(long id, int clienteId, CancellationToken ct);
-    Task<ReservasHistorialDTO?> ListarAsync(int encargadoId, CancellationToken cancellationToken = default, string? cliente = null, DateOnly? fecha = null);
+    Task<bool> ReprogramarAsync(long id, int usuarioId, DateOnly fecha, TimeOnly hora, CancellationToken ct, int? servicioId = null);
+    Task<ReservasHistorialDTO?> ListarAsync(int encargadoId, CancellationToken cancellationToken = default, string? cliente = null, DateOnly? fecha = null, string? estado = null, string? tipoLavado = null);
     Task<ReservaDTO?> ObtenerAsync(long id, int encargadoId, CancellationToken cancellationToken = default);
     Task<ReservasHistorialDTO> ListarClienteAsync(int clienteId, CancellationToken ct = default);
     Task<ReservaDTO?> ObtenerClienteAsync(long id, int clienteId, CancellationToken ct = default);

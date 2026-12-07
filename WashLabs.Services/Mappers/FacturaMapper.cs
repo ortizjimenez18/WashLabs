@@ -15,7 +15,16 @@ public static class FacturaMapper
             NombreCatalogo.ParaMostrar(d.Descripcion), d.TipoLinea == "P" ? "Producto" : "Servicio", d.PrecioUnitario,
             d.Cantidad, d.Descuento, d.Subtotal ?? 0m, d.Impuesto ?? 0m, d.Total ?? 0m,
             d.DetalleFacturaId, d.ProductoId, d.PorcentajeImpuesto,
-            d.TipoLinea == "P" || d.TipoLinea == "S" && d.ServicioId != factura.Cita?.ServicioId)).ToArray(),
+            Editable: (d.TipoLinea == "P" && !(factura.CanjeSeleccionado?.Modo == "P"
+                && (factura.CanjeSeleccionado.DetalleFacturaId.HasValue
+                    ? factura.CanjeSeleccionado.DetalleFacturaId == d.DetalleFacturaId
+                    : factura.CanjeSeleccionado.ProductoId == d.ProductoId && d.Descuento > 0))
+                || d.TipoLinea == "S" && d.ServicioId != factura.Cita?.ServicioId),
+            EsPremioWashPoints: (factura.CanjeSeleccionado?.Modo is "P" or "S")
+                && (factura.CanjeSeleccionado!.DetalleFacturaId.HasValue
+                    ? factura.CanjeSeleccionado.DetalleFacturaId == d.DetalleFacturaId
+                    : factura.CanjeSeleccionado.Modo == "P" && factura.CanjeSeleccionado.ProductoId == d.ProductoId && d.Descuento > 0
+                        || factura.CanjeSeleccionado.Modo == "S" && factura.CanjeSeleccionado.ServicioId == d.ServicioId && d.Descuento > 0))).ToArray(),
         factura.Subtotal,
         factura.DetallesFactura.GroupBy(d => d.PorcentajeImpuesto).OrderBy(g => g.Key)
             .Select(g => new ImpuestoFacturaDTO(g.Key, g.Sum(d => d.Impuesto ?? 0m))).ToArray(),
@@ -26,5 +35,9 @@ public static class FacturaMapper
         TipoCambio: factura.TipoCambioVenta is > 0 && factura.FechaTipoCambioVenta is { } dia
             ? new TipoCambioVentaDTO(factura.TipoCambioVenta.Value, dia) : null,
         Encargado: factura.EmitidaPorUsuario?.NombreCompleto,
-        TieneCanjeWashPoints: factura.Observaciones == CanjeWashPoints.Concepto);
+        TieneCanjeWashPoints: factura.Observaciones == CanjeWashPoints.Concepto || factura.CanjeSeleccionado is not null)
+        { MetodosPago = factura.PagosFactura.Select(p => p.MetodoPago?.Nombre).OfType<string>().Distinct().ToArray(),
+            BeneficioWashPoints = factura.CanjeSeleccionado is { Estado: < 2 } canje ? canje.Beneficio : null,
+            ModoCanjeWashPoints = factura.CanjeSeleccionado?.Modo,
+            CanjeWashPointsLiberado = factura.CanjeSeleccionado?.Estado == 2 };
 }

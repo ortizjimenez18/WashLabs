@@ -10,6 +10,8 @@ public sealed class ReservaService(IReservaRepository repository) : IReservaServ
 {
     public Task<bool> ConfirmarAsync(long id, int clienteId, CancellationToken ct) =>
         repository.ConfirmarAsync(id, clienteId, DisponibilidadReserva.Ahora, ct);
+    public Task<bool> ReprogramarAsync(long id, int usuarioId, DateOnly fecha, TimeOnly hora, CancellationToken ct, int? servicioId = null) =>
+        repository.ReprogramarAsync(id, usuarioId, fecha, hora, ct, servicioId);
     public async Task<ReservasHistorialDTO> ListarClienteAsync(int clienteId, CancellationToken ct = default) =>
         new("", "", (await repository.ListarClienteAsync(clienteId, ct)).Select(ReservaMapper.ToResumenDTO).ToArray(), true);
     public async Task<ReservaDTO?> ObtenerClienteAsync(long id, int clienteId, CancellationToken ct = default)
@@ -32,11 +34,11 @@ public sealed class ReservaService(IReservaRepository repository) : IReservaServ
                 return new(false, null, errores[^1].ErrorMessage);
         return await repository.CrearAsync(solicitud, encargadoId, creadorId ?? encargadoId, ct);
     }
-    public async Task<ReservasHistorialDTO?> ListarAsync(int encargadoId, CancellationToken cancellationToken = default, string? cliente = null, DateOnly? fecha = null)
+    public async Task<ReservasHistorialDTO?> ListarAsync(int encargadoId, CancellationToken cancellationToken = default, string? cliente = null, DateOnly? fecha = null, string? estado = null, string? tipoLavado = null)
     {
         var encargado = await repository.ObtenerEncargadoAsync(encargadoId, cancellationToken);
         if (encargado is null) return null;
-        var reservas = await repository.ListarAsync(encargadoId, cancellationToken, cliente?.Trim(), fecha);
+        var reservas = await repository.ListarAsync(encargadoId, cancellationToken, cliente?.Trim(), fecha, estado?.Trim(), tipoLavado?.Trim());
         return new(encargado.NombreCompleto, encargado.Sucursal?.Nombre ?? "Todas las sucursales",
             reservas.Select(ReservaMapper.ToResumenDTO).ToArray(), ClienteFiltro: cliente, FechaFiltro: fecha);
     }

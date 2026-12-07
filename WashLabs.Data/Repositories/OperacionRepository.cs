@@ -18,6 +18,7 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
         await context.Vehiculos.AsNoTracking().Where(v => v.Activo && v.Cliente.Activo
             && (!clienteId.HasValue || v.ClienteId == clienteId.Value)).Include(v => v.Cliente)
             .Include(v => v.TarjetasWashPoints).ThenInclude(t => t!.MovimientosWashPoints)
+            .Include(v => v.TarjetasWashPoints).ThenInclude(t => t!.RecompensasWashPoints)
             .OrderBy(v => v.Matricula).AsSplitQuery().ToListAsync(ct);
 
     public async Task<string?> RegistrarVehiculoAsync(Vehiculo vehiculo, CancellationToken ct)
@@ -68,7 +69,9 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
                 || c.EstadoCita.Nombre == "Reprogramada"));
 
     public async Task<IReadOnlyList<int>> VehiculosConCanjeReservadoAsync(int? clienteId, CancellationToken ct) =>
-        await CitasConCanjeReservado(context).Where(c => !clienteId.HasValue || c.ClienteId == clienteId.Value)
+        await context.Citas.Where(c => (!clienteId.HasValue || c.ClienteId == clienteId.Value)
+            && (CitasConCanjeReservado(context).Any(legado => legado.CitaId == c.CitaId)
+                || c.Facturas != null && c.Facturas.CanjeSeleccionado != null && c.Facturas.CanjeSeleccionado.Estado == 0))
             .Select(c => c.VehiculoId).Distinct().ToListAsync(ct);
 
     public async Task<IReadOnlyList<CategoriaAsistente>> CategoriasAsistenteAsync(CancellationToken ct) =>
@@ -100,7 +103,7 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
                 return await citas.AnyAsync(c => c.EstadoCitaId == estado.Value
                     && context.Facturas.Any(f => f.CitaId == id && f.TipoDocumento == "FACTURA"), ct);
             var cita = await citas.AsNoTracking().SingleAsync(ct);
-            var factura = await context.Facturas.Include(f => f.DetallesFactura).Include(f => f.EstadoFactura)
+            var factura = await context.Facturas.Include(f => f.DetallesFactura).Include(f => f.EstadoFactura).Include(f => f.CanjeSeleccionado)
                 .SingleOrDefaultAsync(f => f.CitaId == id, ct);
             if (factura is null || factura.TipoDocumento != "PROFORMA" || factura.EstadoFactura.Nombre != "Proforma"
                 || factura.ClienteId != cita.ClienteId || factura.SucursalId != cita.SucursalId
@@ -109,7 +112,7 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
                 await transaction.RollbackAsync(ct);
                 return false;
             }
-            var canje = factura.Observaciones == CanjeWashPoints.Concepto;
+            var canje = factura.Observaciones == CanjeWashPoints.Concepto || factura.CanjeSeleccionado is not null;
             await FacturaRepository.ActualizarTotalesAsync(context, factura, ct);
             var estadoFactura = canje && factura.Total == 0m ? "Completada" : "Pendiente";
             factura.EstadoFacturaId = await context.EstadosFactura.Where(e => e.Nombre == estadoFactura)
@@ -119,7 +122,38 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
             factura.EmitidaPorUsuarioId = encargadoId;
             factura.TipoCambioVenta = tipoCambio?.Valor;
             factura.FechaTipoCambioVenta = tipoCambio?.Fecha;
-            if (!await context.MovimientosWashPoints.AnyAsync(m => m.CitaId == id && m.TipoMovimiento == "ACUMULA", ct))
+            if (factura.CanjeSeleccionado is { } seleccion)
+            {
+                await context.Vehiculos.Where(v => v.VehiculoId == cita.VehiculoId)
+                    .ExecuteUpdateAsync(s => s.SetProperty(v => v.Activo, v => v.Activo), ct);
+                if (!await CanjesFacturaRepository.ConsumirAsync(context, seleccion, id, ct)) return false;
+            }
+            else if (canje)
+            {
+                await context.Vehiculos.Where(v => v.VehiculoId == cita.VehiculoId)
+                    .ExecuteUpdateAsync(s => s.SetProperty(v => v.Activo, v => v.Activo), ct);
+                var tarjeta = await context.TarjetasWashPoints.SingleOrDefaultAsync(t => t.VehiculoId == cita.VehiculoId, ct);
+                if (tarjeta is null) return false;
+                var configuracion = await ConfiguracionPuntosAsync(ct);
+                var meta = configuracion?.MetaLavados ?? CanjeWashPoints.Meta;
+                await CanjesFacturaRepository.AsegurarRecompensasAsync(context, tarjeta, meta,
+                    configuracion?.DescripcionRecompensa ?? CanjeWashPoints.Servicio, ct);
+                var recompensa = await context.RecompensasWashPoints.Where(r => r.TarjetaWashPointsId == tarjeta.TarjetaWashPointsId
+                    && r.Estado == "DISPONIBLE").OrderBy(r => r.Ciclo).FirstOrDefaultAsync(ct);
+                if (recompensa is null) return false;
+                recompensa.Estado = "CANJEADA";
+                recompensa.FechaCanje = DisponibilidadReserva.Ahora;
+                tarjeta.RecompensaDisponible = await context.RecompensasWashPoints.AnyAsync(r => r.TarjetaWashPointsId == tarjeta.TarjetaWashPointsId
+                    && r.Estado == "DISPONIBLE" && r.Ciclo != recompensa.Ciclo, ct);
+                tarjeta.FechaActualizacion = DisponibilidadReserva.Ahora;
+                context.MovimientosWashPoints.Add(new MovimientoWashPoints
+                {
+                    TarjetaWashPointsId = tarjeta.TarjetaWashPointsId, CitaId = id, Ciclo = recompensa.Ciclo,
+                    TipoMovimiento = "CANJE", Cantidad = -meta, Descripcion = CanjeWashPoints.Concepto,
+                    Fecha = DisponibilidadReserva.Ahora
+                });
+            }
+            else if (!await context.MovimientosWashPoints.AnyAsync(m => m.CitaId == id && m.TipoMovimiento == "ACUMULA", ct))
             {
                 // UPDATE toma un bloqueo exclusivo incluso si la tarjeta todavía no existe.
                 await context.Vehiculos.Where(v => v.VehiculoId == cita.VehiculoId)
@@ -131,20 +165,14 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
                     context.TarjetasWashPoints.Add(tarjeta);
                 }
                 var configuracion = await ConfiguracionPuntosAsync(ct);
-                if (canje)
-                {
-                    var meta = configuracion?.MetaLavados ?? 10;
-                    tarjeta.LavadosAcumulados = Math.Max(0, tarjeta.LavadosAcumulados - meta);
-                    tarjeta.CicloActual = checked(tarjeta.CicloActual + 1);
-                }
-                else
-                {
-                    tarjeta.LavadosAcumulados = checked(tarjeta.LavadosAcumulados + 1);
-                    context.MovimientosWashPoints.Add(new MovimientoWashPoints {
-                        TarjetaWashPoints = tarjeta, CitaId = id, TipoMovimiento = "ACUMULA", Cantidad = 1,
-                        Ciclo = tarjeta.CicloActual, Descripcion = "Lavado por cita completada" });
-                }
-                tarjeta.RecompensaDisponible = configuracion is not null && tarjeta.LavadosAcumulados >= configuracion.MetaLavados;
+                tarjeta.LavadosAcumulados = checked(tarjeta.LavadosAcumulados + 1);
+                context.MovimientosWashPoints.Add(new MovimientoWashPoints {
+                    TarjetaWashPoints = tarjeta, CitaId = id, TipoMovimiento = "ACUMULA", Cantidad = 1,
+                    Ciclo = tarjeta.CicloActual, Descripcion = "Lavado por cita completada" });
+                if (configuracion is not null)
+                    await CanjesFacturaRepository.AsegurarRecompensasAsync(context, tarjeta, configuracion.MetaLavados,
+                        configuracion.DescripcionRecompensa, ct);
+                else tarjeta.RecompensaDisponible = false;
                 tarjeta.FechaActualizacion = DateTime.Now;
             }
             await context.SaveChangesAsync(ct);
@@ -168,7 +196,8 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
     public async Task<bool> AsignarVehiculoAsync(long citaId, int vehiculoId, int encargadoId, CancellationToken ct)
     {
         var cambiadas = await context.Citas.Where(c => c.CitaId == citaId && c.Cliente.Activo
-            && (c.VehiculoId == vehiculoId || c.Facturas == null || c.Facturas.Observaciones != CanjeWashPoints.Concepto)
+            && (c.VehiculoId == vehiculoId || c.Facturas == null || c.Facturas.Observaciones != CanjeWashPoints.Concepto
+                && c.Facturas.CanjeSeleccionado == null)
             && (c.EstadoCita.Nombre == "Pendiente" || c.EstadoCita.Nombre == "Confirmada" || c.EstadoCita.Nombre == "Reprogramada")
             && context.Usuarios.Any(u => u.UsuarioId == encargadoId && u.Activo && (u.Rol.Nombre == "Administrador"
                 || u.Rol.Nombre == "Encargado" && u.Sucursal != null && u.Sucursal.Activa && u.SucursalId == c.SucursalId))
@@ -183,17 +212,27 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
         try
         {
             var estado = await context.EstadosCita.Where(e => e.Nombre == "Cancelada").Select(e => e.EstadoCitaId).SingleAsync(ct);
+            var ahora = DisponibilidadReserva.Ahora;
+            var limiteCliente = DisponibilidadReserva.LimiteCancelacion(ahora, cliente: true);
+            var limiteEncargado = DisponibilidadReserva.LimiteCancelacion(ahora, cliente: false);
+            var fechaCliente = DateOnly.FromDateTime(limiteCliente);
+            var horaCliente = TimeOnly.FromDateTime(limiteCliente);
+            var fechaEncargado = DateOnly.FromDateTime(limiteEncargado);
+            var horaEncargado = TimeOnly.FromDateTime(limiteEncargado);
             var citas = context.Citas.Where(c => c.CitaId == id && context.Usuarios.Any(u => u.UsuarioId == usuarioId && u.Activo
-                && (u.Rol.Nombre == "Administrador" || u.Rol.Nombre == "Cliente" && u.UsuarioId == c.ClienteId
-                    || u.Rol.Nombre == "Encargado" && u.SucursalId == c.SucursalId && u.Sucursal!.Activa)));
+                && (u.Rol.Nombre == "Cliente" && u.UsuarioId == c.ClienteId &&
+                    (c.Fecha > fechaCliente || c.Fecha == fechaCliente && c.HoraInicio >= horaCliente)
+                    || u.Rol.Nombre == "Encargado" && u.SucursalId == c.SucursalId && u.Sucursal!.Activa &&
+                    (c.Fecha > fechaEncargado || c.Fecha == fechaEncargado && c.HoraInicio >= horaEncargado))));
             var cambiadas = await citas.Where(c => c.EstadoCita.Nombre == "Pendiente" || c.EstadoCita.Nombre == "Confirmada"
                 || c.EstadoCita.Nombre == "Reprogramada").ExecuteUpdateAsync(s => s.SetProperty(c => c.EstadoCitaId, estado)
-                    .SetProperty(c => c.FechaActualizacion, DateTime.Now), ct);
+                    .SetProperty(c => c.FechaActualizacion, ahora), ct);
             if (cambiadas == 0) return await citas.AnyAsync(c => c.EstadoCitaId == estado, ct);
-            var factura = await context.Facturas.SingleOrDefaultAsync(f => f.CitaId == id, ct);
+            var factura = await context.Facturas.Include(f => f.CanjeSeleccionado).SingleOrDefaultAsync(f => f.CitaId == id, ct);
             if (factura is not null)
             {
                 if (factura.TipoDocumento != "PROFORMA") return false;
+                if (factura.CanjeSeleccionado is { Estado: 0 } canje) canje.Estado = 2;
                 factura.EstadoFacturaId = await context.EstadosFactura.Where(e => e.Nombre == "Anulada").Select(e => e.EstadoFacturaId).SingleAsync(ct);
             }
             await context.SaveChangesAsync(ct);

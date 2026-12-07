@@ -2,6 +2,7 @@
 @{ ViewData["Title"] = "WashPoints"; }
 <section class="shell page-heading"><p class="eyebrow">@T["WASHLABS / FIDELIZACIÓN"]</p><h1>@T["Tarjeta WashPoints"]</h1><p class="lede">@T["El progreso de cada vehículo, identificado por su matrícula."]</p></section>
 <section class="shell history-section">
+    @if (TempData["Mensaje"] is string mensaje) { <p class="notice" role="status">@T[mensaje]</p> }
     <form method="get" asp-action="Index" class="filters points-filter"><div><label for="clienteId">@T["Cliente"]</label><select id="clienteId" name="clienteId" required><option value="">@T["Selecciona un cliente"]</option>@foreach (var cliente in Model.Clientes) { <option value="@cliente.ClienteId" selected="@(Model.ClienteId == cliente.ClienteId)">@cliente.Nombre</option> }</select></div><button class="button" type="submit">@T["Consultar tarjetas"]</button></form>
     @if (!Model.ClienteId.HasValue) { <p class="muted selection-hint">@T["Selecciona un cliente para consultar las tarjetas de sus vehículos."]</p> }
     else if (Model.Puntos.Count == 0) { <div class="empty-state"><h2>@T["Este cliente no tiene vehículos registrados."]</h2><a class="button" asp-controller="Vehiculos" asp-action="Crear">@T["Registrar vehículo"]</a></div> }
@@ -17,19 +18,81 @@
                 </div>
                 @if (puntos.CanjeReservado)
                 {
-                    <p class="loyalty-remaining">@T["Tienes un Wash Express reservado con WashPoints. Los lavados se descuentan al emitir la factura."]</p>
+                    <p class="loyalty-remaining">@T["Tenés una recompensa reservada. Se canjea al finalizar la operación."]</p>
                 }
                 else if (puntos.RecompensaDisponible)
                 {
-                    <p class="loyalty-remaining">@T["Tienes un Wash Express gratis. El descuento se aplica al reservar ese servicio para esta matrícula."]</p>
+                    @if (User.IsInRole("Cliente"))
+                    {
+                        var campoProductos = $"premios-productos-{puntos.Vehiculo.VehiculoId}";
+                        var campoServicios = $"premios-servicios-{puntos.Vehiculo.VehiculoId}";
+                        <p class="loyalty-remaining">@T["Recompensa disponible"]</p>
+                        <details class="loyalty-claim">
+                            <summary class="button">@T["Reclamar recompensa"]</summary>
+                            <form method="get" asp-action="Elegir" class="washpoints-choice" data-washpoints-choice>
+                                <input type="hidden" name="vehiculoId" value="@puntos.Vehiculo.VehiculoId" />
+                                <fieldset>
+                                    <legend>@T["Elegí tu recompensa"]</legend>
+                                    <label><input type="radio" name="modo" value="P" required /> @T["Producto de regalo"]</label>
+                                    <label><input type="radio" name="modo" value="S" required /> @T["Lavado de regalo"]</label>
+                                    <label><input type="radio" name="modo" value="D" required /> @T["Descuento sobre la factura"]</label>
+                                    <div data-washpoints-opcion="P" hidden>
+                                        <label for="@campoProductos">@T["Elegí el producto de regalo"]</label>
+                                        <select id="@campoProductos" name="premio" disabled>
+                                            <option value="">@T["Seleccioná un premio disponible."]</option>
+                                            @foreach (var premio in Model.Premios.Where(p => p.Tipo == "Producto"))
+                                            {
+                                                var id = int.Parse(premio.Codigo[2..], CultureInfo.InvariantCulture);
+                                                var nombre = await Contenido.MostrarAsync(premio.Tipo, id, "Nombre", premio.Nombre, nombreComercial: true);
+                                                <option value="@($"{premio.Codigo}|")">@nombre · ₡ @premio.Valor.ToString("N2", CultureInfo.GetCultureInfo("es-CR"))</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div data-washpoints-opcion="S" hidden>
+                                        <label for="@campoServicios">@T["Elegí el lavado de regalo"]</label>
+                                        <select id="@campoServicios" name="premio" disabled>
+                                            <option value="">@T["Seleccioná un premio disponible."]</option>
+                                            @foreach (var premio in Model.Premios.Where(p => p.Tipo == "Servicio"))
+                                            {
+                                                var id = int.Parse(premio.Codigo[2..], CultureInfo.InvariantCulture);
+                                                var nombre = await Contenido.MostrarAsync(premio.Tipo, id, "Nombre", premio.Nombre, nombreComercial: true);
+                                                <option value="@($"{premio.Codigo}|{premio.SucursalId}")">@nombre · ₡ @premio.Valor.ToString("N2", CultureInfo.GetCultureInfo("es-CR")) · @premio.Sucursal</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </fieldset>
+                                <div class="detail-actions" data-washpoints-accion="P" hidden>
+                                    <button class="button" name="compra" value="true">@T["Añadir a Facturación"]</button>
+                                </div>
+                                <div class="detail-actions" data-washpoints-accion="S" hidden>
+                                    <button class="button" name="compra" value="false">@T["Reservar lavado de regalo"]</button>
+                                </div>
+                                <div class="detail-actions" data-washpoints-accion="D" hidden>
+                                    <button class="button" name="compra" value="false">@T["Aplicar a una reserva"]</button>
+                                    <button class="button" name="compra" value="true">@T["Aplicar a una compra"]</button>
+                                </div>
+                            </form>
+                        </details>
+                    }
+                    else { <p class="loyalty-remaining">@T["Recompensa disponible"]</p> }
                 }
                 else if (faltantes > 0)
                 {
-                    <p class="loyalty-remaining">@T["Faltan {0} lavados para obtener un Wash Express gratis.", faltantes]</p>
+                    <p class="loyalty-remaining">@T["Faltan {0} lavados para elegir una recompensa.", faltantes]</p>
                 }
                 <details><summary>@T["Registro de lavados"]</summary>
                 @if (puntos.Movimientos.Count == 0) { <p class="muted">@T["Este vehículo aún no tiene lavados completados."]</p> }
-                else { <ul class="wash-history">@foreach (var movimiento in puntos.Movimientos) { <li><time datetime="@movimiento.Fecha.ToString("s")">@movimiento.Fecha.ToString("g", CultureInfo.CurrentUICulture)</time><span>@T["Cita #{0}", movimiento.CitaId]</span><strong>+@movimiento.Cantidad</strong></li> }</ul> }
+                else
+                {
+                    <ul class="wash-history">
+                        @foreach (var movimiento in puntos.Movimientos)
+                        {
+                            <li><time datetime="@movimiento.Fecha.ToString("s")">@movimiento.Fecha.ToString("g", CultureInfo.CurrentUICulture)</time>
+                                <span>@(movimiento.EsCanje ? T["Canje WashPoints"] : T["Cita #{0}", movimiento.CitaId.GetValueOrDefault()])</span>
+                                <strong>@movimiento.Cantidad.ToString("+0;-0;0", CultureInfo.CurrentUICulture)</strong></li>
+                        }
+                    </ul>
+                }
                 </details>
             </div>
         </article>

@@ -9,6 +9,14 @@
         <form method="get" asp-action="Index" class="filters">
             <div><label for="cliente">@T["Cliente"]</label><input name="cliente" id="cliente" type="search" value="@Model.ClienteFiltro" /></div>
             <div><label for="fecha">@T["Fecha"]</label><input name="fecha" id="fecha" type="date" value="@Model.FechaFiltro?.ToString("yyyy-MM-dd")" /></div>
+            <div><label for="estado">@T["Estado"]</label><input name="estado" id="estado" type="search" value="@Context.Request.Query["estado"]" /></div>
+            <div><label for="tipoLavado">@T["Tipo de lavado"]</label><select name="tipoLavado" id="tipoLavado">
+                <option value="">@T["Todos"]</option>
+                @foreach (var (codigo, nombre) in new[] { ("EXTERIOR", "Exterior"), ("INTERIOR", "Interior"), ("COMPLETO", "Completo"), ("PROTECCION", "Protección") })
+                {
+                    <option value="@codigo" selected="@(Context.Request.Query["tipoLavado"] == codigo)">@T[nombre]</option>
+                }
+            </select></div>
             <button class="button" type="submit">@T["Filtrar"]</button>
             <a asp-action="Index" class="text-link">@T["Limpiar filtros"]</a>
         </form>
@@ -25,7 +33,7 @@
                 <article class="record-card">
                     <dl><dt>@T["Fecha y hora"]</dt><dd>@reserva.Fecha.ToString("d", CultureInfo.CurrentUICulture) · @reserva.HoraInicio.ToString("HH:mm")</dd></dl>
                     <dl><dt>@T["Cliente"]</dt><dd>@reserva.Cliente</dd></dl>
-                    <dl><dt>@T["Servicio"]</dt><dd>@reserva.Servicio</dd></dl>
+                    <dl><dt>@T["Servicio"]</dt><dd>@(await Contenido.MostrarAsync("Servicio", reserva.ServicioId, "Nombre", reserva.Servicio, nombreComercial: true))</dd></dl>
                     <dl><dt>@T["Estado"]</dt><dd><partial name="_EstadoReserva" model="reserva.Estado" /></dd></dl>
                     <a class="record-link" asp-action="Detalle" asp-route-id="@reserva.CitaId" aria-label="@T["Ver reserva {0}", reserva.CitaId]">@T["Ver detalle"] </a>
                 </article>

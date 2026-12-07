@@ -13,8 +13,8 @@ internal static class PruebasIntegracionFacturacion
     {
         var cadena = Environment.GetEnvironmentVariable("WASHLABS_TEST_CONNECTION")
             ?? throw new InvalidOperationException("Configura WASHLABS_TEST_CONNECTION.");
-        if (new SqlConnectionStringBuilder(cadena).InitialCatalog != "WashLabs_Pruebas_Avance3")
-            throw new InvalidOperationException("Solo se permite la base aislada WashLabs_Pruebas_Avance3.");
+        if (new SqlConnectionStringBuilder(cadena).InitialCatalog is not ("WashLabs_Pruebas_Avance3" or "WashLabs_AvanceFinal_Demo"))
+            throw new InvalidOperationException("Solo se permiten las bases demo WashLabs_Pruebas_Avance3 o WashLabs_AvanceFinal_Demo.");
         DbContextOptionsBuilder<WashLabsDbContext> Opciones() => new DbContextOptionsBuilder<WashLabsDbContext>()
             .UseSqlServer(cadena, s => s.UseCompatibilityLevel(150));
         WashLabsDbContext Contexto() => new(Opciones().Options);
@@ -70,7 +70,7 @@ internal static class PruebasIntegracionFacturacion
             return await new ReservaService(new ReservaRepository(ctx)).CrearAsync(solicitud, actor ?? cliente.UsuarioId);
         }
         async Task<Factura> Documento(long citaId) => await db.Facturas.AsNoTracking().Include(f => f.DetallesFactura)
-            .Include(f => f.EstadoFactura).SingleAsync(f => f.CitaId == citaId);
+            .Include(f => f.EstadoFactura).Include(f => f.CanjeSeleccionado).SingleAsync(f => f.CitaId == citaId);
         async Task<bool> Completar(long id, int? actor = null)
         {
             await using var ctx = Contexto();
@@ -208,33 +208,138 @@ internal static class PruebasIntegracionFacturacion
         async Task<WashPointsVehiculoDTO> Tarjeta() =>
             (await new OperacionService(new OperacionRepository(db)).WashPointsAsync(default, cliente.UsuarioId))
                 .Single(t => t.Vehiculo.VehiculoId == vehiculo.VehiculoId);
-        async Task<long> ReservarExpress(int dia)
+        async Task<long> ReservarExpress(int dia, bool elegir = false)
         {
             var expressSolicitud = Solicitud(dia);
             expressSolicitud.ServicioId = express.ServicioId;
+            if (elegir) expressSolicitud.Recompensa = $"S:{express.ServicioId}";
             var resultado = await Crear(expressSolicitud);
             return resultado.CitaId ?? throw new InvalidOperationException(resultado.Error);
         }
+        Verificar((await Tarjeta()) is { Lavados: 9, RecompensaDisponible: false },
+            "Con nueve lavados todavía no se ofrece recompensa");
         var noveno = await ReservarExpress(11);
         Verificar((await Documento(noveno)).DetallesFactura.Single().Descuento == 0m && await Completar(noveno)
-            && (await Tarjeta()).RecompensaDisponible, "Con nueve lavados el Wash Express se cobra y acredita el décimo");
-        var canjeCancelado = await ReservarExpress(12);
+            && (await Tarjeta()) is { RecompensaDisponible: true, Lavados: 0 },
+            "El décimo lavado desbloquea recompensa y reinicia el ciclo a cero");
+        var canjeCancelado = await ReservarExpress(12, elegir: true);
         var proformaCanje = await Documento(canjeCancelado);
-        Verificar(proformaCanje.Observaciones == CanjeWashPoints.Concepto && proformaCanje.Total == 0m
-            && (await Tarjeta()) is { CanjeReservado: true, Lavados: 10 }, "La proforma reserva el descuento sin consumir los lavados");
+        Verificar(proformaCanje.CanjeSeleccionado is { Estado: 0 } && proformaCanje.Total == 0m
+            && (await Tarjeta()) is { CanjeReservado: true, Lavados: 0 }, "La proforma reserva recompensa sin alterar el nuevo ciclo");
+        Verificar(await Producto(proformaCanje.FacturaId, productoA.ProductoId, 1)
+            && (await Documento(canjeCancelado)).DetallesFactura.Single(d => d.ProductoId == productoA.ProductoId) is { Descuento: 0m, Total: > 0m }
+            && (await Documento(canjeCancelado)).DetallesFactura.Single(d => d.ServicioId == express.ServicioId) is { Descuento: > 0m, Total: 0m },
+            "El lavado de regalo se limita al servicio y el producto agregado conserva su precio");
         var segundaExpress = await ReservarExpress(13);
-        Verificar((await Documento(segundaExpress)).DetallesFactura.Single().Descuento == 0m,
-            "Un canje pendiente no se duplica en otra proforma");
+        Verificar((await Documento(segundaExpress)).DetallesFactura.Single().Descuento == 0m && await Completar(segundaExpress)
+            && (await Tarjeta()) is { Lavados: 1, CanjeReservado: true },
+            "El lavado posterior se acumula en ciclo nuevo mientras la recompensa anterior está reservada");
         await using (var ctx = Contexto())
             Verificar(await new OperacionRepository(ctx).CancelarCitaAsync(canjeCancelado, cliente.UsuarioId, default)
-                && (await Tarjeta()).RecompensaDisponible, "Cancelar libera la recompensa");
-        var canje = await ReservarExpress(14);
+                && (await Tarjeta()) is { RecompensaDisponible: true, Lavados: 1 },
+                "Cancelar libera recompensa y conserva lavado del ciclo siguiente");
+        var canje = await ReservarExpress(14, elegir: true);
         Verificar(await Completar(canje) && await Completar(canje) && await Movimientos(canje) == 0
-            && (await Tarjeta()) is { Lavados: 0, CanjeReservado: false }, "Facturar consume el canje una sola vez");
+            && (await Tarjeta()) is { Lavados: 1, CanjeReservado: false }, "Facturar consume una recompensa y conserva avance del nuevo ciclo");
         var facturaCanje = await Documento(canje);
         Verificar(facturaCanje.TipoDocumento == "FACTURA" && facturaCanje.EstadoFactura.Nombre == "Completada"
             && facturaCanje.Total == 0m && facturaCanje.DetallesFactura.Single() is { Descuento: > 0m, Impuesto: 0m },
             "El 100 % de descuento se conserva con IVA cero en la factura");
+
+        var vehiculoPremio = new Vehiculo { ClienteId = cliente.UsuarioId, Matricula = "TSP" + marca.ToUpperInvariant(),
+            Marca = "Pruebas", Modelo = "Regalo", CategoriaTamano = "MEDIANO", Activo = true };
+        var tarjetaPremio = new TarjetaWashPoints { Vehiculo = vehiculoPremio, CicloActual = 2, RecompensaDisponible = true };
+        db.TarjetasWashPoints.Add(tarjetaPremio);
+        await db.SaveChangesAsync();
+        db.RecompensasWashPoints.Add(new RecompensaWashPoints { TarjetaWashPointsId = tarjetaPremio.TarjetaWashPointsId,
+            Ciclo = 1, Descripcion = "Prueba", Estado = "DISPONIBLE", FechaGeneracion = DisponibilidadReserva.Ahora });
+        productoB.Precio = CanjeWashPoints.Limite;
+        await db.SaveChangesAsync();
+        var compraPremio = new EmitirFacturaDTO { ClienteId = cliente.UsuarioId, SucursalId = tarifa.SucursalId,
+            VehiculoCanjeId = vehiculoPremio.VehiculoId, Recompensa = $"P:{productoB.ProductoId}",
+            Lineas = [new() { Articulo = $"P:{productoB.ProductoId}", Cantidad = 2 }] };
+        productoB.Precio = CanjeWashPoints.Limite + 0.01m;
+        await db.SaveChangesAsync();
+        Verificar(await new FacturaRepository(db).EmitirAsync(compraPremio, cliente.UsuarioId, null, default) is null,
+            "Producto de regalo con precio superior a ₡10 000 rechazado en servidor");
+        productoB.Precio = CanjeWashPoints.Limite;
+        productoB.Activo = false;
+        await db.SaveChangesAsync();
+        var compraInactiva = new EmitirFacturaDTO { ClienteId = cliente.UsuarioId, SucursalId = tarifa.SucursalId,
+            VehiculoCanjeId = vehiculoPremio.VehiculoId, Recompensa = compraPremio.Recompensa,
+            Lineas = compraPremio.Lineas };
+        Verificar(await new FacturaRepository(db).EmitirAsync(compraInactiva, cliente.UsuarioId, null, default) is null,
+            "Producto de regalo inactivo rechazado en servidor");
+        productoB.Activo = true;
+        await db.SaveChangesAsync();
+        var compraRegaloId = await new FacturaRepository(db).EmitirAsync(compraPremio, cliente.UsuarioId, null, default);
+        Verificar(compraRegaloId.HasValue, "Producto de regalo con valor exacto de ₡10 000 aceptado");
+        var compraRegalo = await db.Facturas.AsNoTracking().Include(f => f.DetallesFactura)
+            .Include(f => f.CanjeSeleccionado).SingleAsync(f => f.FacturaId == compraRegaloId);
+        Verificar(compraRegalo.DetallesFactura.Count == 2
+            && compraRegalo.DetallesFactura.Single(d => d.Descuento > 0) is { Cantidad: 1, PrecioUnitario: 10000m, Descuento: 10000m, Total: 0m }
+            && compraRegalo.DetallesFactura.Single(d => d.Descuento == 0) is { Cantidad: 2, PrecioUnitario: 10000m, Total: 22600m }
+            && compraRegalo.CanjeSeleccionado is { Estado: 1, Modo: "P" },
+            "Unidad regalada queda en línea separada a ₡0 y las dos unidades iguales se cobran completas");
+        Verificar(await new FacturaRepository(db).EmitirAsync(compraPremio, cliente.UsuarioId, null, default) == compraRegaloId,
+            "Reintentar la misma emisión devuelve el documento original sin duplicar canje");
+
+        var vehiculoDescuento = new Vehiculo { ClienteId = cliente.UsuarioId, Matricula = "TSD" + marca.ToUpperInvariant(),
+            Marca = "Pruebas", Modelo = "Descuento", CategoriaTamano = "MEDIANO", Activo = true };
+        var tarjetaDescuento = new TarjetaWashPoints { Vehiculo = vehiculoDescuento, CicloActual = 2, RecompensaDisponible = true };
+        db.TarjetasWashPoints.Add(tarjetaDescuento);
+        await db.SaveChangesAsync();
+        db.RecompensasWashPoints.Add(new RecompensaWashPoints { TarjetaWashPointsId = tarjetaDescuento.TarjetaWashPointsId,
+            Ciclo = 1, Descripcion = "Prueba", Estado = "DISPONIBLE", FechaGeneracion = DisponibilidadReserva.Ahora });
+        productoA.Precio = 15000m;
+        tarifa.PrecioSucursal = 1500m;
+        await db.SaveChangesAsync();
+        var compraMixta = new EmitirFacturaDTO { ClienteId = cliente.UsuarioId, SucursalId = tarifa.SucursalId,
+            VehiculoCanjeId = vehiculoDescuento.VehiculoId, Recompensa = "D", Lineas = [
+                new() { Articulo = $"P:{productoA.ProductoId}", Cantidad = 1 },
+                new() { Articulo = $"S:{servicio.ServicioId}", Cantidad = 1 }] };
+        var compraMixtaId = await new FacturaRepository(db).EmitirAsync(compraMixta, cliente.UsuarioId, null, default);
+        var facturaMixtaWP = await db.Facturas.AsNoTracking().Include(f => f.DetallesFactura)
+            .Include(f => f.CanjeSeleccionado).SingleOrDefaultAsync(f => f.FacturaId == compraMixtaId);
+        Verificar(facturaMixtaWP is { Total: 8645m } && facturaMixtaWP.CanjeSeleccionado is { Modo: "D", Beneficio: 10000m, Estado: 1 }
+            && facturaMixtaWP.DetallesFactura.Count == 2 && facturaMixtaWP.DetallesFactura.Any(d => d.Descuento > 0)
+            && facturaMixtaWP.DetallesFactura.Any(d => d.TipoLinea == "P") && facturaMixtaWP.DetallesFactura.Any(d => d.TipoLinea == "S"),
+            "El descuento de ₡10 000 se aplica sobre la factura mixta recalculada en servidor");
+
+        var vehiculoBorrador = new Vehiculo { ClienteId = cliente.UsuarioId, Matricula = "TSB" + marca.ToUpperInvariant(),
+            Marca = "Pruebas", Modelo = "Borrador", CategoriaTamano = "MEDIANO", Activo = true };
+        var tarjetaBorrador = new TarjetaWashPoints { Vehiculo = vehiculoBorrador, CicloActual = 2, RecompensaDisponible = true };
+        db.TarjetasWashPoints.Add(tarjetaBorrador);
+        await db.SaveChangesAsync();
+        db.RecompensasWashPoints.Add(new RecompensaWashPoints { TarjetaWashPointsId = tarjetaBorrador.TarjetaWashPointsId,
+            Ciclo = 1, Descripcion = "Prueba", Estado = "DISPONIBLE", FechaGeneracion = DisponibilidadReserva.Ahora });
+        await db.SaveChangesAsync();
+        var reservaBorrador = Solicitud(15);
+        reservaBorrador.VehiculoId = vehiculoBorrador.VehiculoId;
+        var creadaBorrador = await Crear(reservaBorrador);
+        var canjeProformaId = await new FacturaRepository(db).ReservarPremioProformaAsync(
+            cliente.UsuarioId, vehiculoBorrador.VehiculoId, productoB.ProductoId, default);
+        Verificar(creadaBorrador.Exito && canjeProformaId.HasValue,
+            "Añadir producto desde WashPoints vincula el regalo a la proforma abierta del vehículo");
+        var proformaRegaloId = canjeProformaId!.Value;
+        var proformaRegalo = await db.Facturas.AsNoTracking().Include(f => f.DetallesFactura).Include(f => f.CanjeSeleccionado)
+            .SingleAsync(f => f.FacturaId == proformaRegaloId);
+        Verificar(proformaRegalo.DetallesFactura.Count == 2 && proformaRegalo.CanjeSeleccionado is { Estado: 0, Modo: "P" }
+            && proformaRegalo.DetallesFactura.Single(d => d.Descuento > 0) is { Cantidad: 1, Total: 0m }
+            && proformaRegalo.DetallesFactura.Single(d => d.TipoLinea == "S").Descuento == 0m,
+            "La proforma conserva servicio pagado y añade una unidad de regalo aparte");
+        Verificar(await Producto(proformaRegaloId, productoB.ProductoId, 2), "Agregar dos unidades pagadas del mismo producto premiado");
+        var detalleRegalo = await db.DetallesFactura.AsNoTracking().Where(d => d.FacturaId == proformaRegaloId && d.Descuento > 0)
+            .Select(d => d.DetalleFacturaId).SingleAsync();
+        var trasAgregar = await db.DetallesFactura.AsNoTracking().Where(d => d.FacturaId == proformaRegaloId).ToListAsync();
+        Verificar(trasAgregar.Count == 3 && trasAgregar.Single(d => d.Descuento > 0) is { Cantidad: 1, Total: 0m }
+            && trasAgregar.Single(d => d.ProductoId == productoB.ProductoId && d.Descuento == 0) is { Cantidad: 2, Total: 22600m },
+            "Aumentar el producto repetido no multiplica ni mezcla la unidad gratis");
+        Verificar(await new FacturaRepository(db).QuitarProductoAsync(proformaRegaloId, detalleRegalo, encargado.UsuarioId, default)
+            && await db.RecompensasWashPoints.AnyAsync(r => r.TarjetaWashPointsId == tarjetaBorrador.TarjetaWashPointsId
+                && r.Ciclo == 1 && r.Estado == "DISPONIBLE")
+            && !await db.DetallesFactura.AnyAsync(d => d.DetalleFacturaId == detalleRegalo),
+            "Quitar el regalo libera la recompensa y elimina su línea sin borrar lavados");
 
         var otraSucursal = new Sucursal { Nombre = "TST otra sucursal " + marca, Descripcion = "Prueba", Telefono = "00000000",
             Correo = "tst" + marca + "@example.invalid", Direccion = "Prueba", Activa = true };
@@ -285,7 +390,7 @@ internal static class PruebasIntegracionFacturacion
         var catalogo = new ProductoService(new ProductoRepository(db));
         Verificar((await catalogo.ListarAsync(null, null)).Any(p => p.ProductoId == productoA.ProductoId)
             && (await catalogo.ObtenerAsync(productoB.ProductoId))?.Precio == productoB.Precio, "Catálogo y detalle de productos sin regresiones");
-        Console.WriteLine($"Total integración: {total} pruebas. Datos TST conservados exclusivamente en WashLabs_Pruebas_Avance3.");
+        Console.WriteLine($"Total integración: {total} pruebas. Datos TST conservados exclusivamente en la base de demostración seleccionada.");
     }
 
     private sealed class FallarDocumento(bool creacion) : SaveChangesInterceptor

@@ -16,6 +16,7 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true)
 // i18n: registra los localizadores y busca las traducciones en la carpeta Resources.
 // IStringLocalizer<Textos> utiliza Resources/Localization.Textos.<cultura>.resx.
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddScoped<ContenidoOficial>();
 // Centraliza los idiomas admitidos y la lectura de la preferencia desde la cookie.
 builder.Services.Configure<RequestLocalizationOptions>(Idiomas.Configurar);
 

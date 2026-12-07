@@ -20,7 +20,7 @@ h3 { font-family:'Segoe UI',Arial,sans-serif; letter-spacing:-.5px; }
 .nav-dropdown>summary { list-style:none; display:flex; gap:12px; align-items:center; }
 .nav-dropdown>summary::-webkit-details-marker { display:none; }
 .nav-dropdown[open]>summary { color:white; }
-.nav-dropdown-panel { position:absolute; right:0; top:calc(100% + 14px); width:320px; background:white; color:#141619; border:1px solid var(--line); border-radius:8px; padding:10px; box-shadow:0 18px 48px #0003; }
+.nav-dropdown-panel { position:absolute; right:0; top:calc(100% + 14px); width:320px; background:white; color:#141619; border:1.5px solid var(--card-border); border-radius:8px; padding:10px; box-shadow:0 18px 48px #0003; }
 .nav-dropdown-panel a { display:block; padding:14px 16px; border-radius:4px; }
 .nav-dropdown-panel a:hover { background:#eceef0; }
 .nav-idioma > summary { display:flex; align-items:center; gap:8px; }
@@ -67,7 +67,7 @@ h3 { font-family:'Segoe UI',Arial,sans-serif; letter-spacing:-.5px; }
 .section-heading h2 { line-height:1.18; }
 .services-section { padding-bottom:80px; }
 .service-rail { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(280px,calc((100% - 48px)/3)); gap:24px; overflow-x:auto; padding-bottom:18px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#555b62 #e1e3e5; }
-.experience-service { display:flex; flex-direction:column; scroll-snap-align:start; background:white; padding:30px; border:1px solid var(--line); border-radius:8px; }
+.experience-service { display:flex; flex-direction:column; scroll-snap-align:start; background:white; padding:30px; border:1.5px solid var(--card-border); border-radius:8px; }
 .experience-service:nth-child(2n) { background:#24272b; border-color:#24272b; color:white; }
 .experience-service .service-duration { font-size:14px; color:#515860; margin-bottom:38px; }
 .experience-service:nth-child(2n) .service-duration,.experience-service:nth-child(2n) p,.experience-service:nth-child(2n) .service-bottom>span { color:#d0d3d7; }
@@ -144,7 +144,7 @@ label,.result-count { font-size:15px; }
 .assistant-widget.is-dragging .assistant-launcher { cursor:grabbing; transform:none; }
 .assistant-launcher:hover { background:#050607; transform:translateY(-2px); box-shadow:0 12px 32px #0006; }
 .launcher-dot { width:9px; height:9px; border-radius:50%; background:#e6e7e8; box-shadow:0 0 0 4px #ffffff1a; }
-.assistant-panel { position:absolute; bottom:80px; right:0; width:390px; max-height:min(640px,calc(100dvh - 130px)); display:flex; flex-direction:column; background:white; color:#141619; border:1px solid #c6cbd0; border-radius:16px; box-shadow:0 18px 70px #0005; overflow:hidden; }
+.assistant-panel { position:absolute; bottom:80px; right:0; width:390px; max-height:min(640px,calc(100dvh - 130px)); display:flex; flex-direction:column; background:white; color:#141619; border:1.5px solid var(--card-border); border-radius:16px; box-shadow:0 18px 70px #0005; overflow:hidden; }
 .assistant-panel[hidden] { display:none; }
 .assistant-header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px; background:#141619; color:white; }
 .assistant-header strong { display:block; font-size:18px; }
@@ -195,7 +195,7 @@ textarea { width:100%; border:1px solid #b5bbc1; border-radius:5px; padding:12px
 .booking-slots { display:flex; flex-wrap:wrap; gap:10px; max-height:220px; overflow-y:auto; }
 .booking-slot { border:1px solid #90979f; padding:10px 16px; border-radius:5px; background:white; color:#24272b; font:inherit; cursor:pointer; }
 .booking-slot:hover,.booking-slot[aria-pressed=true] { background:#24272b; color:white; }
-.account-section { display:grid; grid-template-columns:1fr 1fr; max-width:1050px; margin-block:60px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; }
+.account-section { display:grid; grid-template-columns:1fr 1fr; max-width:1050px; margin-block:60px; border:1.5px solid var(--card-border); border-radius:8px; overflow:hidden; background:#fff; }
 .account-intro { padding:50px 38px; background:#141619; color:white; display:flex; flex-direction:column; justify-content:center; }
 .account-intro img { width:100%; max-width:340px; align-self:center; margin-bottom:36px; }
 .account-intro h1 { font-size:42px; }
@@ -218,7 +218,7 @@ textarea { width:100%; border:1px solid #b5bbc1; border-radius:5px; padding:12px
 .loyalty-feature,.product-visual { background:#ffffff; }
 .notice { background:#ffffff; border:1px solid var(--line); border-left:3px solid var(--ink); }
 .signin-page { padding-block:48px 24px; }
-.signin-card { width:min(100%,480px); margin-inline:auto; border:1px solid #d4d6d8; border-radius:10px; overflow:hidden; background:#ffffff; box-shadow:0 12px 36px #14161908; }
+.signin-card { width:min(100%,480px); margin-inline:auto; border:1.5px solid var(--card-border); border-radius:10px; overflow:hidden; background:#ffffff; box-shadow:0 12px 36px #14161908; }
 .signin-brand { background:#141619; display:flex; align-items:center; justify-content:center; padding:14px 24px; }
 .signin-brand img { display:block; width:210px; max-width:100%; height:auto; object-fit:contain; aspect-ratio:1672 / 941; }
 .signin-content { padding:32px 36px; }

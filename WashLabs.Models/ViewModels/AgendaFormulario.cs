@@ -16,8 +16,13 @@ public sealed class AgendaFormulario
     [StringLength(300, ErrorMessage = "El motivo admite hasta 300 caracteres.")]
     public string? Motivo { get; set; }
     public bool EsBloqueo { get; set; }
+    public DateOnly? RepetirHasta { get; set; }
+    public int? HorarioOrigenId { get; set; }
     public IReadOnlyList<AgendaSucursalDTO> Sucursales { get; set; } = [];
 }
+public sealed record AgendaSemanal(int SucursalId, DateOnly Lunes,
+    IReadOnlyList<AgendaSucursalDTO> Sucursales, IReadOnlyList<HorarioAdministracionDTO> Horarios,
+    IReadOnlyList<BloqueoAdministracionDTO> Bloqueos, IReadOnlyList<CitaAgendaDTO> Citas);
 public sealed class AgendaListado
 {
     public int? SucursalId { get; set; }

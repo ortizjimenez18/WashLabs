@@ -2,6 +2,9 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ActionConstraints;
+using Microsoft.AspNetCore.Mvc.Controllers;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Security.Claims;
 using WashLabs.Models.DTOs;
@@ -9,8 +12,29 @@ using WashLabs.Services.Interfaces;
 using WashLabs.ViewModels;
 namespace WashLabs.Controllers;
 
-public sealed class CuentaController(ICuentaService cuentas) : Controller
+public sealed class CuentaController(ICuentaService cuentas, IActionDescriptorCollectionProvider acciones) : Controller
 {
+    private IActionResult InicioPerfil(string? rol) => rol is "Administrador" or "Encargado"
+        ? RedirectToAction("Index", "Dashboard") : RedirectToAction("Index", "Home");
+
+    private bool DestinoPermitido(string? retorno, string rol)
+    {
+        if (!Url.IsLocalUrl(retorno)) return false;
+        var ruta = retorno!.Split('?', '#')[0].TrimStart('~');
+        if (!new PathString(ruta).StartsWithSegments(Request.PathBase, out var relativa)) return false;
+        var segmentos = relativa.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries) ?? [];
+        if (segmentos.Length > 3 || segmentos.Any(s => s is "." or "..")) return false;
+        var controlador = segmentos.ElementAtOrDefault(0) ?? "Home";
+        var accion = segmentos.ElementAtOrDefault(1) ?? "Index";
+        return acciones.ActionDescriptors.Items.OfType<ControllerActionDescriptor>().Any(a =>
+            a.AttributeRouteInfo is null && a.ControllerName.Equals(controlador, StringComparison.OrdinalIgnoreCase) &&
+            a.ActionName.Equals(accion, StringComparison.OrdinalIgnoreCase) &&
+            a.ActionConstraints?.OfType<HttpMethodActionConstraint>().All(c => c.HttpMethods.Contains("GET")) != false &&
+            (a.EndpointMetadata.OfType<IAllowAnonymous>().Any() || a.EndpointMetadata.OfType<IAuthorizeData>().All(regla =>
+                string.IsNullOrEmpty(regla.Policy) && (string.IsNullOrEmpty(regla.Roles) ||
+                    regla.Roles.Split(',').Any(r => r.Trim() == rol)))));
+    }
+
     private async Task AbrirSesion(UsuarioSesionDTO usuario, bool recordar)
     {
         var claims = new[] { new Claim(ClaimTypes.NameIdentifier, usuario.UsuarioId.ToString()),
@@ -23,7 +47,7 @@ public sealed class CuentaController(ICuentaService cuentas) : Controller
     }
     [AllowAnonymous, HttpGet]
     public IActionResult Entrar(string? returnUrl = null) => User.Identity?.IsAuthenticated == true
-        ? RedirectToAction("Index", "Home") : View(new EntrarViewModel { ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : null });
+        ? InicioPerfil(User.FindFirstValue(ClaimTypes.Role)) : View(new EntrarViewModel { ReturnUrl = Url.IsLocalUrl(returnUrl) ? returnUrl : null });
 
     [AllowAnonymous, HttpPost, ValidateAntiForgeryToken, EnableRateLimiting("acceso")]
     public async Task<IActionResult> Entrar(EntrarViewModel model, CancellationToken ct)
@@ -34,7 +58,7 @@ public sealed class CuentaController(ICuentaService cuentas) : Controller
             if (usuario is not null)
             {
                 await AbrirSesion(usuario, model.Recordarme);
-                return Url.IsLocalUrl(model.ReturnUrl) ? LocalRedirect(model.ReturnUrl!) : RedirectToAction("Index", "Home");
+                return DestinoPermitido(model.ReturnUrl, usuario.Rol) ? LocalRedirect(model.ReturnUrl!) : InicioPerfil(usuario.Rol);
             }
             ModelState.AddModelError("", "El correo o la contraseña no son correctos.");
         }

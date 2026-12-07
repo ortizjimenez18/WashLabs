@@ -15,7 +15,9 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
         if (solicitud.SolicitudId == Guid.Empty || solicitud.Lineas.Count is < 1 or > 50 ||
             solicitud.Lineas.Any(l => l.Cantidad < 0 || l.Cantidad > 99999999)) return null;
         var lineas = solicitud.Lineas.Where(l => l.Cantidad > 0).ToArray();
-        if (lineas.Length == 0 || lineas.Select(l => l.Articulo).Distinct(StringComparer.Ordinal).Count() != lineas.Length) return null;
+        var solicitaCanje = solicitud.VehiculoCanjeId.HasValue && !string.IsNullOrEmpty(solicitud.Recompensa);
+        if (lineas.Length == 0 && !(solicitaCanje && solicitud.Recompensa!.StartsWith("P:", StringComparison.Ordinal))
+            || lineas.Select(l => l.Articulo).Distinct(StringComparer.Ordinal).Count() != lineas.Length) return null;
 
         async Task<long?> Emitida() => await Autorizadas(usuarioId)
             .Where(f => f.EmitidaPorUsuarioId == usuarioId && f.SolicitudEmisionId == solicitud.SolicitudId)
@@ -28,8 +30,11 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
             if (anterior is not null) return anterior;
             if (!await context.Sucursales.AnyAsync(s => s.SucursalId == solicitud.SucursalId && s.Activa &&
                 context.Usuarios.Any(u => u.UsuarioId == usuarioId && u.Activo &&
-                    (u.Rol.Nombre == "Administrador" || u.Rol.Nombre == "Encargado" && u.SucursalId == s.SucursalId)), ct) ||
+                    (u.Rol.Nombre == "Administrador" || u.Rol.Nombre == "Encargado" && u.SucursalId == s.SucursalId
+                        || solicitaCanje && u.Rol.Nombre == "Cliente" && usuarioId == solicitud.ClienteId)), ct) ||
                 !await context.Usuarios.AnyAsync(u => u.UsuarioId == solicitud.ClienteId && u.Activo && u.Rol.Nombre == "Cliente", ct))
+                return null;
+            if (solicitaCanje && usuarioId != solicitud.ClienteId)
                 return null;
 
             var factura = new Factura
@@ -59,11 +64,22 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
                 detalle.PorcentajeImpuesto = 13m;
                 factura.DetallesFactura.Add(detalle);
             }
+            if (solicitaCanje)
+            {
+                var canje = await CanjesFacturaRepository.PrepararAsync(context, factura, solicitud.VehiculoCanjeId!.Value,
+                    solicitud.Recompensa!, null, ct);
+                if (canje is null) return null;
+                factura.CanjeSeleccionado = canje;
+                CanjesFacturaRepository.Aplicar(canje, factura.DetallesFactura);
+                if (canje.Beneficio <= 0 || !await CanjesFacturaRepository.ConsumirAsync(context, canje, null, ct)) return null;
+            }
             var productos = factura.DetallesFactura.Count(d => d.TipoLinea == "P");
-            factura.Origen = productos == lineas.Length ? "PRODUCTOS" : productos > 0 ? "MIXTA" : "CITA";
+            factura.Origen = productos == factura.DetallesFactura.Count ? "PRODUCTOS" : productos > 0 ? "MIXTA" : "CITA";
             context.Facturas.Add(factura);
             await context.SaveChangesAsync(ct);
             await ActualizarTotalesAsync(context, factura, ct);
+            if (solicitaCanje && factura.Total == 0)
+                factura.EstadoFacturaId = await context.EstadosFactura.Where(e => e.Nombre == "Completada").Select(e => e.EstadoFacturaId).SingleAsync(ct);
             await context.SaveChangesAsync(ct);
             await transaccion.CommitAsync(ct);
             return factura.FacturaId;
@@ -74,20 +90,95 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
             return await Emitida();
         }
     }
+
+    public async Task<long?> ReservarPremioProformaAsync(int clienteId, int vehiculoId, int productoId, CancellationToken ct)
+    {
+        if (clienteId <= 0 || vehiculoId <= 0 || productoId <= 0) return null;
+        await using var transaction = await context.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+        try
+        {
+            var bloqueada = await context.Vehiculos.Where(v => v.VehiculoId == vehiculoId && v.ClienteId == clienteId
+                    && v.Activo && v.Cliente.Activo && v.Cliente.Rol.Nombre == "Cliente")
+                .ExecuteUpdateAsync(s => s.SetProperty(v => v.Activo, v => v.Activo), ct);
+            if (bloqueada != 1) return null;
+            var proforma = await context.Facturas.Include(f => f.Cita).Include(f => f.EstadoFactura)
+                .Include(f => f.DetallesFactura).Include(f => f.CanjeSeleccionado)
+                .Where(f => f.ClienteId == clienteId && f.TipoDocumento == "PROFORMA" && f.EstadoFactura.Nombre == "Proforma"
+                    && f.Cita != null && f.Cita.VehiculoId == vehiculoId
+                    && (f.Cita.EstadoCita.Nombre == "Pendiente" || f.Cita.EstadoCita.Nombre == "Confirmada"
+                        || f.Cita.EstadoCita.Nombre == "Reprogramada"))
+                .OrderBy(f => f.Cita!.Fecha).ThenBy(f => f.Cita!.HoraInicio).ThenBy(f => f.FacturaId)
+                .FirstOrDefaultAsync(ct);
+            if (proforma is null || proforma.CanjeSeleccionado is not null) return null;
+            var canje = await CanjesFacturaRepository.PrepararAsync(context, proforma, vehiculoId,
+                $"P:{productoId}", null, ct);
+            if (canje is null) return null;
+            proforma.CanjeSeleccionado = canje;
+            CanjesFacturaRepository.Aplicar(canje, proforma.DetallesFactura);
+            await context.SaveChangesAsync(ct);
+            await ActualizarTotalesAsync(context, proforma, ct);
+            await context.SaveChangesAsync(ct);
+            await transaction.CommitAsync(ct);
+            return proforma.FacturaId;
+        }
+        catch (Exception ex) when (ex.GetBaseException() is SqlException { Number: 1205 or 2601 or 2627 })
+        {
+            await transaction.RollbackAsync(CancellationToken.None);
+            context.ChangeTracker.Clear();
+            return null;
+        }
+        catch
+        {
+            await transaction.RollbackAsync(CancellationToken.None);
+            context.ChangeTracker.Clear();
+            throw;
+        }
+    }
     private IQueryable<Factura> Autorizadas(int usuarioId) => context.Facturas.AsNoTracking()
         .Where(f => context.Usuarios.Any(u => u.UsuarioId == usuarioId && u.Activo
             && (u.Rol.Nombre == "Administrador" || u.Rol.Nombre == "Cliente" && f.ClienteId == u.UsuarioId
                 || u.Rol.Nombre == "Encargado" && u.Sucursal != null && u.Sucursal.Activa && u.SucursalId == f.SucursalId)));
 
+    public async Task<IReadOnlyList<MetodoCobroDTO>> MetodosCobroAsync(CancellationToken ct) =>
+        await context.MetodosPago.AsNoTracking().Where(m => m.Activo &&
+            (m.Nombre == "Efectivo" || m.Nombre == "Tarjeta" || m.Nombre == "SINPE"))
+            .OrderBy(m => m.MetodoPagoId).Select(m => new MetodoCobroDTO(m.MetodoPagoId, m.Nombre)).ToListAsync(ct);
+
+    public async Task<ResultadoCobroDTO> CobrarAsync(long id, int usuarioId, byte metodoId, decimal? recibido, CancellationToken ct)
+    {
+        var metodo = (await MetodosCobroAsync(ct)).SingleOrDefault(m => m.Id == metodoId);
+        if (metodo is null) return new(false, Error: "Selecciona un método de pago activo.");
+        var completada = await context.EstadosFactura.Where(e => e.Nombre == "Completada")
+            .Select(e => (byte?)e.EstadoFacturaId).SingleOrDefaultAsync(ct);
+        if (completada is null) return new(false, Error: "Falta el estado de factura completada.");
+        await using var tx = await context.Database.BeginTransactionAsync(ct);
+        var autorizada = Autorizadas(usuarioId).Where(f => f.FacturaId == id && f.TipoDocumento == "FACTURA"
+            && context.Usuarios.Any(u => u.UsuarioId == usuarioId && u.Activo
+                && (u.Rol.Nombre == "Administrador" || u.Rol.Nombre == "Encargado")));
+        var cambiadas = await autorizada.Where(f => f.EstadoFactura.Nombre == "Pendiente")
+            .ExecuteUpdateAsync(s => s.SetProperty(f => f.EstadoFacturaId, completada.Value), ct);
+        if (cambiadas != 1) return new(false, Error: "La factura ya fue cobrada o no está disponible para cobrar.");
+        var saldo = await autorizada.Select(f => f.Total - f.PagosFactura.Sum(p => p.Monto)).SingleAsync(ct);
+        if (saldo <= 0) return new(false, Error: "La factura no tiene saldo pendiente.");
+        if (metodo.Nombre == "Efectivo" && (recibido is null || recibido < saldo ||
+            recibido > 9999999999999999.99m || decimal.Round(recibido.Value, 2) != recibido.Value))
+            return new(false, Error: "Indica un monto recibido válido que cubra el saldo, con un máximo de dos decimales.");
+        context.PagosFactura.Add(new PagoFactura { FacturaId = id, MetodoPagoId = metodoId,
+            FechaPago = DisponibilidadReserva.Ahora, Monto = saldo });
+        await context.SaveChangesAsync(ct);
+        await tx.CommitAsync(ct);
+        return new(true, metodo.Nombre == "Efectivo" ? recibido!.Value - saldo : null);
+    }
     public async Task<IReadOnlyList<Factura>> ListarAsync(CancellationToken cancellationToken, int usuarioId) =>
         await Autorizadas(usuarioId).Include(f => f.Cliente).Include(f => f.EstadoFactura)
             .OrderByDescending(f => f.Fecha).ThenByDescending(f => f.FacturaId)
             .ToListAsync(cancellationToken);
 
     public Task<Factura?> ObtenerAsync(long id, CancellationToken cancellationToken, int usuarioId) =>
-        Autorizadas(usuarioId).Include(f => f.Cliente).Include(f => f.Sucursal).Include(f => f.EmitidaPorUsuario)
+        Autorizadas(usuarioId).Include(f => f.Cliente).Include(f => f.Sucursal).Include(f => f.EmitidaPorUsuario).Include(f => f.CanjeSeleccionado)
             .Include(f => f.Cita).ThenInclude(c => c!.EstadoCita)
-            .Include(f => f.EstadoFactura).Include(f => f.DetallesFactura).Include(f => f.PagosFactura).AsSplitQuery()
+            .Include(f => f.EstadoFactura).Include(f => f.DetallesFactura)
+            .Include(f => f.PagosFactura).ThenInclude(p => p.MetodoPago).AsSplitQuery()
             .SingleOrDefaultAsync(f => f.FacturaId == id, cancellationToken);
 
     public Task<string?> NombreNegocioAsync(CancellationToken ct) => context.ConfiguracionSistema.AsNoTracking()
@@ -115,7 +206,19 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
                 || f.Cliente.Identificacion != null && f.Cliente.Identificacion.Contains(cliente));
         }
         if (filtro.NumeroDocumento.HasValue) query = query.Where(f => f.FacturaId == filtro.NumeroDocumento);
+        if (filtro.ReservaId.HasValue) query = query.Where(f => f.CitaId == filtro.ReservaId);
+        if (!string.IsNullOrWhiteSpace(filtro.Encargado))
+        {
+            var encargado = filtro.Encargado.Trim();
+            query = query.Where(f => f.EmitidaPorUsuario != null && f.EmitidaPorUsuario.NombreCompleto.Contains(encargado));
+        }
         if (filtro.SucursalId.HasValue) query = query.Where(f => f.SucursalId == filtro.SucursalId);
+        if (filtro.EstadoPago == "pendiente")
+            query = query.Where(f => f.TipoDocumento == "FACTURA" && f.EstadoFactura.Nombre != "Anulada"
+                && f.Total > f.PagosFactura.Sum(p => p.Monto));
+        if (filtro.EstadoPago == "pagado")
+            query = query.Where(f => f.TipoDocumento == "FACTURA" && f.EstadoFactura.Nombre != "Anulada"
+                && f.PagosFactura.Sum(p => p.Monto) > 0 && f.Total <= f.PagosFactura.Sum(p => p.Monto));
 
         var resumen = await query.GroupBy(f => 1).Select(g => new ResumenFacturacionDTO(
             g.Count(f => f.TipoDocumento == "FACTURA"),
@@ -163,7 +266,11 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
         {
             var producto = await context.Productos.AsNoTracking().SingleOrDefaultAsync(p => p.ProductoId == productoId && p.Activo, token);
             if (producto is null || producto.Precio < 0) return false;
-            if (await context.DetallesFactura.AnyAsync(d => d.FacturaId == id && d.ProductoId == productoId && d.Cantidad == cantidad, token))
+            var detalles = context.DetallesFactura.Where(d => d.FacturaId == id && d.ProductoId == productoId);
+            if (factura.CanjeSeleccionado is { Modo: "P" } canje)
+                detalles = detalles.Where(d => canje.DetalleFacturaId.HasValue
+                    ? d.DetalleFacturaId != canje.DetalleFacturaId.Value : d.Descuento == 0);
+            if (await detalles.AnyAsync(d => d.Cantidad == cantidad, token))
                 return true;
             context.DetallesFactura.Add(new DetalleFactura { FacturaId = id, TipoLinea = "P", ProductoId = productoId,
                 Descripcion = producto.Nombre, Cantidad = cantidad, PrecioUnitario = producto.Precio, PorcentajeImpuesto = 13m });
@@ -178,7 +285,9 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
         return ModificarOrdenAsync(id, usuarioId, async (factura, token) =>
         {
             var linea = await LineasEditables(factura).SingleOrDefaultAsync(d => d.DetalleFacturaId == detalleId, token);
-            if (linea is null || linea.PrecioUnitario < 0 || linea.Descuento > cantidad * linea.PrecioUnitario) return false;
+            if (linea is null || linea.PrecioUnitario < 0 ||
+                factura.CanjeSeleccionado?.Modo != "D" && linea.Descuento > cantidad * linea.PrecioUnitario) return false;
+            if (factura.CanjeSeleccionado?.Modo == "D") linea.Descuento = 0;
             linea.Cantidad = cantidad;
             return true;
         }, ct);
@@ -188,6 +297,19 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
         ModificarOrdenAsync(id, usuarioId, async (factura, token) =>
         {
             if (detalleId <= 0) return false;
+            if (factura.CanjeSeleccionado is { Estado: 0, Modo: "P" } canje && canje.DetalleFacturaId == detalleId)
+            {
+                var regalo = await context.DetallesFactura.Include(d => d.DetalleFacturaPersonalizacion)
+                    .SingleOrDefaultAsync(d => d.FacturaId == id && d.DetalleFacturaId == detalleId, ct);
+                if (regalo is null) return false;
+                context.DetalleFacturaPersonalizacion.RemoveRange(regalo.DetalleFacturaPersonalizacion);
+                canje.DetalleFacturaId = null;
+                canje.DetallePremio = null;
+                context.DetallesFactura.Remove(regalo);
+                canje.Estado = 2;
+                canje.Beneficio = 0;
+                return true;
+            }
             var linea = await LineasEditables(factura).Include(d => d.DetalleFacturaPersonalizacion)
                 .SingleOrDefaultAsync(d => d.DetalleFacturaId == detalleId, token);
             if (linea is null) return !await context.DetallesFactura.AnyAsync(d => d.DetalleFacturaId == detalleId, token);
@@ -216,7 +338,12 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
     }
 
     private IQueryable<DetalleFactura> LineasEditables(Factura factura) => context.DetallesFactura
-        .Where(d => d.FacturaId == factura.FacturaId && (d.TipoLinea == "P" ||
+        .Where(d => d.FacturaId == factura.FacturaId &&
+            (factura.CanjeSeleccionado == null || factura.CanjeSeleccionado.Modo != "P" ||
+                (factura.CanjeSeleccionado.DetalleFacturaId.HasValue
+                    ? factura.CanjeSeleccionado.DetalleFacturaId != d.DetalleFacturaId
+                    : factura.CanjeSeleccionado.ProductoId != d.ProductoId || d.Descuento == 0)) &&
+            (d.TipoLinea == "P" ||
             d.TipoLinea == "S" && !context.Citas.Any(c => c.CitaId == factura.CitaId && c.ServicioId == d.ServicioId)));
 
     private async Task<bool> ModificarOrdenAsync(long id, int usuarioId, Func<Factura, CancellationToken, Task<bool>> modificar, CancellationToken ct)
@@ -234,10 +361,16 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
                     (u.Rol.Nombre == "Administrador" || u.Rol.Nombre == "Encargado" && u.SucursalId == c.SucursalId && u.Sucursal!.Activa)))
                 .ExecuteUpdateAsync(s => s.SetProperty(c => c.FechaActualizacion, c => c.FechaActualizacion), ct);
             if (bloqueo != 1) return false;
-            var factura = await context.Facturas.Include(f => f.EstadoFactura).SingleAsync(f => f.FacturaId == id, ct);
+            var factura = await context.Facturas.Include(f => f.EstadoFactura).Include(f => f.CanjeSeleccionado).SingleAsync(f => f.FacturaId == id, ct);
             if (factura.TipoDocumento != "PROFORMA" || factura.EstadoFactura.Nombre != "Proforma" || !await modificar(factura, ct)) return false;
             await context.SaveChangesAsync(ct);
             factura.Origen = await context.DetallesFactura.AnyAsync(d => d.FacturaId == id && d.TipoLinea == "P", ct) ? "MIXTA" : "CITA";
+            if (factura.CanjeSeleccionado is { Estado: 0 } canje)
+            {
+                var lineas = await context.DetallesFactura.Where(d => d.FacturaId == id).OrderBy(d => d.DetalleFacturaId).ToListAsync(ct);
+                CanjesFacturaRepository.Aplicar(canje, lineas);
+                await context.SaveChangesAsync(ct);
+            }
             await ActualizarTotalesAsync(context, factura, ct);
             await context.SaveChangesAsync(ct);
             await transaction.CommitAsync(ct);

@@ -14,11 +14,12 @@
     <nav class="breadcrumbs billing-no-print" aria-label="@T["Ruta de navegación"]"><a asp-controller="Home" asp-action="Index">@T["Inicio"]</a><span>/</span><a href="@historialUrl">@T["Facturación"]</a><span>/</span><span>@titulo #@factura.FacturaId</span></nav>
     <header class="billing-heading billing-no-print">
         <div><p class="eyebrow">@T["WASHLABS / COMPROBANTE"]</p><h1>@titulo #@factura.FacturaId</h1></div>
-        <div class="billing-actions"><a class="button billing-secondary" href="@historialUrl">@T["Volver al historial"]</a><button class="button billing-secondary" type="button" data-print-document>@T["Imprimir"]</button>
+        <div class="billing-actions"><a class="button billing-secondary" href="@historialUrl">@T["Volver al historial"]</a><button class="button billing-secondary" type="button" data-print-document>@T["Imprimir o guardar PDF"]</button>
             @if (Model.PuedeEditar) { <a class="button" asp-action="Detalle" asp-route-id="@factura.FacturaId" asp-route-mostrarProductos="true" asp-route-volverUrl="@Model.VolverUrl" asp-fragment="catalogo-productos">@T["+ Agregar producto o servicio"]</a> }
         </div>
     </header>
     @if (TempData["Mensaje"] is string mensaje) { <p class="notice billing-no-print" role="status">@T[mensaje]</p> }
+    @if (TempData["Vuelto"] is string vuelto) { <p class="notice billing-no-print" role="status">@T["Vuelto"] · ₡ @vuelto</p> }
     <article class="billing-invoice" aria-label="@titulo #@factura.FacturaId">
         <header class="billing-invoice-heading">
             <div class="billing-company"><div class="billing-logo"><img src="~/images/marca/washlabs.png" asp-append-version="true" alt="WashLabs" width="1672" height="941" /></div><strong>@(factura.NombreNegocio ?? "WashLabs")</strong><span>@factura.Sucursal.Nombre</span></div>
@@ -26,7 +27,9 @@
         </header>
         @if (factura.TieneCanjeWashPoints)
         {
-            <p class="notice">WashPoints · @(factura.Estado == "Anulada" ? T["Canje liberado"].Value : T["100 % de descuento en el Wash Express"].Value)</p>
+            <p class="notice">WashPoints · @((factura.Estado == "Anulada" || factura.CanjeWashPointsLiberado)
+                ? T["Canje liberado"].Value
+                : T[factura.ModoCanjeWashPoints == "D" ? "Descuento WashPoints" : "Canje WashPoints"].Value)</p>
         }
         <div class="billing-invoice-meta">
             <section><h3>@T["Facturado a"]</h3><strong>@factura.Cliente</strong><p>@factura.CorreoCliente</p><p>@T["Identificación:"] @(factura.IdentificacionCliente ?? T["No registrada"].Value)</p>
@@ -41,20 +44,23 @@
             @foreach (var linea in factura.Lineas)
             {
                 <tr>
-                    <td><strong>@linea.Descripcion</strong><small>@T[linea.Tipo] · @T["IVA"] @linea.PorcentajeImpuesto.ToString("0.##", culture)%: <span class="washlabs-price">₡ @linea.Impuesto.ToString("#,##0.##", culture)</span></small>
+                    <td><strong>@Contenido.LineaHistorica(linea.Descripcion)</strong><small>@T[linea.Tipo] · @T["IVA"] @linea.PorcentajeImpuesto.ToString("0.##", culture)%: <span class="washlabs-price">₡ @linea.Impuesto.ToString("#,##0.##", culture)</span></small>
                         @if (linea.Descuento > 0) { <small>@T["Descuento:"] <span class="washlabs-price">₡ @linea.Descuento.ToString("#,##0.##", culture)</span></small> }
-                        @if (Model.PuedeEditar && linea.Editable)
+                @if (Model.PuedeEditar && (linea.Editable || linea.EsPremioWashPoints))
                         {
                             <div class="billing-line-actions billing-no-print">
-                                <form method="post" asp-action="CambiarCantidad" asp-route-id="@factura.FacturaId" data-billing-write data-price="@linea.PrecioUnitario.ToString(invariant)" data-iva="@linea.PorcentajeImpuesto.ToString(invariant)" data-discount="@linea.Descuento.ToString(invariant)" data-previous="@((linea.Subtotal + linea.Impuesto).ToString(invariant))">
-                                    <input type="hidden" name="detalleId" value="@linea.DetalleFacturaId" /><input type="hidden" name="volverUrl" value="@Model.VolverUrl" />
-                                    <label class="billing-sr-only" for="cantidad-@linea.DetalleFacturaId">@T["Cantidad de {0}", linea.Descripcion]</label>
-                                    <input id="cantidad-@linea.DetalleFacturaId" name="cantidad" type="number" min="0" max="99999999" step="1" value="@linea.Cantidad.ToString("0", invariant)" required />
-                                    <button type="submit" class="billing-inline-button">@T["Guardar cantidad"]</button>
-                                </form>
+                        @if (linea.Editable)
+                        {
+                            <form method="post" asp-action="CambiarCantidad" asp-route-id="@factura.FacturaId" data-billing-write data-price="@linea.PrecioUnitario.ToString(invariant)" data-iva="@linea.PorcentajeImpuesto.ToString(invariant)" data-discount="@linea.Descuento.ToString(invariant)" data-previous="@((linea.Subtotal + linea.Impuesto).ToString(invariant))">
+                                <input type="hidden" name="detalleId" value="@linea.DetalleFacturaId" /><input type="hidden" name="volverUrl" value="@Model.VolverUrl" />
+                                <label class="billing-sr-only" for="cantidad-@linea.DetalleFacturaId">@T["Cantidad de {0}", Contenido.LineaHistorica(linea.Descripcion)]</label>
+                                <input id="cantidad-@linea.DetalleFacturaId" name="cantidad" type="number" min="0" max="99999999" step="1" value="@linea.Cantidad.ToString("0", invariant)" required />
+                                <button type="submit" class="billing-inline-button">@T["Guardar cantidad"]</button>
+                            </form>
+                        }
                                 <form method="post" asp-action="QuitarProducto" asp-route-id="@factura.FacturaId" data-billing-write>
                                     <input type="hidden" name="detalleId" value="@linea.DetalleFacturaId" /><input type="hidden" name="volverUrl" value="@Model.VolverUrl" />
-                                    <button type="submit" class="billing-inline-button billing-remove" aria-label="@T["Quitar {0}", linea.Descripcion]">@T["Quitar línea"]</button>
+                                    <button type="submit" class="billing-inline-button billing-remove" aria-label="@T["Quitar {0}", Contenido.LineaHistorica(linea.Descripcion)]">@T["Quitar línea"]</button>
                                 </form>
                             </div>
                             <output class="billing-preview billing-no-print" data-line-preview aria-live="polite"></output>
@@ -68,9 +74,13 @@
         <div class="billing-invoice-bottom">
             <div class="billing-document-note">
                 @if (factura.TipoDocumento == "PROFORMA") { <p>@T["Proforma de la orden. La factura definitiva se emite al completar la reserva."]</p> }
-                else { <p>@T["Documento emitido. La emisión de esta factura no acredita un pago."]</p> }
+                else if (factura.MontoPagado == 0) { <p>@T["Documento emitido. La emisión de esta factura no acredita un pago."]</p> }
             </div>
             <dl class="billing-totals">
+                @if (factura.BeneficioWashPoints is > 0)
+                {
+                    <div><dt>@T[factura.ModoCanjeWashPoints == "D" ? "Descuento WashPoints" : "Beneficio WashPoints"]</dt><dd class="washlabs-price">₡ @factura.BeneficioWashPoints.Value.ToString("N2", culture)</dd></div>
+                }
                 @if (descuentos > 0) { <div><dt>@T["Importe antes de descuentos"]</dt><dd class="washlabs-price">₡ @((factura.Subtotal + descuentos).ToString("#,##0.##", culture))</dd></div><div><dt>@T["Descuentos"]</dt><dd class="washlabs-price">− ₡ @descuentos.ToString("#,##0.##", culture)</dd></div> }
                 <div><dt>@T["Subtotal"]</dt><dd class="washlabs-price">₡ @factura.Subtotal.ToString("#,##0.##", culture)</dd></div>
                 @foreach (var impuesto in factura.Impuestos) { <div><dt>@T["IVA"] (@impuesto.Porcentaje.ToString("0.##", culture)%)</dt><dd class="washlabs-price">₡ @impuesto.Monto.ToString("#,##0.##", culture)</dd></div> }
@@ -86,12 +96,29 @@
                 }
                 @if (factura.TipoDocumento == "FACTURA" && factura.MontoPagado > 0)
                 {
+                    <div><dt>@T["Método de pago"]</dt><dd>@string.Join(", ", factura.MetodosPago.Select(m => T[m].Value))</dd></div>
                     <div><dt>@T["Pagos registrados"]</dt><dd class="washlabs-price">₡ @factura.MontoPagado.ToString("#,##0.##", culture)</dd></div>
                     <div><dt>@T["Saldo pendiente"]</dt><dd class="washlabs-price">₡ @Math.Max(0m, factura.Total - factura.MontoPagado).ToString("#,##0.##", culture)</dd></div>
                 }
             </dl>
         </div>
     </article>
+    @if (ViewData["MetodosCobro"] is IReadOnlyList<WashLabs.Models.DTOs.MetodoCobroDTO> metodos && metodos.Count > 0)
+    {
+        <form method="post" asp-action="Cobrar" asp-route-id="@factura.FacturaId" class="billing-filters billing-no-print" data-cobro>
+            <h2>@T["Registrar pago"]</h2>
+            <label for="metodoId">@T["Método de pago"]</label>
+            <select id="metodoId" name="metodoId" required>
+                <option value="">@T["Selecciona un método"]</option>
+                @foreach (var metodo in metodos) { <option value="@metodo.Id" data-efectivo="@(metodo.Nombre == "Efectivo" ? "si" : null)">@T[metodo.Nombre]</option> }
+            </select>
+            <div data-cobro-efectivo>
+                <label for="recibido">@T["Monto recibido en efectivo"]</label>
+                <input type="number" id="recibido" name="recibido" min="0" step="0.01" inputmode="decimal" />
+            </div>
+            <button type="submit" class="button">@T["Registrar pago"]</button>
+        </form>
+    }
     @if (Model.PuedeEditar && Model.MostrarProductos)
     {
         <section id="catalogo-productos" class="billing-product-picker billing-no-print" aria-labelledby="catalogo-titulo">
@@ -105,7 +132,7 @@
                 <form method="post" asp-action="AgregarProducto" asp-route-id="@factura.FacturaId" class="billing-add-product" data-billing-write data-catalog-preview>
                     <input type="hidden" name="volverUrl" value="@Model.VolverUrl" />
                     <div><label for="productoId">@T["Producto y precio unitario"]</label><select id="productoId" name="productoId" required><option value="">@T["Seleccionar producto"]</option>
-                        @foreach (var producto in Model.Productos.OrderBy(p => p.Nombre)) { <option value="@producto.ProductoId" data-price="@producto.Precio.ToString(invariant)">@producto.Nombre · ₡ @producto.Precio.ToString("#,##0.##", culture)</option> }
+                        @foreach (var producto in Model.Productos.OrderBy(p => p.Nombre)) { <option value="@producto.ProductoId" data-price="@producto.Precio.ToString(invariant)">@(await Contenido.MostrarAsync("Producto", producto.ProductoId, "Nombre", producto.Nombre, nombreComercial: true)) · ₡ @producto.Precio.ToString("#,##0.##", culture)</option> }
                     </select><output class="washlabs-price" id="producto-precio" for="productoId" aria-live="polite"></output>
                     <noscript><ul>@foreach (var producto in Model.Productos) { <li>@producto.Nombre: <span class="washlabs-price">₡ @producto.Precio.ToString("#,##0.##", culture)</span></li> }</ul></noscript></div>
                     <div><label for="cantidad">@T["Cantidad de unidades"]</label><input id="cantidad" name="cantidad" type="number" min="1" max="99999999" step="1" value="1" required /></div>
@@ -119,7 +146,7 @@
                 <form method="post" asp-action="AgregarServicio" asp-route-id="@factura.FacturaId" class="billing-add-product" data-billing-write data-catalog-preview>
                     <input type="hidden" name="volverUrl" value="@Model.VolverUrl" />
                     <div><label for="servicioId">@T["Servicio y precio unitario"]</label><select id="servicioId" name="servicioId" required><option value="">@T["Seleccionar servicio"]</option>
-                        @foreach (var servicio in Model.Servicios) { <option value="@servicio.ServicioId" data-price="@servicio.Precio.ToString(invariant)">@WashLabs.Services.Mappers.NombreCatalogo.ParaMostrar(servicio.Nombre) · ₡ @servicio.Precio.ToString("N2", culture)</option> }
+                        @foreach (var servicio in Model.Servicios) { <option value="@servicio.ServicioId" data-price="@servicio.Precio.ToString(invariant)">@(await Contenido.MostrarAsync("Servicio", servicio.ServicioId, "Nombre", WashLabs.Services.Mappers.NombreCatalogo.ParaMostrar(servicio.Nombre), nombreComercial: true)) · ₡ @servicio.Precio.ToString("N2", culture)</option> }
                     </select><output class="washlabs-price" for="servicioId" aria-live="polite"></output></div>
                     <div><label for="cantidad-servicio">@T["Cantidad"]</label><input id="cantidad-servicio" name="cantidad" type="number" min="1" max="99999999" step="1" value="1" required /></div>
                     <button class="button" type="submit">@T["Agregar servicio"]</button>

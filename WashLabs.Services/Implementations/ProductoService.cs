@@ -53,9 +53,9 @@ public sealed class ProductoService(IProductoRepository repository) : IProductoS
         var producto = id > 0 ? await repository.ObtenerAsync(id, cancellationToken) : null;
         return producto is null ? null : ProductoMapper.ToDTO(producto);
     }
-    public async Task<IReadOnlyList<ProductoDTO>> ListarAsync(int? categoriaId, string? busqueda, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<ProductoDTO>> ListarAsync(int? categoriaId, string? busqueda, CancellationToken cancellationToken = default, bool masVendidos = false)
     {
-        var productos = await repository.ListarActivosAsync(categoriaId, busqueda?.Trim(), cancellationToken);
+        var productos = await repository.ListarActivosAsync(categoriaId, busqueda?.Trim(), cancellationToken, masVendidos);
         return productos.Select(ProductoMapper.ToDTO).ToArray();
     }
 

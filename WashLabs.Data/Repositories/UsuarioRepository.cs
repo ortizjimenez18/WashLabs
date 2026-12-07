@@ -28,6 +28,14 @@ public sealed class UsuarioRepository(WashLabsDbContext context) : IUsuarioRepos
     public Task<Usuario?> ObtenerAsync(int id, CancellationToken ct) =>
         Consulta().SingleOrDefaultAsync(u => u.UsuarioId == id, ct);
 
+    public async Task<bool> EditarAsync(int id, EditarUsuarioDTO datos, int administradorId, CancellationToken ct) =>
+        await context.Usuarios.Where(u => u.UsuarioId == id && u.Activo
+            && (u.Rol.Nombre == "Cliente" || u.Rol.Nombre == "Encargado")
+            && context.Usuarios.Any(a => a.UsuarioId == administradorId && a.Activo && a.Rol.Nombre == "Administrador"))
+            .ExecuteUpdateAsync(s => s.SetProperty(u => u.NombreCompleto, datos.Nombre.Trim())
+                .SetProperty(u => u.Telefono, datos.Telefono.Trim())
+                .SetProperty(u => u.FechaActualizacion, DisponibilidadReserva.Ahora), ct) == 1;
+
     public async Task<IReadOnlyList<Rol>> RolesAdministrablesAsync(CancellationToken ct) =>
         await context.Roles.AsNoTracking().Where(r => r.Nombre == "Cliente" || r.Nombre == "Encargado").OrderBy(r => r.Nombre).ToListAsync(ct);
 

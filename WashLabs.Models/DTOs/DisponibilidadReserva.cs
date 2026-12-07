@@ -4,6 +4,12 @@ public static class DisponibilidadReserva
 {
     public static DateTime Ahora => TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "Central America Standard Time");
 
+    public static DateTime LimiteCancelacion(DateTime ahora, bool cliente) =>
+        cliente ? ahora.AddHours(24) : ahora.AddMinutes(10);
+
+    public static bool DentroDelPlazoDeCancelacion(DateTime inicio, DateTime ahora, bool cliente) =>
+        inicio >= LimiteCancelacion(ahora, cliente);
+
     public static IReadOnlyList<TimeOnly> Calcular(AgendaReservaDTO? agenda, DateOnly fecha)
     {
         var ahora = Ahora;

@@ -31,6 +31,7 @@ public partial class Factura
     public int? EmitidaPorUsuarioId { get; set; }
     public Guid? SolicitudEmisionId { get; set; }
     public virtual Usuario? EmitidaPorUsuario { get; set; }
+    public virtual CanjeFacturaWashPoints? CanjeSeleccionado { get; set; }
 
     public string? RutaPdf { get; set; }
 

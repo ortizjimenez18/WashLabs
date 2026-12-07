@@ -1,0 +1,20 @@
+﻿@model IReadOnlyList<WashLabs.Models.DTOs.DatoDashboard>
+@if (Model.Count == 0)
+{
+    <p>@T["No hay registros para mostrar."]</p>
+}
+else
+{
+    var maximo = Math.Max(1m, Model.Max(d => d.Cantidad));
+    <ul class="list-unstyled">
+        @foreach (var dato in Model)
+        {
+            <li>
+                <span>@T[dato.Nombre] — @dato.Cantidad.ToString("0.##")</span>
+                <meter min="0" max="@maximo.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                       value="@dato.Cantidad.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                       aria-label="@T[dato.Nombre]"></meter>
+            </li>
+        }
+    </ul>
+}

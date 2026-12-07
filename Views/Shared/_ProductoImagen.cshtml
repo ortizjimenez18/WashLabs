@@ -23,7 +23,7 @@
     }
     else
     {
-        <img class="placeholder-icon" src="~/images/productos/sin-imagen.svg" alt="Imagen no disponible de @Model.Nombre" loading="lazy" />
+        <img class="placeholder-icon" src="~/images/productos/sin-imagen.svg" alt="@T["Imagen no disponible de {0}", Model.Nombre]" loading="lazy" />
         <span class="placeholder-label">@T["Imagen no disponible"]</span>
     }
 </div>

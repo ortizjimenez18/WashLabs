@@ -33,13 +33,19 @@ public sealed class ProductoRepository(WashLabsDbContext context) : IProductoRep
 
     public Task<Producto?> ObtenerAsync(int id, CancellationToken cancellationToken) =>
         context.Productos.AsNoTracking().Include(p => p.CategoriaProducto).SingleOrDefaultAsync(p => p.ProductoId == id, cancellationToken);
-    public async Task<IReadOnlyList<Producto>> ListarActivosAsync(int? categoriaId, string? busqueda, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<Producto>> ListarActivosAsync(int? categoriaId, string? busqueda, CancellationToken cancellationToken, bool masVendidos = false)
     {
         var query = context.Productos.AsNoTracking().Include(p => p.CategoriaProducto).Where(p => p.Activo);
         if (categoriaId.HasValue)
             query = query.Where(p => p.CategoriaProductoId == categoriaId.Value);
         if (!string.IsNullOrWhiteSpace(busqueda))
             query = query.Where(p => p.Nombre.Contains(busqueda));
+        if (masVendidos)
+        {
+            var ventas = VentasConsulta.Lineas(context);
+            return await query.OrderByDescending(p => ventas.Where(l => l.ProductoId == p.ProductoId).Sum(l => l.Cantidad))
+                .ThenBy(p => p.Nombre).ThenBy(p => p.ProductoId).ToListAsync(cancellationToken);
+        }
         return await query.OrderBy(p => p.Nombre).ToListAsync(cancellationToken);
     }
 

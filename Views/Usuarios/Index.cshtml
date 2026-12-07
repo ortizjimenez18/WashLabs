@@ -5,12 +5,19 @@
     <p class="eyebrow">@T["WASHLABS / ADMINISTRACIÓN"]</p>
     <h1>@T["Lista de Usuarios"]</h1>
     <p>@T["Un directorio para consultar las personas registradas y su rol en WashLabs."]</p>
-    <span class="users-count">@Model.Count usuarios registrados</span>
+    <span class="users-count">@T["{0} usuarios registrados", Model.Count]</span>
 </section>
 <section class="shell history-section users-directory">
+    <partial name="_Avance4Exito" />
+    <div class="detail-actions"><a class="button" asp-action="CrearEncargado">@T["Crear encargado"]</a></div>
+    <form method="get" asp-action="Index" class="filters">
+        <div><label for="busqueda">@T["Nombre o correo"]</label><input type="search" id="busqueda" name="busqueda" value="@ViewData["Busqueda"]" /></div>
+        <button class="button" type="submit">@T["Buscar"]</button>
+        <a asp-action="Index" class="text-link">@T["Limpiar filtros"]</a>
+    </form>
 @if (Model.Count == 0)
 {
-    <div class="empty-state"><h2>@T["No hay usuarios registrados."]</h2><p>@T["Los usuarios aparecerán aquí cuando se registren en WashLabs."]</p></div>
+    <div class="empty-state"><h2>@T["No hay usuarios para mostrar."]</h2></div>
 }
 else
 {
@@ -25,7 +32,7 @@ else
                     <td>@usuario.UsuarioId</td><th scope="row">@usuario.NombreCompleto</th>
                     <td><span class="users-role">@T[usuario.Rol]</span></td><td>@usuario.Correo</td>
                     <td><span class="users-status @(usuario.Activo ? "is-active" : "is-inactive")">@(usuario.Activo ? T["Activo"].Value : T["Inactivo"].Value)</span></td>
-                    <td><a class="text-link users-detail-link" asp-action="Detalle" asp-route-id="@usuario.UsuarioId" aria-label="Ver detalle de @usuario.NombreCompleto">@T["Ver detalle"]</a>
+                    <td><a class="text-link users-detail-link" asp-action="Detalle" asp-route-id="@usuario.UsuarioId" aria-label="@T["Ver detalle de {0}", usuario.NombreCompleto]">@T["Ver detalle"]</a>
                     @if (usuario.Activo && usuario.Rol is "Cliente" or "Encargado") { <span> · </span><a class="text-link users-detail-link" asp-action="CambiarRol" asp-route-id="@usuario.UsuarioId">@T["Cambiar rol"]</a> }</td>
                 </tr>
             }

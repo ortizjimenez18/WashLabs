@@ -7,14 +7,14 @@
 .billing-secondary:hover { background:#eceef0; color:var(--ink); }
 .billing-actions { display:flex; gap:10px; flex-wrap:wrap; }
 .billing-summary { display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:16px; margin-bottom:24px; }
-.billing-summary article { padding:22px 24px; border:1px solid var(--line); border-radius:8px; background:#f7f8f9; }
+.billing-summary article { padding:22px 24px; border:1.5px solid var(--card-border); border-radius:8px; background:#f7f8f9; }
 .billing-summary span,.billing-summary small { display:block; color:var(--muted); }
 .billing-summary span { font-size:14px; font-weight:600; }
 .billing-summary strong { display:block; margin-block:6px; font-size:28px; letter-spacing:-.6px; font-variant-numeric:tabular-nums; }
 .billing-summary small { font-size:12px; line-height:1.5; }
 .billing-money-summary strong,.billing-invoice-lines small,.billing-totals dd { text-align:right; }
 .billing-add-product select { text-align:left; }
-.billing-filters,.billing-product-picker { border:1px solid var(--line); border-radius:8px; padding:24px; background:white; }
+.billing-filters,.billing-product-picker { border:1.5px solid var(--card-border); border-radius:8px; padding:24px; background:white; }
 .billing-filter-heading { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:20px; }
 .billing-filter-heading h2,.billing-results-heading h2,.billing-completion h2 { font:650 20px 'Segoe UI',Arial,sans-serif; letter-spacing:-.3px; }
 .billing-filter-heading span,.billing-filter-heading p { color:var(--muted); font-size:14px; margin:8px 0 0; }
@@ -24,7 +24,7 @@
 .billing-filter-actions { display:flex; gap:12px; margin-top:22px; }
 .billing-results-heading { display:flex; justify-content:space-between; align-items:center; margin:30px 0 14px; }
 .billing-results-heading span { color:var(--muted); font-size:14px; }
-.billing-ledger-wrap { border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.billing-ledger-wrap { border:1.5px solid var(--card-border); border-radius:8px; overflow:hidden; }
 .billing-ledger,.billing-invoice-lines { width:100%; border-collapse:collapse; text-align:left; font-size:15px; }
 .billing-ledger th { background:#f2f4f5; font-size:12px; color:var(--muted); font-weight:650; padding:15px 22px; }
 .billing-ledger td { border-top:1px solid #e3e6e8; padding:21px 22px; vertical-align:middle; }
@@ -43,7 +43,7 @@
 .billing-page .numeric { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .billing-amount { font-weight:650; }
 .billing-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-.billing-invoice { background:white; border:1px solid #d6dbe0; border-radius:8px; box-shadow:0 8px 30px #14161908; padding:40px; }
+.billing-invoice { background:white; border:1.5px solid var(--card-border); border-radius:8px; box-shadow:0 8px 30px #14161908; padding:40px; }
 .billing-invoice-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:30px; padding-bottom:30px; border-bottom:2px solid #24272b; }
 .billing-logo { background:#141619; border-radius:5px; width:175px; height:85px; display:flex; justify-content:center; align-items:center; margin-bottom:12px; }
 .billing-logo img { width:150px; height:75px; object-fit:contain; }

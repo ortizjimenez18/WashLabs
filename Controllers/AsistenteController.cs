@@ -4,7 +4,7 @@ using WashLabs.Localization;
 using WashLabs.Models.DTOs;
 using WashLabs.Services.Interfaces;
 namespace WashLabs.Controllers;
-public sealed class AsistenteController(IOperacionService operaciones, IStringLocalizer<Textos> textos) : Controller
+public sealed class AsistenteController(IOperacionService operaciones, IStringLocalizer<Textos> textos, ContenidoOficial contenido) : Controller
 {
     public async Task<IActionResult> Index(CancellationToken ct) => View(await CategoriasLocalizadasAsync(ct));
     [HttpGet]
@@ -16,33 +16,46 @@ public sealed class AsistenteController(IOperacionService operaciones, IStringLo
     {
         if (!ModelState.IsValid) return BadRequest();
         var pregunta = await operaciones.PreguntaAsync(id, ct);
-        return pregunta is null ? NotFound() : Json(Localizar(pregunta));
+        return pregunta is null ? NotFound() : Json(await LocalizarAsync(pregunta));
     }
     public async Task<IActionResult> Pregunta(int id, CancellationToken ct)
     {
         if (!ModelState.IsValid) return BadRequest();
         var pregunta = await operaciones.PreguntaAsync(id, ct);
-        return pregunta is null ? NotFound() : View(Localizar(pregunta));
+        return pregunta is null ? NotFound() : View(await LocalizarAsync(pregunta));
     }
 
-    private async Task<CategoriaAsistenteDTO[]> CategoriasLocalizadasAsync(CancellationToken ct) =>
-        (await operaciones.CategoriasAsistenteAsync(ct)).Select(categoria => categoria with
-        {
-            Nombre = textos[categoria.Nombre],
-            Descripcion = LocalizarOpcional(categoria.Descripcion)
-        }).ToArray();
-
-    private PreguntaAsistenteDTO Localizar(PreguntaAsistenteDTO pregunta) => pregunta with
+    private async Task<CategoriaAsistenteDTO[]> CategoriasLocalizadasAsync(CancellationToken ct)
     {
-        Categoria = textos[pregunta.Categoria],
-        Pregunta = textos[pregunta.Pregunta],
-        Opciones = pregunta.Opciones.Select(opcion => opcion with
-        {
-            Texto = textos[opcion.Texto],
-            Respuesta = LocalizarOpcional(opcion.Respuesta)
-        }).ToArray()
-    };
+        var categorias = await operaciones.CategoriasAsistenteAsync(ct);
+        var resultado = new List<CategoriaAsistenteDTO>();
+        foreach (var categoria in categorias)
+            resultado.Add(categoria with
+            {
+                Nombre = await contenido.MostrarAsync("CategoriaAsistente", categoria.CategoriaId, "Nombre", categoria.Nombre),
+                Descripcion = categoria.Descripcion is { } descripcion
+                    ? await contenido.MostrarAsync("CategoriaAsistente", categoria.CategoriaId, "Descripcion", descripcion) : null
+            });
+        return resultado.ToArray();
+    }
 
-    private string? LocalizarOpcional(string? valor) =>
-        string.IsNullOrWhiteSpace(valor) ? valor : textos[valor].Value;
+    private async Task<PreguntaAsistenteDTO> LocalizarAsync(PreguntaAsistenteDTO pregunta)
+    {
+        var opciones = new List<OpcionAsistenteDTO>();
+        foreach (var opcion in pregunta.Opciones)
+        {
+            opciones.Add(opcion with
+            {
+                Texto = await contenido.MostrarAsync("OpcionAsistente", opcion.OpcionId, "Texto", opcion.Texto),
+                Respuesta = opcion.Respuesta is { } respuesta
+                    ? await contenido.MostrarAsync("OpcionAsistente", opcion.OpcionId, "Respuesta", respuesta) : null
+            });
+        }
+        return pregunta with
+        {
+            Categoria = textos[pregunta.Categoria],
+            Pregunta = await contenido.MostrarAsync("PreguntaAsistente", pregunta.PreguntaId, "Pregunta", pregunta.Pregunta),
+            Opciones = opciones
+        };
+    }
 }

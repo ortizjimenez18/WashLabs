@@ -30,12 +30,22 @@
                 <option value="">@T["Todos"]</option><option value="FACTURA" selected="@(filtro.TipoDocumento == "FACTURA")">@T["Facturas"]</option><option value="PROFORMA" selected="@(filtro.TipoDocumento == "PROFORMA")">@T["Proformas"]</option>
             </select></div>
             <div><label for="EstadoFacturaId">@T["Estado de facturación"]</label><select id="EstadoFacturaId" name="EstadoFacturaId"><option value="">@T["Todos los estados"]</option>
-                @foreach (var estado in Model.Historial.Estados) { <option value="@estado.EstadoFacturaId" selected="@(filtro.EstadoFacturaId == estado.EstadoFacturaId)">@estado.Nombre</option> }
+                @foreach (var estado in Model.Historial.Estados) { <option value="@estado.EstadoFacturaId" selected="@(filtro.EstadoFacturaId == estado.EstadoFacturaId)">@T[estado.Nombre]</option> }
             </select></div>
             <div><label for="FechaInicial">@T["Fecha inicial"]</label><input id="FechaInicial" name="FechaInicial" type="date" value="@filtro.FechaInicial?.ToString("yyyy-MM-dd")" /></div>
             <div><label for="FechaFinal">@T["Fecha final"]</label><input id="FechaFinal" name="FechaFinal" type="date" value="@filtro.FechaFinal?.ToString("yyyy-MM-dd")" /></div>
             <div class="billing-filter-client"><label for="Cliente">@T["Cliente o identificación"]</label><input id="Cliente" name="Cliente" value="@filtro.Cliente" maxlength="120" placeholder="@T["Nombre o identificación"]" /></div>
             <div><label for="NumeroDocumento">@T["Número de documento"]</label><input id="NumeroDocumento" name="NumeroDocumento" type="number" min="1" step="1" value="@filtro.NumeroDocumento" placeholder="@T["Ej. 125"]" /></div>
+            <div><label for="ReservaId">@T["Número de reserva"]</label><input id="ReservaId" name="ReservaId" type="number" min="1" step="1" value="@filtro.ReservaId" /></div>
+            @if (!User.IsInRole("Cliente"))
+            {
+                <div><label for="Encargado">@T["Encargado"]</label><input id="Encargado" name="Encargado" value="@filtro.Encargado" maxlength="120" /></div>
+                <div><label for="EstadoPago">@T["Estado de pago"]</label><select id="EstadoPago" name="EstadoPago">
+                    <option value="">@T["Todos"]</option>
+                    <option value="pendiente" selected="@(filtro.EstadoPago == "pendiente")">@T["Con saldo pendiente"]</option>
+                    <option value="pagado" selected="@(filtro.EstadoPago == "pagado")">@T["Pagado"]</option>
+                </select></div>
+            }
             @if (Model.MostrarSucursal)
             {
                 <div><label for="SucursalId">@T["Sucursal"]</label><select id="SucursalId" name="SucursalId"><option value="">@T["Todas las sucursales"]</option>

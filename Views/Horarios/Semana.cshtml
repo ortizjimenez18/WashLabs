@@ -1,0 +1,44 @@
+@model WashLabs.Models.ViewModels.AgendaSemanal
+@{ ViewData["Title"] = T["Agenda semanal"].Value; }
+@section Styles { <link rel="stylesheet" href="~/css/avance4.css" asp-append-version="true" /> }
+<section class="shell page-heading"><h1>@ViewData["Title"]</h1>
+    <p>@Model.Lunes.ToString("d", CultureInfo.CurrentUICulture) – @Model.Lunes.AddDays(6).ToString("d", CultureInfo.CurrentUICulture)</p>
+</section>
+<section class="shell history-section">
+    <form asp-action="Semana" method="get" class="a4-filter">
+        <input type="hidden" name="fecha" value="@Model.Lunes.ToString("yyyy-MM-dd")" />
+        <div><label for="sucursalId">@T["Sucursal"]</label><select id="sucursalId" name="sucursalId">
+            @foreach (var sede in Model.Sucursales) { <option value="@sede.SucursalId" selected="@(sede.SucursalId == Model.SucursalId)">@sede.Nombre</option> }
+        </select></div>
+        <button class="button" type="submit">@T["Consultar"]</button>
+    </form>
+    <nav class="a4-actions" aria-label="@T["Agenda semanal"]">
+        <a asp-action="Semana" asp-route-sucursalId="@Model.SucursalId" asp-route-fecha="@Model.Lunes.AddDays(-7).ToString("yyyy-MM-dd")">@T["Semana anterior"]</a>
+        <a asp-action="Semana" asp-route-sucursalId="@Model.SucursalId">@T["Semana actual"]</a>
+        <a asp-action="Semana" asp-route-sucursalId="@Model.SucursalId" asp-route-fecha="@Model.Lunes.AddDays(7).ToString("yyyy-MM-dd")">@T["Semana siguiente"]</a>
+        <a asp-action="Index" asp-route-sucursalId="@Model.SucursalId">@T["Horarios y bloqueos"]</a>
+    </nav>
+    <div class="document-panel table-wrap">
+        <table class="invoice-lines">
+            <thead><tr><th>@T["Fecha"]</th><th>@T["Horarios"]</th><th>@T["Bloqueos"]</th><th>@T["Reservas"]</th></tr></thead>
+            <tbody>
+            @for (var i = 0; i < 7; i++)
+            {
+                var dia = Model.Lunes.AddDays(i);
+                var horarios = Model.Horarios.Where(h => h.DiaSemana == i + 1 && h.Desde <= dia && (!h.Hasta.HasValue || h.Hasta >= dia)).OrderBy(h => h.Inicio).ToArray();
+                <tr>
+                    <th scope="row">@dia.ToString("ddd dd/MM", CultureInfo.CurrentUICulture)</th>
+                    <td>
+                        @if (horarios.Length == 0) { @T["Cerrado"] }
+                        @foreach (var h in horarios) { <div>@h.Inicio.ToString("HH:mm") – @h.Fin.ToString("HH:mm")</div> }
+                    </td>
+                    <td>@foreach (var b in Model.Bloqueos.Where(b => b.Fecha == dia))
+                        { <div>@(b.DiaCompleto ? T["Día completo"].Value : $"{b.Inicio:HH:mm} – {b.Fin:HH:mm}") · @b.Motivo</div> }</td>
+                    <td>@foreach (var c in Model.Citas.Where(c => c.Fecha == dia))
+                        { <div><a asp-controller="Reservas" asp-action="Detalle" asp-route-id="@c.Id">@c.Inicio.ToString("HH:mm") – @c.Fin.ToString("HH:mm") · @(await Contenido.MostrarAsync("Servicio", c.ServicioId, "Nombre", c.Servicio, nombreComercial: true))</a> <partial name="_EstadoReserva" model="c.Estado" /></div> }</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -19,7 +19,34 @@ public sealed class FacturacionController(IFacturaService facturas, IProductoSer
         MostrarEmision(new() { SucursalId = sucursalId ?? 0, Lineas = [new()] }, ct);
 
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Encargado,Administrador")]
-    public async Task<IActionResult> Crear(EmitirFacturaDTO solicitud, CancellationToken ct, string? cotizacion = null)
+    public Task<IActionResult> Crear(EmitirFacturaDTO solicitud, CancellationToken ct, string? cotizacion = null)
+    {
+        solicitud.Recompensa = null;
+        solicitud.VehiculoCanjeId = null;
+        return ConfirmarEmision(solicitud, ct, cotizacion);
+    }
+
+    [HttpGet, Authorize(Roles = "Cliente")]
+    public async Task<IActionResult> CanjearCompra(int vehiculoId, string recompensa, int? sucursalId, CancellationToken ct)
+    {
+        if (!ModelState.IsValid || !(await operaciones.WashPointsAsync(ct, User.Id()))
+            .Any(p => p.Vehiculo.VehiculoId == vehiculoId && p.RecompensaDisponible)) return NotFound();
+        if (recompensa != "D" && !recompensa.StartsWith("P:", StringComparison.Ordinal)) return BadRequest();
+        return await MostrarEmision(new() { ClienteId = User.Id(), VehiculoCanjeId = vehiculoId,
+            Recompensa = recompensa, SucursalId = sucursalId ?? 0, Lineas = [new() { Cantidad = 0 }] }, ct);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Cliente")]
+    public async Task<IActionResult> CanjearCompra(EmitirFacturaDTO solicitud, CancellationToken ct, string? cotizacion = null)
+    {
+        solicitud.ClienteId = User.Id();
+        ModelState.Remove("Solicitud.ClienteId");
+        ModelState.Remove(nameof(EmitirFacturaDTO.ClienteId));
+        if (!solicitud.VehiculoCanjeId.HasValue || string.IsNullOrWhiteSpace(solicitud.Recompensa)) return BadRequest();
+        return await ConfirmarEmision(solicitud, ct, cotizacion);
+    }
+
+    private async Task<IActionResult> ConfirmarEmision(EmitirFacturaDTO solicitud, CancellationToken ct, string? cotizacion)
     {
         if (ModelState.IsValid)
         {
@@ -30,7 +57,9 @@ public sealed class FacturacionController(IFacturaService facturas, IProductoSer
                 TempData["Mensaje"] = "Factura emitida correctamente.";
                 return RedirectToAction(nameof(Detalle), new { id });
             }
-            ModelState.AddModelError("", "No se pudo emitir la factura. Revisa el cliente, la sucursal, las líneas y las cantidades.");
+            ModelState.AddModelError("", solicitud.VehiculoCanjeId.HasValue
+                ? "Esta recompensa ya no está disponible o no corresponde a esta operación."
+                : "No se pudo emitir la factura. Revisa el cliente, la sucursal, las líneas y las cantidades.");
         }
         if (solicitud.Lineas.Count is < 1 or > 50) solicitud.Lineas = [new()];
         return await MostrarEmision(solicitud, ct);
@@ -42,9 +71,22 @@ public sealed class FacturacionController(IFacturaService facturas, IProductoSer
         var encargado = await cuentas.SesionAsync(UsuarioId, ct);
         if (formulario is null || encargado is null) return NotFound();
         solicitud.SucursalId = formulario.SucursalId;
+        var clientes = await operaciones.ClientesAsync(ct);
+        var catalogo = await productos.ListarAsync(null, null, ct);
+        if (solicitud.VehiculoCanjeId.HasValue)
+        {
+            clientes = clientes.Where(c => c.ClienteId == User.Id()).ToArray();
+            if (solicitud.Recompensa?.StartsWith("P:", StringComparison.Ordinal) == true)
+            {
+                var premio = catalogo.SingleOrDefault(p => $"P:{p.ProductoId}" == solicitud.Recompensa
+                    && p.Precio is > 0 and <= CanjeWashPoints.Limite);
+                if (premio is null) return NotFound();
+                ViewData["Premio"] = premio;
+            }
+        }
         var tasa = await hacienda.VentaAsync(ct);
         return View("Crear", new EmitirFacturaViewModel(solicitud, formulario, encargado.Nombre,
-            await operaciones.ClientesAsync(ct), await productos.ListarAsync(null, null, ct), tasa,
+            clientes, catalogo, tasa,
             hacienda.Proteger(tasa, UsuarioId, solicitud.SolicitudId.ToString("D"))));
     }
     public async Task<IActionResult> Index([FromQuery] FiltroFacturacionDTO filtro, CancellationToken cancellationToken)
@@ -60,6 +102,9 @@ public sealed class FacturacionController(IFacturaService facturas, IProductoSer
         if (!ModelState.IsValid) return BadRequest();
         var factura = await facturas.ObtenerAsync(id, cancellationToken, UsuarioId);
         if (factura is null) return NotFound();
+        if (!User.IsInRole("Cliente") && factura.TipoDocumento == "FACTURA" && factura.Estado == "Pendiente"
+            && factura.Total > factura.MontoPagado)
+            ViewData["MetodosCobro"] = await facturas.MetodosCobroAsync(cancellationToken);
         var puedeEditar = factura.PermiteProductos && (User.IsInRole("Encargado") || User.IsInRole("Administrador"));
         if (factura.TipoDocumento == "PROFORMA")
             factura = factura with { TipoCambio = await hacienda.VentaAsync(cancellationToken),
@@ -105,8 +150,13 @@ public sealed class FacturacionController(IFacturaService facturas, IProductoSer
     public async Task<IActionResult> QuitarProducto(long id, long detalleId, CancellationToken ct, string? volverUrl = null)
     {
         if (!ModelState.IsValid) return BadRequest();
-        TempData["Mensaje"] = await facturas.QuitarProductoAsync(id, detalleId, UsuarioId, ct)
-            ? "Línea retirada. Los totales de la proforma se recalcularon."
+        var factura = await facturas.ObtenerAsync(id, ct, UsuarioId);
+        if (factura is null) return NotFound();
+        var eraRegalo = factura.Lineas.Any(l => l.DetalleFacturaId == detalleId && l.EsPremioWashPoints);
+        var quitado = await facturas.QuitarProductoAsync(id, detalleId, UsuarioId, ct);
+        TempData["Mensaje"] = quitado
+            ? eraRegalo ? "Regalo WashPoints quitado. La recompensa quedó disponible nuevamente."
+                : "Línea retirada. Los totales de la proforma se recalcularon."
             : "No se pudo quitar la línea. Revisa el documento y sus permisos.";
         return RedirectToAction(nameof(Detalle), new { id, volverUrl = VolverSeguro(volverUrl) });
     }
@@ -114,6 +164,17 @@ public sealed class FacturacionController(IFacturaService facturas, IProductoSer
     private string? VolverSeguro(string? url) => !string.IsNullOrEmpty(url) && Url.IsLocalUrl(url)
         && (url == "/Facturacion" || url == "/Facturacion/Index" || url.StartsWith("/Facturacion?", StringComparison.Ordinal)
             || url.StartsWith("/Facturacion/Index?", StringComparison.Ordinal)) ? url : null;
+
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Encargado,Administrador")]
+    public async Task<IActionResult> Cobrar(long id, byte metodoId, decimal? recibido, CancellationToken ct)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        var resultado = await facturas.CobrarAsync(id, UsuarioId, metodoId, recibido, ct);
+        TempData["Mensaje"] = resultado.Exito ? "Pago registrado." : resultado.Error;
+        if (resultado.Vuelto is { } vuelto)
+            TempData["Vuelto"] = vuelto.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("es-CR"));
+        return RedirectToAction(nameof(Detalle), new { id });
+    }
 
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Encargado,Administrador")]
     public async Task<IActionResult> CompletarCita(long id, CancellationToken ct, string? volverUrl = null, string? cotizacion = null)

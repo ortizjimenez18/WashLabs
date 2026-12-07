@@ -16,9 +16,18 @@ namespace WashLabs.Controllers
             _inicio = inicio;
         }
 
-        public async Task<IActionResult> Index(CancellationToken cancellationToken)
+        public async Task<IActionResult> Index(CancellationToken cancellationToken, string? tipoLavado = null)
         {
-            return View(await _inicio.ObtenerAsync(cancellationToken));
+            var inicio = await _inicio.ObtenerAsync(cancellationToken);
+            var tipos = inicio.Servicios.Select(s => s.TipoLavado).OfType<string>()
+                .Distinct().Order().ToArray();
+            ViewData["TiposLavado"] = tipos;
+            if (tipoLavado is not null && tipos.Contains(tipoLavado))
+            {
+                ViewData["TipoLavado"] = tipoLavado;
+                inicio = inicio with { Servicios = inicio.Servicios.Where(s => s.TipoLavado == tipoLavado).ToArray() };
+            }
+            return View(inicio);
         }
 
         public IActionResult Privacy()

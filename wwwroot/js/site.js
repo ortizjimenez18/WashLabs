@@ -1,6 +1,46 @@
 const washLabsTextos = JSON.parse(document.getElementById('washlabs-textos')?.textContent ?? '{}');
 const washLabsTexto = texto => Object.hasOwn(washLabsTextos, texto) ? washLabsTextos[texto] : texto;
 
+for (const formulario of document.querySelectorAll('[data-washpoints-choice]')) {
+    const modo = formulario.elements.namedItem('modo');
+    const premios = [...formulario.querySelectorAll('[data-washpoints-opcion]')];
+    const acciones = [...formulario.querySelectorAll('[data-washpoints-accion]')];
+    const actualizar = () => {
+        const seleccionado = modo.value;
+        premios.forEach(opcion => {
+            const activa = opcion.dataset.washpointsOpcion === seleccionado;
+            opcion.hidden = !activa;
+            const select = opcion.querySelector('select');
+            select.disabled = !activa;
+            select.required = activa;
+        });
+        acciones.forEach(accion => { accion.hidden = accion.dataset.washpointsAccion !== seleccionado; });
+    };
+    formulario.addEventListener('change', actualizar);
+    actualizar();
+}
+
+const camposConMensajeLocalizado = new WeakSet();
+document.addEventListener('invalid', event => {
+    const campo = event.target;
+    const validez = campo.validity;
+    if (!validez || validez.customError) return;
+    const mensaje = validez.valueMissing ? campo.dataset.valRequired || washLabsTexto('Completa este campo.')
+        : validez.typeMismatch && campo.type === 'email' ? campo.dataset.valEmail || washLabsTexto('Indica un correo válido.')
+        : validez.tooLong || validez.tooShort ? campo.dataset.valLength
+        : validez.rangeOverflow || validez.rangeUnderflow ? campo.dataset.valRange
+        : null;
+    campo.setCustomValidity(mensaje || washLabsTexto('Revisa el valor de este campo.'));
+    camposConMensajeLocalizado.add(campo);
+}, true);
+
+for (const evento of ['input', 'change']) {
+    document.addEventListener(evento, ({ target }) => {
+        if (!camposConMensajeLocalizado.delete(target)) return;
+        target.setCustomValidity('');
+    }, true);
+}
+
 (() => {
     document.documentElement.classList.add('js-ready');
     const selectorIdioma = document.querySelector('.nav-idioma form');
@@ -259,19 +299,20 @@ const washLabsTexto = texto => Object.hasOwn(washLabsTextos, texto) ? washLabsTe
     }
     function serviceDetails() {
         const option = service.selectedOptions[0];
-        const available = vehicle.selectedOptions[0]?.dataset.canjeDisponible === 'si';
-        const applies = available && option?.dataset.canjeAplicable === 'si';
         const duration = form.querySelector('[data-booking-duration]');
         const price = form.querySelector('[data-booking-price]');
-        const washPoints = form.querySelector('[data-booking-washpoints]');
         if (duration) duration.textContent = option?.dataset.duration ? `${option.dataset.duration} min` : '';
-        if (price) price.textContent = applies ? '₡ 0' : option?.dataset.price || '';
-        if (washPoints) {
-            washPoints.hidden = !available;
-            washPoints.textContent = applies
-                ? washLabsTexto('WashPoints cubre el 100 % de este Wash Express. El canje se confirma al emitir la factura.')
-                : washLabsTexto('Esta matrícula tiene un Wash Express gratis. Selecciona Wash Express para usar la recompensa.');
-        }
+        if (price) price.textContent = option?.dataset.price || '';
+        const resumen = form.querySelector('[data-booking-reward-total]');
+        if (!resumen) return;
+        const recompensa = form.querySelector('[name="Reserva.Recompensa"]').value;
+        const neto = Number(option?.dataset.precioNeto);
+        if (!option?.value || !Number.isFinite(neto)) { resumen.textContent = ''; return; }
+        const total = neto + Math.round(neto * 13) / 100;
+        const conCanje = recompensa === 'D' ? Math.max(0, total - 10000)
+            : recompensa === `S:${option.value}` && neto <= 10000 ? 0 : total;
+        const importe = '₡ ' + conCanje.toLocaleString('es-CR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        resumen.textContent = washLabsTexto('Total estimado con WashPoints: {0}').replace('{0}', importe);
     }
     function vehicles() {
         const current = vehicle.value;

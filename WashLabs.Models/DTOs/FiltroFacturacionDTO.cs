@@ -15,6 +15,12 @@ public sealed class FiltroFacturacionDTO : IValidatableObject
     public string? Cliente { get; set; }
     [Range(1, long.MaxValue, ErrorMessage = "El número de documento debe ser positivo.")]
     public long? NumeroDocumento { get; set; }
+    [Range(1, long.MaxValue)]
+    public long? ReservaId { get; set; }
+    [StringLength(120)]
+    public string? Encargado { get; set; }
+    [RegularExpression("^(pendiente|pagado)$")]
+    public string? EstadoPago { get; set; }
     [Range(1, int.MaxValue, ErrorMessage = "Selecciona una sucursal válida.")]
     public int? SucursalId { get; set; }
     [RegularExpression("^(recientes|antiguas|mayor|menor)$", ErrorMessage = "Selecciona un orden válido.")]
