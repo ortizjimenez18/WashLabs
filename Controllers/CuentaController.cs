@@ -63,7 +63,7 @@ public sealed class CuentaController(ICuentaService cuentas, IActionDescriptorCo
             ModelState.AddModelError("", "El correo o la contraseña no son correctos.");
         }
         model.Clave = "";
-        ModelState.Remove(nameof(model.Clave));
+        ModelState.SetModelValue(nameof(model.Clave), "", "");
         return View(model);
     }
     [AllowAnonymous, HttpGet]
@@ -79,12 +79,13 @@ public sealed class CuentaController(ICuentaService cuentas, IActionDescriptorCo
             {
                 var usuario = await cuentas.IniciarAsync(model.Correo, model.Clave, ct);
                 if (usuario is not null) await AbrirSesion(usuario, false);
+                TempData["Exito"] = "Cuenta creada correctamente.";
                 return RedirectToAction("Index", "Home");
             }
             ModelState.AddModelError("", resultado.Error ?? "No se pudo crear la cuenta.");
         }
         model.Clave = model.ConfirmarClave = "";
-        ModelState.Remove(nameof(model.Clave)); ModelState.Remove(nameof(model.ConfirmarClave));
+        ModelState.SetModelValue(nameof(model.Clave), "", ""); ModelState.SetModelValue(nameof(model.ConfirmarClave), "", "");
         return View(model);
     }
     [Authorize, HttpPost, ValidateAntiForgeryToken]

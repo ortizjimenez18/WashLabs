@@ -9,12 +9,24 @@ namespace WashLabs.Controllers;
 
 [Authorize(Roles = "Cliente,Encargado,Administrador")]
 public sealed class ReservasController(IReservaService reservas, IOperacionService operaciones, IFacturaService facturas,
-    WashLabs.Services.TipoCambioHacienda hacienda, IProductoService productos) : Controller
+    WashLabs.Services.TipoCambioHacienda hacienda, IProductoService productos,
+    WashLabs.Services.DocumentosPdf documentosPdf, IServicioService catalogoServicios) : Controller
 {
     // Para evaluar otra sucursal desde una sesión administrativa, indicar aquí su encargado.
     internal const int EncargadoDePruebaId = 0;
     private int EncargadoUsuarioId => User.IsInRole("Administrador") && EncargadoDePruebaId > 0
         ? EncargadoDePruebaId : User.Id();
+
+    [HttpGet, ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Pdf(long id, CancellationToken ct)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        var reserva = User.IsInRole("Cliente") ? await reservas.ObtenerClienteAsync(id, User.Id(), ct)
+            : await reservas.ObtenerAsync(id, EncargadoUsuarioId, ct);
+        if (reserva is null) return NotFound();
+        var documento = reserva.FacturaId.HasValue ? await facturas.ObtenerAsync(reserva.FacturaId.Value, ct, User.Id()) : null;
+        return File(await documentosPdf.ReservaAsync(reserva, documento), "application/pdf", $"WashLabs-Reserva-{id}.pdf");
+    }
 
     private async Task<bool> CargarFormulario(CrearReservaViewModel model, CancellationToken ct)
     {
@@ -84,11 +96,12 @@ public sealed class ReservasController(IReservaService reservas, IOperacionServi
         return View(model);
     }
 
-    public async Task<IActionResult> Index(CancellationToken cancellationToken, string? cliente = null, DateOnly? fecha = null, string? estado = null, string? tipoLavado = null)
+    public async Task<IActionResult> Index(CancellationToken cancellationToken, string? cliente = null, DateOnly? fecha = null, string? estado = null, string? tipoLavado = null, int? servicioId = null)
     {
         if (User.IsInRole("Cliente")) return View(await reservas.ListarClienteAsync(User.Id(), cancellationToken));
         if (!ModelState.IsValid) return BadRequest();
-        var historial = await reservas.ListarAsync(EncargadoUsuarioId, cancellationToken, cliente, fecha, estado, tipoLavado);
+        ViewData["ServiciosFiltro"] = await catalogoServicios.ListarAsync(cancellationToken);
+        var historial = await reservas.ListarAsync(EncargadoUsuarioId, cancellationToken, cliente, fecha, estado, tipoLavado, servicioId);
         return historial is null ? NotFound("El usuario no tiene acceso al historial de reservas.") : View(historial);
     }
 
@@ -106,6 +119,17 @@ public sealed class ReservasController(IReservaService reservas, IOperacionServi
                 ViewData["ServiciosReprogramar"] = (await reservas.FormularioAsync(User.Id(), cancellationToken))?.Servicios;
         }
         return reserva is null ? NotFound() : View(reserva);
+    }
+
+    [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Encargado,Administrador")]
+    public async Task<IActionResult> IniciarAtencion(long id, CancellationToken ct)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        if (await reservas.ObtenerAsync(id, EncargadoUsuarioId, ct) is null) return NotFound();
+        TempData["Mensaje"] = await reservas.IniciarAtencionAsync(id, EncargadoUsuarioId, ct)
+            ? "Atención iniciada. La reserva está En proceso."
+            : "No se pudo iniciar la atención. Revisa la confirmación y el estado de la reserva.";
+        return RedirectToAction(nameof(Detalle), new { id });
     }
 
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Encargado,Administrador")]

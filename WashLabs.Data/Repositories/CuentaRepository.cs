@@ -36,5 +36,5 @@ public sealed class CuentaRepository(WashLabsDbContext context) : ICuentaReposit
     }
     public async Task GuardarClaveAsync(int id, string hash, CancellationToken ct) =>
         _ = await context.Usuarios.Where(u => u.UsuarioId == id).ExecuteUpdateAsync(s => s
-            .SetProperty(u => u.PasswordHash, hash).SetProperty(u => u.FechaActualizacion, DateTime.Now), ct);
+            .SetProperty(u => u.PasswordHash, hash).SetProperty(u => u.FechaActualizacion, WashLabs.Models.DTOs.DisponibilidadReserva.Ahora), ct);
 }

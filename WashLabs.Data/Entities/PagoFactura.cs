@@ -13,6 +13,10 @@ public partial class PagoFactura
 
     public decimal Monto { get; set; }
 
+    public decimal? MontoRecibido { get; set; }
+
+    public decimal? Vuelto { get; set; }
+
     public string? Referencia { get; set; }
 
     public DateTime FechaPago { get; set; }

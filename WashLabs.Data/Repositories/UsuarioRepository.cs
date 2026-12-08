@@ -55,7 +55,7 @@ public sealed class UsuarioRepository(WashLabsDbContext context) : IUsuarioRepos
             await context.Usuarios.Where(u => u.UsuarioId == usuarioId).ExecuteUpdateAsync(s => s
                 .SetProperty(u => u.RolId, destino!.RolId)
                 .SetProperty(u => u.SucursalId, (int?)null)
-                .SetProperty(u => u.FechaActualizacion, DateTime.Now), ct);
+                .SetProperty(u => u.FechaActualizacion, WashLabs.Models.DTOs.DisponibilidadReserva.Ahora), ct);
             await tx.CommitAsync(ct);
             return null;
         }

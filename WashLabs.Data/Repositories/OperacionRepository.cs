@@ -67,7 +67,7 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
         db.Citas.Where(c => c.Facturas != null && c.Facturas.TipoDocumento == "PROFORMA"
             && c.Facturas.Observaciones == CanjeWashPoints.Concepto
             && (c.EstadoCita.Nombre == "Pendiente" || c.EstadoCita.Nombre == "Confirmada"
-                || c.EstadoCita.Nombre == "Reprogramada"));
+                || c.EstadoCita.Nombre == "Reprogramada" || c.EstadoCita.Nombre == "En proceso"));
 
     public async Task<IReadOnlyList<int>> VehiculosConCanjeReservadoAsync(int? clienteId, CancellationToken ct) =>
         await context.Citas.Where(c => (!clienteId.HasValue || c.ClienteId == clienteId.Value)
@@ -98,8 +98,8 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
                 || u.Rol.Nombre == "Encargado" && u.Sucursal != null && u.Sucursal.Activa && u.SucursalId == c.SucursalId))
                 && c.Cliente.Activo && c.Vehiculo.Activo && c.Vehiculo.ClienteId == c.ClienteId && c.Sucursal.Activa);
             var cambiadas = await citas.Where(c => c.EstadoCita.Nombre == "Pendiente" || c.EstadoCita.Nombre == "Confirmada"
-                || c.EstadoCita.Nombre == "Reprogramada").ExecuteUpdateAsync(s => s
-                    .SetProperty(c => c.EstadoCitaId, estado.Value).SetProperty(c => c.FechaActualizacion, DateTime.Now), ct);
+                || c.EstadoCita.Nombre == "Reprogramada" || c.EstadoCita.Nombre == "En proceso").ExecuteUpdateAsync(s => s
+                    .SetProperty(c => c.EstadoCitaId, estado.Value).SetProperty(c => c.FechaActualizacion, DisponibilidadReserva.Ahora), ct);
             if (cambiadas == 0)
                 return await citas.AnyAsync(c => c.EstadoCitaId == estado.Value
                     && context.Facturas.Any(f => f.CitaId == id && f.TipoDocumento == "FACTURA"), ct);
@@ -174,7 +174,7 @@ public sealed class OperacionRepository(WashLabsDbContext context) : IOperacionR
                     await CanjesFacturaRepository.AsegurarRecompensasAsync(context, tarjeta, configuracion.MetaLavados,
                         configuracion.DescripcionRecompensa, ct);
                 else tarjeta.RecompensaDisponible = false;
-                tarjeta.FechaActualizacion = DateTime.Now;
+                tarjeta.FechaActualizacion = DisponibilidadReserva.Ahora;
             }
             await context.SaveChangesAsync(ct);
             await transaction.CommitAsync(ct);

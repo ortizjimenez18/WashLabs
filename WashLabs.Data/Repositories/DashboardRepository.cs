@@ -35,7 +35,7 @@ public sealed class DashboardRepository(WashLabsDbContext context)
             .OrderBy(g => g.Key.EstadoCitaId)
             .Select(g => new DatoDashboard(g.Key.Nombre, g.Count())).ToListAsync(ct);
 
-        var estados = new[] { "Pendiente", "Confirmada", "Reprogramada", "Completada", "Cancelada", "No asistió" };
+        var estados = new[] { "Pendiente", "Confirmada", "En proceso", "Reprogramada", "Completada", "Cancelada", "No asistió" };
         var porEstado = estados.Select(e => reservas.FirstOrDefault(r => r.Nombre == e) ?? new DatoDashboard(e, 0))
             .Concat(reservas.Where(r => !estados.Contains(r.Nombre))).ToArray();
         var datos = new DashboardDTO(fecha, productos, porEstado);

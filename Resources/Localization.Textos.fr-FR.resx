@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -876,4 +876,30 @@
   <data name="Escribí una marca de 1 a 60 caracteres." xml:space="preserve"><value>Saisissez une marque de 1 à 60 caractères.</value></data>
   <data name="Escribí el nombre de la marca del vehículo." xml:space="preserve"><value>Saisissez le nom de la marque du véhicule.</value></data>
   <data name="Usá tres letras, un guion y tres números, como ABC-123." xml:space="preserve"><value>Saisissez trois lettres, un tiret et trois chiffres, comme ABC-123.</value></data>
+  <data name="Descargar PDF" xml:space="preserve"><value>Télécharger le PDF</value></data>
+  <data name="Reserva" xml:space="preserve"><value>Réservation</value></data>
+  <data name="Mi sucursal" xml:space="preserve"><value>Ma succursale</value></data>
+  <data name="Consultar reservas" xml:space="preserve"><value>Consulter les réservations</value></data>
+  <data name="Reservas de hoy" xml:space="preserve"><value>Réservations du jour</value></data>
+  <data name="Por atender" xml:space="preserve"><value>À traiter</value></data>
+  <data name="Pendientes, confirmadas y reprogramadas" xml:space="preserve"><value>En attente, confirmées et reprogrammées</value></data>
+  <data name="Completadas" xml:space="preserve"><value>Terminées</value></data>
+  <data name="Servicios finalizados hoy" xml:space="preserve"><value>Services terminés aujourd’hui</value></data>
+  <data name="Porcentaje completado" xml:space="preserve"><value>Taux d’achèvement</value></data>
+  <data name="Sobre las reservas de hoy" xml:space="preserve"><value>Sur les réservations du jour</value></data>
+  <data name="Unidades" xml:space="preserve"><value>Unités</value></data>
+  <data name="Hoy" xml:space="preserve"><value>Aujourd’hui</value></data>
+  <data name="Histórico de ventas" xml:space="preserve"><value>Historique des ventes</value></data>
+  <data name="Ver datos" xml:space="preserve"><value>Voir les données</value></data>
+  <data name="Los valores del gráfico se muestran en la tabla de datos." xml:space="preserve"><value>Les valeurs du graphique figurent dans le tableau de données.</value></data>
+  <data name="En proceso" xml:space="preserve"><value>En cours</value></data>
+  <data name="Iniciar atención" xml:space="preserve"><value>Commencer la prestation</value></data>
+  <data name="Atención iniciada. La reserva está En proceso." xml:space="preserve"><value>La prestation a commencé. La réservation est En cours.</value></data>
+  <data name="No se pudo iniciar la atención. Revisa la confirmación y el estado de la reserva." xml:space="preserve"><value>La prestation n’a pas pu commencer. Vérifiez la confirmation et le statut de la réservation.</value></data>
+  <data name="Fecha de atención" xml:space="preserve"><value>Date de la prestation</value></data>
+  <data name="Cuenta creada correctamente." xml:space="preserve"><value>Le compte a été créé.</value></data>
+  <data name="Precio unitario (opcional)" xml:space="preserve"><value>Prix unitaire (facultatif)</value></data>
+  <data name="Sin asignar" xml:space="preserve"><value>Non attribué</value></data>
+  <data name="Modalidad de atención" xml:space="preserve"><value>Lieu de la prestation</value></data>
+  <data name="Atención en sucursal" xml:space="preserve"><value>En agence</value></data>
 </root>

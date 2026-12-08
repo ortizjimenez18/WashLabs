@@ -17,6 +17,16 @@
                     <option value="@codigo" selected="@(Context.Request.Query["tipoLavado"] == codigo)">@T[nombre]</option>
                 }
             </select></div>
+            <div><label for="servicioId">@T["Servicio"]</label><select name="servicioId" id="servicioId">
+                <option value="">@T["Todos"]</option>
+                @if (ViewData["ServiciosFiltro"] is IReadOnlyList<WashLabs.Models.DTOs.ServicioAdministracionDTO> servicios)
+                {
+                    @foreach (var servicio in servicios)
+                    {
+                        <option value="@servicio.ServicioId" selected="@(Context.Request.Query["servicioId"] == servicio.ServicioId.ToString())">@(await Contenido.MostrarAsync("Servicio", servicio.ServicioId, "Nombre", servicio.Nombre, nombreComercial: true))</option>
+                    }
+                }
+            </select></div>
             <button class="button" type="submit">@T["Filtrar"]</button>
             <a asp-action="Index" class="text-link">@T["Limpiar filtros"]</a>
         </form>

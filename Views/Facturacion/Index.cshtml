@@ -34,7 +34,10 @@
             </select></div>
             <div><label for="FechaInicial">@T["Fecha inicial"]</label><input id="FechaInicial" name="FechaInicial" type="date" value="@filtro.FechaInicial?.ToString("yyyy-MM-dd")" /></div>
             <div><label for="FechaFinal">@T["Fecha final"]</label><input id="FechaFinal" name="FechaFinal" type="date" value="@filtro.FechaFinal?.ToString("yyyy-MM-dd")" /></div>
-            <div class="billing-filter-client"><label for="Cliente">@T["Cliente o identificación"]</label><input id="Cliente" name="Cliente" value="@filtro.Cliente" maxlength="120" placeholder="@T["Nombre o identificación"]" /></div>
+            @if (!User.IsInRole("Cliente"))
+            {
+                <div class="billing-filter-client"><label for="Cliente">@T["Cliente o identificación"]</label><input id="Cliente" name="Cliente" value="@filtro.Cliente" maxlength="120" placeholder="@T["Nombre o identificación"]" /></div>
+            }
             <div><label for="NumeroDocumento">@T["Número de documento"]</label><input id="NumeroDocumento" name="NumeroDocumento" type="number" min="1" step="1" value="@filtro.NumeroDocumento" placeholder="@T["Ej. 125"]" /></div>
             <div><label for="ReservaId">@T["Número de reserva"]</label><input id="ReservaId" name="ReservaId" type="number" min="1" step="1" value="@filtro.ReservaId" /></div>
             @if (!User.IsInRole("Cliente"))

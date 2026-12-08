@@ -348,6 +348,7 @@ for (const evento of ['input', 'change']) {
             if (!response.ok) throw new Error('Disponibilidad no disponible');
             const hours = await response.json();
             if (current !== version) return;
+            if (time.value && !hours.includes(time.value)) time.value = '';
             status.textContent = hours.length ? washLabsTexto('Selecciona un horario disponible.') : washLabsTexto('No hay horarios disponibles para esa fecha y servicio. Selecciona otra fecha.');
             hours.forEach(hour => {
                 const button = document.createElement('button');
@@ -372,6 +373,12 @@ for (const evento of ['input', 'change']) {
     clientDetails();
     serviceDetails();
     if (service.value && date.value) availability(false);
+    function refreshAvailability() {
+        if (!document.hidden && service.value && date.value) availability(false);
+    }
+    window.addEventListener('focus', refreshAvailability);
+    document.addEventListener('visibilitychange', refreshAvailability);
+    setInterval(refreshAvailability, 30000);
 })();
 
 (() => {

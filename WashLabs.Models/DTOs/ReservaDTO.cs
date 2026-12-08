@@ -12,6 +12,8 @@ public sealed record ReservaDTO(long CitaId, DateTime FechaCreacion, DateOnly Fe
     string? Cliente = null, string? CorreoCliente = null, string? Observaciones = null, bool TieneCanjeWashPoints = false)
 {
     public string? Responsable { get; init; }
+    public string? EncargadoAtencion { get; init; }
+    public string Modalidad => "Atención en sucursal";
     public string? TipoLavado { get; init; }
     public int ServicioId { get; init; }
 }

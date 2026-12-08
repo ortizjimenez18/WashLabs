@@ -14,6 +14,8 @@
         <p><span class="meta-label">@T["Cliente"]</span> @Model.Cliente · @Model.CorreoCliente</p>
         <p><span class="meta-label">@T["Duración"]</span> @T["{0} minutos", (int)(Model.HoraFin - Model.HoraInicio).TotalMinutes]</p>
         @if (Model.Responsable is not null) { <p><span class="meta-label">@T["Registrada por"]</span> @Model.Responsable</p> }
+        <p><span class="meta-label">@T["Encargado"]</span> @(Model.EncargadoAtencion ?? T["Sin asignar"].Value)</p>
+        <p><span class="meta-label">@T["Modalidad de atención"]</span> @T[Model.Modalidad]</p>
         @if (Model.TipoLavado is { } tipo) { <p><span class="meta-label">@T["Tipo de lavado"]</span> @T[tipo switch { "EXTERIOR" => "Exterior", "INTERIOR" => "Interior", "COMPLETO" => "Completo", "PROTECCION" => "Protección", _ => tipo }]</p> }
         <p><span class="meta-label">@T["Matrícula del vehículo"]</span> @Model.Matricula</p>
         @if (Model.TieneCanjeWashPoints)
@@ -50,7 +52,9 @@
                     <tbody>
                         @foreach (var linea in documento.Lineas)
                         {
-                            <tr><th scope="row">@Contenido.LineaHistorica(linea.Descripcion)</th><td>@linea.Cantidad.ToString("0.##", moneda)</td>
+                            <tr><th scope="row">@Contenido.LineaHistorica(linea.Descripcion)
+                                @if (!string.IsNullOrWhiteSpace(linea.Observaciones)) { <small>@T["Observaciones"]: @linea.Observaciones</small> }
+                                </th><td>@linea.Cantidad.ToString("0.##", moneda)</td>
                                 <td>₡ @linea.PrecioUnitario.ToString("N2", moneda)</td><td>₡ @linea.Subtotal.ToString("N2", moneda)</td>
                                 <td>₡ @linea.Impuesto.ToString("N2", moneda)</td><td>₡ @linea.Descuento.ToString("N2", moneda)</td></tr>
                         }
@@ -71,7 +75,7 @@
         }
     </div>
     <div class="detail-actions reservation-detail-actions billing-no-print">
-        <button class="button" type="button" data-print-document>@T["Imprimir o guardar PDF"]</button>
+        <a class="button" asp-action="Pdf" asp-route-id="@Model.CitaId">@T["Descargar PDF"]</a>
         <a class="button" asp-action="Index">@T["Volver al historial"]</a>
         <a class="button" asp-controller="Facturacion" asp-action="Index">@T["Consultar facturación"]</a>
         @if (Model.FacturaId.HasValue)
@@ -91,9 +95,15 @@
                 <button class="button" type="submit">@T["Cancelar reserva"]</button>
             </form>
         }
-        @if (!User.IsInRole("Cliente") && Model.Estado.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada"))
+        @if (!User.IsInRole("Cliente") && Model.Estado.Nombre == "Confirmada")
         {
-            @if (User.IsInRole("Encargado"))
+            <form method="post" asp-action="IniciarAtencion" asp-route-id="@Model.CitaId">
+                <button class="button" type="submit">@T["Iniciar atención"]</button>
+            </form>
+        }
+        @if (!User.IsInRole("Cliente") && Model.Estado.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada" or "En proceso"))
+        {
+            @if (User.IsInRole("Encargado") && Model.Estado.Nombre != "En proceso")
             {
             <form method="post" asp-action="Reprogramar" asp-route-id="@Model.CitaId" class="filters">
                 <div><label for="fecha">@T["Nueva fecha"]</label><input type="date" id="fecha" name="fecha" value="@Model.Fecha.ToString("yyyy-MM-dd")" min="@DateOnly.FromDateTime(WashLabs.Models.DTOs.DisponibilidadReserva.Ahora).ToString("yyyy-MM-dd")" /></div>

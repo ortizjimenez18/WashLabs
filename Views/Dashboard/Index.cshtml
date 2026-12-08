@@ -1,25 +1,41 @@
 ﻿@model WashLabs.Models.DTOs.DashboardDTO
-@{ ViewData["Title"] = T["Panel de control"].Value; }
-<section class="shell history-section">
-    <h1>@ViewData["Title"]</h1>
-    <section class="document-panel">
-        <h2>@T["Tres productos con más unidades pedidas"]</h2>
-        <partial name="_Grafico" model="Model.Productos" />
-    </section>
-    <section class="document-panel">
-        <h2>@T["Reservaciones por estado"]</h2>
-        <p>@Model.Fecha.ToString("d", CultureInfo.CurrentUICulture)</p>
-        <partial name="_Grafico" model="Model.Reservas" />
-    </section>
-    @if (User.IsInRole("Administrador"))
-    {
-        <section class="document-panel">
-            <h2>@T["Reservaciones de hoy por sucursal"]</h2>
-            <partial name="_Grafico" model="Model.ReservasPorSucursal" />
-        </section>
-        <section class="document-panel">
-            <h2>@T["Tres servicios más vendidos"]</h2>
-            <partial name="_Grafico" model="Model.Servicios" />
-        </section>
-    }
+@using WashLabs.ViewModels
+@{
+    ViewData["Title"] = T["Panel de control"].Value;
+    var total = Model.Reservas.Sum(r => r.Cantidad);
+    var completadas = Model.Reservas.FirstOrDefault(r => r.Nombre == "Completada")?.Cantidad ?? 0;
+    var pendientes = Model.Reservas.Where(r => r.Nombre is "Pendiente" or "Confirmada" or "Reprogramada").Sum(r => r.Cantidad);
+    var porcentaje = total > 0 ? completadas / total * 100 : 0;
+    var productos = new GraficoDashboardViewModel("productos", "Tres productos con más unidades pedidas", "bar", Model.Productos, "Unidades", Horizontal: true);
+    var reservas = new GraficoDashboardViewModel("reservas", "Reservaciones por estado", "doughnut", Model.Reservas, "Reservas", Estados: true);
+    var sucursales = new GraficoDashboardViewModel("sucursales", "Reservaciones de hoy por sucursal", "bar", Model.ReservasPorSucursal, "Reservas");
+    var servicios = new GraficoDashboardViewModel("servicios", "Tres servicios más vendidos", "bar", Model.Servicios, "Unidades", Horizontal: true);
+}
+@section Styles { <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" /> }
+<section class="shell dashboard-page">
+    <header class="dashboard-heading">
+        <div><p class="eyebrow">WASHLABS / @T["Panel de control"]</p><h1>@ViewData["Title"]</h1>
+            <p class="muted">@(User.IsInRole("Administrador") ? T["Todas las sucursales"] : T["Mi sucursal"]) · @Model.Fecha.ToString("D", CultureInfo.CurrentUICulture)</p>
+        </div>
+        <a class="button" asp-controller="Reservas" asp-action="Index">@T["Consultar reservas"] <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="dashboard-kpis">
+        <article><p>@T["Reservas de hoy"]</p><strong>@total.ToString("0")</strong><span>@T["Todos los estados"]</span></article>
+        <article><p>@T["Por atender"]</p><strong>@pendientes.ToString("0")</strong><span>@T["Pendientes, confirmadas y reprogramadas"]</span></article>
+        <article><p>@T["Completadas"]</p><strong>@completadas.ToString("0")</strong><span>@T["Servicios finalizados hoy"]</span></article>
+        <article><p>@T["Porcentaje completado"]</p><strong>@porcentaje.ToString("0.#")<small>%</small></strong><span>@T["Sobre las reservas de hoy"]</span></article>
+    </div>
+    <div class="dashboard-grid">
+        <partial name="_Grafico" model="productos" />
+        <partial name="_Grafico" model="reservas" />
+        @if (User.IsInRole("Administrador"))
+        {
+            <partial name="_Grafico" model="sucursales" />
+            <partial name="_Grafico" model="servicios" />
+        }
+    </div>
 </section>
+@section Scripts {
+    <script src="~/lib/chartjs/chart.umd.min.js" asp-append-version="true"></script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}

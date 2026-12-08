@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -880,4 +880,30 @@
   <data name="Escribí una marca de 1 a 60 caracteres." xml:space="preserve"><value>Escribí una marca de 1 a 60 caracteres.</value></data>
   <data name="Escribí el nombre de la marca del vehículo." xml:space="preserve"><value>Escribí el nombre de la marca del vehículo.</value></data>
   <data name="Usá tres letras, un guion y tres números, como ABC-123." xml:space="preserve"><value>Usá tres letras, un guion y tres números, como ABC-123.</value></data>
+  <data name="Descargar PDF" xml:space="preserve"><value>Descargar PDF</value></data>
+  <data name="Reserva" xml:space="preserve"><value>Reserva</value></data>
+  <data name="Mi sucursal" xml:space="preserve"><value>Mi sucursal</value></data>
+  <data name="Consultar reservas" xml:space="preserve"><value>Consultar reservas</value></data>
+  <data name="Reservas de hoy" xml:space="preserve"><value>Reservas de hoy</value></data>
+  <data name="Por atender" xml:space="preserve"><value>Por atender</value></data>
+  <data name="Pendientes, confirmadas y reprogramadas" xml:space="preserve"><value>Pendientes, confirmadas y reprogramadas</value></data>
+  <data name="Completadas" xml:space="preserve"><value>Completadas</value></data>
+  <data name="Servicios finalizados hoy" xml:space="preserve"><value>Servicios finalizados hoy</value></data>
+  <data name="Porcentaje completado" xml:space="preserve"><value>Porcentaje completado</value></data>
+  <data name="Sobre las reservas de hoy" xml:space="preserve"><value>Sobre las reservas de hoy</value></data>
+  <data name="Unidades" xml:space="preserve"><value>Unidades</value></data>
+  <data name="Hoy" xml:space="preserve"><value>Hoy</value></data>
+  <data name="Histórico de ventas" xml:space="preserve"><value>Histórico de ventas</value></data>
+  <data name="Ver datos" xml:space="preserve"><value>Ver datos</value></data>
+  <data name="Los valores del gráfico se muestran en la tabla de datos." xml:space="preserve"><value>Los valores del gráfico se muestran en la tabla de datos.</value></data>
+  <data name="En proceso" xml:space="preserve"><value>En proceso</value></data>
+  <data name="Iniciar atención" xml:space="preserve"><value>Iniciar atención</value></data>
+  <data name="Atención iniciada. La reserva está En proceso." xml:space="preserve"><value>Atención iniciada. La reserva está En proceso.</value></data>
+  <data name="No se pudo iniciar la atención. Revisa la confirmación y el estado de la reserva." xml:space="preserve"><value>No se pudo iniciar la atención. Revisa la confirmación y el estado de la reserva.</value></data>
+  <data name="Fecha de atención" xml:space="preserve"><value>Fecha de atención</value></data>
+  <data name="Cuenta creada correctamente." xml:space="preserve"><value>Cuenta creada correctamente.</value></data>
+  <data name="Precio unitario (opcional)" xml:space="preserve"><value>Precio unitario (opcional)</value></data>
+  <data name="Sin asignar" xml:space="preserve"><value>Sin asignar</value></data>
+  <data name="Modalidad de atención" xml:space="preserve"><value>Modalidad de atención</value></data>
+  <data name="Atención en sucursal" xml:space="preserve"><value>Atención en sucursal</value></data>
 </root>

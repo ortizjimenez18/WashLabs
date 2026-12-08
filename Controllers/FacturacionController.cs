@@ -9,10 +9,23 @@ namespace WashLabs.Controllers;
 
 [Authorize(Roles = "Cliente,Encargado,Administrador")]
 public sealed class FacturacionController(IFacturaService facturas, IProductoService productos, IOperacionService operaciones,
-    WashLabs.Services.TipoCambioHacienda hacienda, IReservaService reservas, ICuentaService cuentas) : Controller
+    WashLabs.Services.TipoCambioHacienda hacienda, IReservaService reservas, ICuentaService cuentas,
+    WashLabs.Services.DocumentosPdf documentosPdf) : Controller
 {
     private int UsuarioId => User.IsInRole("Administrador") && ReservasController.EncargadoDePruebaId > 0
         ? ReservasController.EncargadoDePruebaId : User.Id();
+
+    [HttpGet, ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> Pdf(long id, CancellationToken ct)
+    {
+        if (!ModelState.IsValid) return BadRequest();
+        var factura = await facturas.ObtenerAsync(id, ct, UsuarioId);
+        if (factura is null || User.IsInRole("Cliente") && factura.ClienteId != User.Id()) return NotFound();
+        if (factura.TipoDocumento == "PROFORMA")
+            factura = factura with { TipoCambio = await hacienda.VentaAsync(ct),
+                Encargado = User.IsInRole("Cliente") ? null : (await cuentas.SesionAsync(UsuarioId, ct))?.Nombre };
+        return File(documentosPdf.Factura(factura), "application/pdf", $"WashLabs-{factura.TipoDocumento}-{id}.pdf");
+    }
 
     [HttpGet, Authorize(Roles = "Encargado,Administrador")]
     public Task<IActionResult> Crear(int? sucursalId, CancellationToken ct) =>
@@ -89,19 +102,26 @@ public sealed class FacturacionController(IFacturaService facturas, IProductoSer
             clientes, catalogo, tasa,
             hacienda.Proteger(tasa, UsuarioId, solicitud.SolicitudId.ToString("D"))));
     }
+    [HttpGet, ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Index([FromQuery] FiltroFacturacionDTO filtro, CancellationToken cancellationToken)
     {
+        if (User.IsInRole("Cliente"))
+        {
+            filtro.Cliente = null;
+            ModelState.Remove(nameof(filtro.Cliente));
+        }
         var historial = ModelState.IsValid ? await facturas.ConsultarAsync(filtro, UsuarioId, cancellationToken)
             : await facturas.OpcionesAsync(UsuarioId, cancellationToken);
         return View(new FacturacionIndexViewModel { Filtro = filtro, Historial = historial, MostrarSucursal = User.IsInRole("Administrador") });
     }
 
+    [HttpGet, ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Detalle(long id, CancellationToken cancellationToken,
         bool mostrarProductos = false, string? volverUrl = null)
     {
         if (!ModelState.IsValid) return BadRequest();
         var factura = await facturas.ObtenerAsync(id, cancellationToken, UsuarioId);
-        if (factura is null) return NotFound();
+        if (factura is null || User.IsInRole("Cliente") && factura.ClienteId != User.Id()) return NotFound();
         if (!User.IsInRole("Cliente") && factura.TipoDocumento == "FACTURA" && factura.Estado == "Pendiente"
             && factura.Total > factura.MontoPagado)
             ViewData["MetodosCobro"] = await facturas.MetodosCobroAsync(cancellationToken);
@@ -119,19 +139,19 @@ public sealed class FacturacionController(IFacturaService facturas, IProductoSer
     }
 
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Encargado,Administrador")]
-    public async Task<IActionResult> AgregarServicio(long id, int servicioId, decimal cantidad, CancellationToken ct, string? volverUrl = null)
+    public async Task<IActionResult> AgregarServicio(long id, int servicioId, decimal cantidad, CancellationToken ct, string? volverUrl = null, string? observaciones = null)
     {
         if (!ModelState.IsValid) return BadRequest();
-        TempData["Mensaje"] = await facturas.AgregarServicioAsync(id, servicioId, cantidad, UsuarioId, ct)
+        TempData["Mensaje"] = await facturas.AgregarServicioAsync(id, servicioId, cantidad, UsuarioId, ct, observaciones)
             ? "Servicio incluido en la proforma." : "No se pudo agregar el servicio. Si ya está en la orden, revisa sus unidades.";
         return RedirectToAction(nameof(Detalle), new { id, volverUrl = VolverSeguro(volverUrl) });
     }
 
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = "Encargado,Administrador")]
-    public async Task<IActionResult> AgregarProducto(long id, int productoId, decimal cantidad, CancellationToken ct, string? volverUrl = null)
+    public async Task<IActionResult> AgregarProducto(long id, int productoId, decimal cantidad, CancellationToken ct, string? volverUrl = null, decimal? precioUnitario = null, string? observaciones = null)
     {
         if (!ModelState.IsValid) return BadRequest();
-        TempData["Mensaje"] = await facturas.AgregarProductoAsync(id, productoId, cantidad, UsuarioId, ct)
+        TempData["Mensaje"] = await facturas.AgregarProductoAsync(id, productoId, cantidad, UsuarioId, ct, precioUnitario, observaciones)
             ? "Producto incluido en la proforma." : "No se pudo agregar el producto. Revisa la cantidad, el estado y los permisos.";
         return RedirectToAction(nameof(Detalle), new { id, volverUrl = VolverSeguro(volverUrl) });
     }

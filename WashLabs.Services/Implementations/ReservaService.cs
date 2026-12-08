@@ -8,6 +8,8 @@ namespace WashLabs.Services.Implementations;
 
 public sealed class ReservaService(IReservaRepository repository) : IReservaService
 {
+    public Task<bool> IniciarAtencionAsync(long id, int usuarioId, CancellationToken ct) =>
+        repository.IniciarAtencionAsync(id, usuarioId, DisponibilidadReserva.Ahora, ct);
     public Task<bool> ConfirmarAsync(long id, int clienteId, CancellationToken ct) =>
         repository.ConfirmarAsync(id, clienteId, DisponibilidadReserva.Ahora, ct);
     public Task<bool> ReprogramarAsync(long id, int usuarioId, DateOnly fecha, TimeOnly hora, CancellationToken ct, int? servicioId = null) =>
@@ -34,11 +36,11 @@ public sealed class ReservaService(IReservaRepository repository) : IReservaServ
                 return new(false, null, errores[^1].ErrorMessage);
         return await repository.CrearAsync(solicitud, encargadoId, creadorId ?? encargadoId, ct);
     }
-    public async Task<ReservasHistorialDTO?> ListarAsync(int encargadoId, CancellationToken cancellationToken = default, string? cliente = null, DateOnly? fecha = null, string? estado = null, string? tipoLavado = null)
+    public async Task<ReservasHistorialDTO?> ListarAsync(int encargadoId, CancellationToken cancellationToken = default, string? cliente = null, DateOnly? fecha = null, string? estado = null, string? tipoLavado = null, int? servicioId = null)
     {
         var encargado = await repository.ObtenerEncargadoAsync(encargadoId, cancellationToken);
         if (encargado is null) return null;
-        var reservas = await repository.ListarAsync(encargadoId, cancellationToken, cliente?.Trim(), fecha, estado?.Trim(), tipoLavado?.Trim());
+        var reservas = await repository.ListarAsync(encargadoId, cancellationToken, cliente?.Trim(), fecha, estado?.Trim(), tipoLavado?.Trim(), servicioId);
         return new(encargado.NombreCompleto, encargado.Sucursal?.Nombre ?? "Todas las sucursales",
             reservas.Select(ReservaMapper.ToResumenDTO).ToArray(), ClienteFiltro: cliente, FechaFiltro: fecha);
     }

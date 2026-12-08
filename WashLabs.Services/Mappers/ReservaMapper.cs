@@ -25,5 +25,9 @@ public static partial class ReservaMapper
         cita.Vehiculo.Matricula, cita.ClienteId, cita.Facturas?.FacturaId,
         cita.Cliente?.NombreCompleto, cita.Cliente?.Correo, cita.Observaciones,
         cita.Facturas?.Observaciones == CanjeWashPoints.Concepto)
-        { Responsable = cita.CreadoPorUsuario?.NombreCompleto, TipoLavado = cita.Servicio.TipoLavado, ServicioId = cita.ServicioId };
+        { Responsable = cita.CreadoPorUsuario?.NombreCompleto,
+            EncargadoAtencion = cita.HistorialEstadoCita.Where(h => h.EstadoNuevo?.Nombre == "En proceso")
+                .OrderByDescending(h => h.FechaCambio).ThenByDescending(h => h.HistorialEstadoCitaId)
+                .Select(h => h.Usuario?.NombreCompleto).FirstOrDefault(),
+            TipoLavado = cita.Servicio.TipoLavado, ServicioId = cita.ServicioId };
 }

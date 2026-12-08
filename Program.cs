@@ -8,6 +8,8 @@ using Microsoft.Extensions.Localization;
 using WashLabs.Localization;
 
 var configurarAcceso = args.Contains("--configurar-acceso");
+// Proyecto académico: licencia Community de QuestPDF.
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
 var builder = WebApplication.CreateBuilder(args.Where(a => a != "--configurar-acceso").ToArray());
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true)
     .AddEnvironmentVariables()
@@ -17,6 +19,7 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true)
 // IStringLocalizer<Textos> utiliza Resources/Localization.Textos.<cultura>.resx.
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.AddScoped<ContenidoOficial>();
+builder.Services.AddScoped<WashLabs.Services.DocumentosPdf>();
 // Centraliza los idiomas admitidos y la lectura de la preferencia desde la cookie.
 builder.Services.Configure<RequestLocalizationOptions>(Idiomas.Configurar);
 

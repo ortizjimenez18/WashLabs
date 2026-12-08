@@ -272,6 +272,7 @@ public partial class WashLabsDbContext : DbContext
 
             entity.Property(e => e.Cantidad).HasColumnType("decimal(10, 2)");
             entity.Property(e => e.Descripcion).HasMaxLength(300);
+            entity.Property(e => e.Observaciones).HasMaxLength(700);
             entity.Property(e => e.Descuento).HasColumnType("decimal(18, 2)");
             entity.Property(e => e.Impuesto)
                 .HasComputedColumnSql("(CONVERT([decimal](18,2),(([Cantidad]*[PrecioUnitario]-[Descuento])*[PorcentajeImpuesto])/(100.0)))", true)
@@ -569,6 +570,8 @@ public partial class WashLabsDbContext : DbContext
                 .HasPrecision(0)
                 .HasDefaultValueSql("(sysdatetime())");
             entity.Property(e => e.Monto).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.MontoRecibido).HasColumnType("decimal(18, 2)");
+            entity.Property(e => e.Vuelto).HasColumnType("decimal(18, 2)");
             entity.Property(e => e.Referencia).HasMaxLength(100);
 
             entity.HasOne(d => d.Factura).WithMany(p => p.PagosFactura)

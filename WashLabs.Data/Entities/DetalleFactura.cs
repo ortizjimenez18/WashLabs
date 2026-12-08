@@ -17,6 +17,8 @@ public partial class DetalleFactura
 
     public string Descripcion { get; set; } = null!;
 
+    public string? Observaciones { get; set; }
+
     public decimal Cantidad { get; set; }
 
     public decimal PrecioUnitario { get; set; }

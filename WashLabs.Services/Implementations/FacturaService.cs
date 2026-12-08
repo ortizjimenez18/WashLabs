@@ -25,10 +25,10 @@ public sealed class FacturaService(IFacturaRepository repository) : IFacturaServ
         repository.CambiarCantidadAsync(id, detalleId, cantidad, usuarioId, ct);
     public Task<bool> QuitarProductoAsync(long id, long detalleId, int usuarioId, CancellationToken ct) =>
         repository.QuitarProductoAsync(id, detalleId, usuarioId, ct);
-    public Task<bool> AgregarProductoAsync(long id, int productoId, decimal cantidad, int usuarioId, CancellationToken ct) =>
-        repository.AgregarProductoAsync(id, productoId, cantidad, usuarioId, ct);
-    public Task<bool> AgregarServicioAsync(long id, int servicioId, decimal cantidad, int usuarioId, CancellationToken ct) =>
-        repository.AgregarServicioAsync(id, servicioId, cantidad, usuarioId, ct);
+    public Task<bool> AgregarProductoAsync(long id, int productoId, decimal cantidad, int usuarioId, CancellationToken ct, decimal? precioUnitario = null, string? observaciones = null) =>
+        repository.AgregarProductoAsync(id, productoId, cantidad, usuarioId, ct, precioUnitario, observaciones);
+    public Task<bool> AgregarServicioAsync(long id, int servicioId, decimal cantidad, int usuarioId, CancellationToken ct, string? observaciones = null) =>
+        repository.AgregarServicioAsync(id, servicioId, cantidad, usuarioId, ct, observaciones);
     public async Task<IReadOnlyList<FacturaResumenDTO>> ListarAsync(CancellationToken cancellationToken, int usuarioId) =>
         (await repository.ListarAsync(cancellationToken, usuarioId)).Select(FacturaMapper.ToResumenDTO).ToArray();
 

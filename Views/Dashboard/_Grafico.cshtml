@@ -1,20 +1,30 @@
-﻿@model IReadOnlyList<WashLabs.Models.DTOs.DatoDashboard>
-@if (Model.Count == 0)
-{
-    <p>@T["No hay registros para mostrar."]</p>
+﻿@model WashLabs.ViewModels.GraficoDashboardViewModel
+@using System.Text.Json
+@{
+    var datos = Model.Datos.Select(d => new { nombre = T[d.Nombre].Value, cantidad = d.Cantidad, estado = Model.Estados ? d.Nombre : null }).ToArray();
+    var sinDatos = Model.Datos.All(d => d.Cantidad == 0);
 }
-else
-{
-    var maximo = Math.Max(1m, Model.Max(d => d.Cantidad));
-    <ul class="list-unstyled">
-        @foreach (var dato in Model)
-        {
-            <li>
-                <span>@T[dato.Nombre] — @dato.Cantidad.ToString("0.##")</span>
-                <meter min="0" max="@maximo.ToString(System.Globalization.CultureInfo.InvariantCulture)"
-                       value="@dato.Cantidad.ToString(System.Globalization.CultureInfo.InvariantCulture)"
-                       aria-label="@T[dato.Nombre]"></meter>
-            </li>
-        }
-    </ul>
-}
+<section class="dashboard-chart" aria-labelledby="titulo-@Model.Id">
+    <header><h2 id="titulo-@Model.Id">@T[Model.Titulo]</h2><p>@T[Model.Estados || Model.Id == "sucursales" ? "Hoy" : "Histórico de ventas"]</p></header>
+    @if (sinDatos)
+    {
+        <div class="dashboard-empty"><span aria-hidden="true">◌</span><p>@T["No hay registros para mostrar."]</p></div>
+    }
+    else
+    {
+        <div class="dashboard-canvas">
+            <canvas id="grafico-@Model.Id" role="img" aria-label="@T[Model.Titulo]" aria-describedby="tabla-@Model.Id"
+                    data-dashboard-chart data-type="@Model.Tipo" data-horizontal="@Model.Horizontal.ToString().ToLowerInvariant()"
+                    data-unit="@T[Model.Unidad]" data-values="@JsonSerializer.Serialize(datos)">
+                @T["Los valores del gráfico se muestran en la tabla de datos."]
+            </canvas>
+        </div>
+    }
+    <details class="dashboard-data" open="@sinDatos">
+        <summary>@T["Ver datos"]</summary>
+        <table id="tabla-@Model.Id"><caption class="dashboard-sr-only">@T[Model.Titulo]</caption>
+            <thead><tr><th scope="col">@T["Detalle"]</th><th scope="col">@T[Model.Unidad]</th></tr></thead>
+            <tbody>@foreach (var dato in datos) { <tr><th scope="row">@dato.nombre</th><td>@dato.cantidad.ToString("0.##")</td></tr> }</tbody>
+        </table>
+    </details>
+</section>

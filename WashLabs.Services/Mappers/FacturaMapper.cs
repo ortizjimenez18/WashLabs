@@ -24,19 +24,23 @@ public static class FacturaMapper
                 && (factura.CanjeSeleccionado!.DetalleFacturaId.HasValue
                     ? factura.CanjeSeleccionado.DetalleFacturaId == d.DetalleFacturaId
                     : factura.CanjeSeleccionado.Modo == "P" && factura.CanjeSeleccionado.ProductoId == d.ProductoId && d.Descuento > 0
-                        || factura.CanjeSeleccionado.Modo == "S" && factura.CanjeSeleccionado.ServicioId == d.ServicioId && d.Descuento > 0))).ToArray(),
+                        || factura.CanjeSeleccionado.Modo == "S" && factura.CanjeSeleccionado.ServicioId == d.ServicioId && d.Descuento > 0),
+            Observaciones: d.Observaciones)).ToArray(),
         factura.Subtotal,
         factura.DetallesFactura.GroupBy(d => d.PorcentajeImpuesto).OrderBy(g => g.Key)
             .Select(g => new ImpuestoFacturaDTO(g.Key, g.Sum(d => d.Impuesto ?? 0m))).ToArray(),
         factura.Total, factura.Cliente.Identificacion, factura.TipoDocumento, factura.CitaId,
         factura.TipoDocumento == "PROFORMA" && factura.EstadoFactura.Nombre == "Proforma"
-            && factura.Cita?.EstadoCita.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada"),
+            && factura.Cita?.EstadoCita.Nombre is ("Pendiente" or "Confirmada" or "Reprogramada" or "En proceso"),
         MontoPagado: factura.PagosFactura.Sum(p => p.Monto), CorreoCliente: factura.Cliente.Correo,
         TipoCambio: factura.TipoCambioVenta is > 0 && factura.FechaTipoCambioVenta is { } dia
             ? new TipoCambioVentaDTO(factura.TipoCambioVenta.Value, dia) : null,
         Encargado: factura.EmitidaPorUsuario?.NombreCompleto,
         TieneCanjeWashPoints: factura.Observaciones == CanjeWashPoints.Concepto || factura.CanjeSeleccionado is not null)
-        { MetodosPago = factura.PagosFactura.Select(p => p.MetodoPago?.Nombre).OfType<string>().Distinct().ToArray(),
+        { FechaAtencion = factura.Cita?.Fecha, HoraAtencion = factura.Cita?.HoraInicio,
+            Pagos = factura.PagosFactura.OrderBy(p => p.FechaPago).ThenBy(p => p.PagoFacturaId)
+                .Select(p => new PagoFacturaDTO(p.MetodoPago.Nombre, p.Monto, p.MontoRecibido, p.Vuelto, p.FechaPago)).ToArray(),
+            MetodosPago = factura.PagosFactura.Select(p => p.MetodoPago?.Nombre).OfType<string>().Distinct().ToArray(),
             BeneficioWashPoints = factura.CanjeSeleccionado is { Estado: < 2 } canje ? canje.Beneficio : null,
             ModoCanjeWashPoints = factura.CanjeSeleccionado?.Modo,
             CanjeWashPointsLiberado = factura.CanjeSeleccionado?.Estado == 2 };

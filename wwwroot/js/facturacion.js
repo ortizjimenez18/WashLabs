@@ -1,4 +1,3 @@
-document.querySelector('[data-print-document]')?.addEventListener('click', () => window.print());
 
 const cobro = document.querySelector('[data-cobro]');
 if (cobro) {
@@ -54,18 +53,20 @@ document.querySelectorAll('[data-catalog-preview]').forEach(form => {
     const selector = form.querySelector('select');
     const cantidad = form.querySelector('[name="cantidad"]');
     const precioUnitario = form.querySelector('.washlabs-price');
+    const precioIngresado = form.querySelector('[data-catalog-price]');
     const salida = form.querySelector('[data-catalog-totals]');
     const actualizar = () => {
-        const precio = selector.selectedOptions[0]?.dataset.price;
+        const precio = precioIngresado?.value || selector.selectedOptions[0]?.dataset.price;
         precioUnitario.textContent = precio ? dinero(enteroDecimal(precio)) : '';
         salida.textContent = '';
-        if (precio && cantidad.validity.valid) {
+        if (selector.value && precio && cantidad.validity.valid && (!precioIngresado || precioIngresado.validity.valid)) {
             const linea = calcularLinea(precio, cantidad.valueAsNumber, '13');
             mostrarPrevision(salida, linea, enteroDecimal(totalDocumento.dataset.billingTotal) + linea.total);
         }
     };
     selector.addEventListener('change', actualizar);
     cantidad.addEventListener('input', actualizar);
+    precioIngresado?.addEventListener('input', actualizar);
     actualizar();
 });
 
@@ -107,15 +108,16 @@ if (emision) {
         const articulos = new Set();
         filas().forEach(fila => {
             const selector = fila.querySelector('select');
-            const precio = selector.selectedOptions[0]?.dataset.price;
-            const cantidad = fila.querySelector('input');
+            const precioIngresado = fila.querySelector('[data-emision-price]');
+            const precio = precioIngresado?.value || selector.selectedOptions[0]?.dataset.price;
+            const cantidad = fila.querySelector('[name$=".Cantidad"]');
             const activa = cantidad.valueAsNumber > 0;
             const repetida = activa && articulos.has(selector.value);
             selector.required = cantidad.valueAsNumber !== 0;
             selector.setCustomValidity(repetida ? washLabsTexto('Este artículo ya está en el documento.') : '');
             if (activa && selector.value) articulos.add(selector.value);
             fila.querySelector('[data-emision-precio]').textContent = precio ? dinero(enteroDecimal(precio)) : '';
-            let linea = precio && cantidad.validity.valid && !repetida
+            let linea = selector.value && precio && cantidad.validity.valid && (!precioIngresado || precioIngresado.validity.valid) && !repetida
                 ? calcularLinea(precio, cantidad.valueAsNumber, '13') : null;
             if (linea && aplicarDescuento && saldoBeneficio > 0n) {
                 linea = netoConBeneficio(linea.subtotal, 1300n, saldoBeneficio);
@@ -136,7 +138,9 @@ if (emision) {
         agregar.disabled = filas().length >= 50;
     };
     const renumerar = () => filas().forEach((fila, i) => {
-        for (const [campo, elemento] of [['Articulo', fila.querySelector('select')], ['Cantidad', fila.querySelector('input')]]) {
+        for (const campo of ['Articulo', 'Cantidad', 'PrecioUnitario', 'Observaciones']) {
+            const elemento = fila.querySelector(`[name$=".${campo}"]`);
+            if (!elemento) continue;
             fila.querySelector(`label[for="${elemento.id}"]`).htmlFor = `Solicitud_Lineas_${i}__${campo}`;
             elemento.id = `Solicitud_Lineas_${i}__${campo}`;
             elemento.name = `Solicitud.Lineas[${i}].${campo}`;
@@ -146,6 +150,7 @@ if (emision) {
         const fila = ejemplo.cloneNode(true);
         fila.querySelector('select').value = '';
         fila.querySelector('input').value = '1';
+        fila.querySelectorAll('[data-emision-price], textarea').forEach(campo => { campo.value = ''; });
         lista.append(fila);
         renumerar();
         recalcular();
@@ -159,6 +164,7 @@ if (emision) {
         else {
             fila.querySelector('select').value = '';
             fila.querySelector('input').value = '1';
+            fila.querySelectorAll('[data-emision-price], textarea').forEach(campo => { campo.value = ''; });
         }
         renumerar();
         recalcular();

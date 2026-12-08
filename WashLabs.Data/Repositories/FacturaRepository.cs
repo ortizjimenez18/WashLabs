@@ -15,7 +15,9 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
         if (solicitud.SolicitudId == Guid.Empty || solicitud.Lineas.Count is < 1 or > 50 ||
             solicitud.Lineas.Any(l => l.Cantidad < 0 || l.Cantidad > 99999999)) return null;
         var lineas = solicitud.Lineas.Where(l => l.Cantidad > 0).ToArray();
+        if (lineas.Any(l => !PrecioValido(l.PrecioUnitario) || l.Observaciones?.Length > 700)) return null;
         var solicitaCanje = solicitud.VehiculoCanjeId.HasValue && !string.IsNullOrEmpty(solicitud.Recompensa);
+        if (solicitaCanje && lineas.Any(l => l.PrecioUnitario.HasValue)) return null;
         if (lineas.Length == 0 && !(solicitaCanje && solicitud.Recompensa!.StartsWith("P:", StringComparison.Ordinal))
             || lineas.Select(l => l.Articulo).Distinct(StringComparer.Ordinal).Count() != lineas.Length) return null;
 
@@ -60,6 +62,8 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
                     _ => null
                 };
                 if (detalle is null || detalle.PrecioUnitario < 0) return null;
+                detalle.PrecioUnitario = linea.PrecioUnitario ?? detalle.PrecioUnitario;
+                detalle.Observaciones = LimpiarObservaciones(linea.Observaciones);
                 detalle.Cantidad = linea.Cantidad;
                 detalle.PorcentajeImpuesto = 13m;
                 factura.DetallesFactura.Add(detalle);
@@ -121,7 +125,7 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
             await transaction.CommitAsync(ct);
             return proforma.FacturaId;
         }
-        catch (Exception ex) when (ex.GetBaseException() is SqlException { Number: 1205 or 2601 or 2627 })
+        catch (Exception ex) when (ex.GetBaseException() is SqlException { Number: 1205 or 2601 or 2627 or 8115 })
         {
             await transaction.RollbackAsync(CancellationToken.None);
             context.ChangeTracker.Clear();
@@ -164,7 +168,9 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
             recibido > 9999999999999999.99m || decimal.Round(recibido.Value, 2) != recibido.Value))
             return new(false, Error: "Indica un monto recibido válido que cubra el saldo, con un máximo de dos decimales.");
         context.PagosFactura.Add(new PagoFactura { FacturaId = id, MetodoPagoId = metodoId,
-            FechaPago = DisponibilidadReserva.Ahora, Monto = saldo });
+            FechaPago = DisponibilidadReserva.Ahora, Monto = saldo,
+            MontoRecibido = metodo.Nombre == "Efectivo" ? recibido : saldo,
+            Vuelto = metodo.Nombre == "Efectivo" ? recibido!.Value - saldo : 0m });
         await context.SaveChangesAsync(ct);
         await tx.CommitAsync(ct);
         return new(true, metodo.Nombre == "Efectivo" ? recibido!.Value - saldo : null);
@@ -259,9 +265,14 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
 
     private static bool CantidadValida(decimal cantidad) => cantidad > 0 && cantidad <= 99999999m && decimal.Truncate(cantidad) == cantidad;
 
-    public Task<bool> AgregarProductoAsync(long id, int productoId, decimal cantidad, int usuarioId, CancellationToken ct)
+    private static bool PrecioValido(decimal? precio) => precio is null
+        || precio > 0 && precio <= 9999999999999999.99m && decimal.Round(precio.Value, 2) == precio;
+    private static string? LimpiarObservaciones(string? texto) => string.IsNullOrWhiteSpace(texto) ? null : texto.Trim();
+
+    public Task<bool> AgregarProductoAsync(long id, int productoId, decimal cantidad, int usuarioId, CancellationToken ct, decimal? precioUnitario = null, string? observaciones = null)
     {
-        if (!CantidadValida(cantidad)) return Task.FromResult(false);
+        if (!CantidadValida(cantidad) || !PrecioValido(precioUnitario) || observaciones?.Length > 700) return Task.FromResult(false);
+        var notas = LimpiarObservaciones(observaciones);
         return ModificarOrdenAsync(id, usuarioId, async (factura, token) =>
         {
             var producto = await context.Productos.AsNoTracking().SingleOrDefaultAsync(p => p.ProductoId == productoId && p.Activo, token);
@@ -270,10 +281,11 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
             if (factura.CanjeSeleccionado is { Modo: "P" } canje)
                 detalles = detalles.Where(d => canje.DetalleFacturaId.HasValue
                     ? d.DetalleFacturaId != canje.DetalleFacturaId.Value : d.Descuento == 0);
-            if (await detalles.AnyAsync(d => d.Cantidad == cantidad, token))
+            var precio = precioUnitario ?? producto.Precio;
+            if (await detalles.AnyAsync(d => d.Cantidad == cantidad && d.PrecioUnitario == precio && d.Observaciones == notas, token))
                 return true;
             context.DetallesFactura.Add(new DetalleFactura { FacturaId = id, TipoLinea = "P", ProductoId = productoId,
-                Descripcion = producto.Nombre, Cantidad = cantidad, PrecioUnitario = producto.Precio, PorcentajeImpuesto = 13m });
+                Descripcion = producto.Nombre, Cantidad = cantidad, PrecioUnitario = precio, Observaciones = notas, PorcentajeImpuesto = 13m });
             return true;
         }, ct);
     }
@@ -318,9 +330,9 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
             return true;
         }, ct);
 
-    public Task<bool> AgregarServicioAsync(long id, int servicioId, decimal cantidad, int usuarioId, CancellationToken ct)
+    public Task<bool> AgregarServicioAsync(long id, int servicioId, decimal cantidad, int usuarioId, CancellationToken ct, string? observaciones = null)
     {
-        if (!CantidadValida(cantidad)) return Task.FromResult(false);
+        if (!CantidadValida(cantidad) || observaciones?.Length > 700) return Task.FromResult(false);
         return ModificarOrdenAsync(id, usuarioId, async (factura, token) =>
         {
             var servicio = await context.SucursalServicios.AsNoTracking().Include(s => s.Servicio)
@@ -332,7 +344,8 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
             if (await context.DetallesFactura.AnyAsync(d => d.FacturaId == id && d.ServicioId == servicioId, token))
                 return false;
             context.DetallesFactura.Add(new DetalleFactura { FacturaId = id, TipoLinea = "S", ServicioId = servicioId,
-                Descripcion = servicio.Servicio.Nombre, Cantidad = cantidad, PrecioUnitario = precio, PorcentajeImpuesto = 13m });
+                Descripcion = servicio.Servicio.Nombre, Cantidad = cantidad, PrecioUnitario = precio,
+                Observaciones = LimpiarObservaciones(observaciones), PorcentajeImpuesto = 13m });
             return true;
         }, ct);
     }
@@ -356,7 +369,7 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
             var bloqueo = await context.Citas.Where(c => c.CitaId == citaId &&
                 c.Sucursal.Activa && c.Cliente.Activo && c.Vehiculo.Activo && c.Vehiculo.ClienteId == c.ClienteId &&
                 context.Facturas.Any(f => f.FacturaId == id && f.CitaId == c.CitaId && f.ClienteId == c.ClienteId && f.SucursalId == c.SucursalId) &&
-                (c.EstadoCita.Nombre == "Pendiente" || c.EstadoCita.Nombre == "Confirmada" || c.EstadoCita.Nombre == "Reprogramada")
+                (c.EstadoCita.Nombre == "Pendiente" || c.EstadoCita.Nombre == "Confirmada" || c.EstadoCita.Nombre == "Reprogramada" || c.EstadoCita.Nombre == "En proceso")
                 && context.Usuarios.Any(u => u.UsuarioId == usuarioId && u.Activo &&
                     (u.Rol.Nombre == "Administrador" || u.Rol.Nombre == "Encargado" && u.SucursalId == c.SucursalId && u.Sucursal!.Activa)))
                 .ExecuteUpdateAsync(s => s.SetProperty(c => c.FechaActualizacion, c => c.FechaActualizacion), ct);
@@ -376,7 +389,7 @@ public sealed class FacturaRepository(WashLabsDbContext context) : IFacturaRepos
             await transaction.CommitAsync(ct);
             return true;
         }
-        catch (Exception ex) when (ex.GetBaseException() is SqlException { Number: 1205 or 2601 or 2627 })
+        catch (Exception ex) when (ex.GetBaseException() is SqlException { Number: 1205 or 2601 or 2627 or 8115 })
         {
             await transaction.RollbackAsync(CancellationToken.None);
             context.ChangeTracker.Clear();

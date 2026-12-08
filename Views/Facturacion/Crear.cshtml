@@ -67,6 +67,11 @@
                             }
                         </select><output class="washlabs-price" data-emision-precio></output></div>
                         <div><label asp-for="Solicitud.Lineas[i].Cantidad">@T["Cantidad"]</label><input asp-for="Solicitud.Lineas[i].Cantidad" type="number" min="0" max="99999999" step="1" required /></div>
+                        @if (!canje)
+                        {
+                            <div><label asp-for="Solicitud.Lineas[i].PrecioUnitario">@T["Precio unitario (opcional)"]</label><input asp-for="Solicitud.Lineas[i].PrecioUnitario" type="number" min="0.01" max="9999999999999999.99" step="0.01" data-emision-price /></div>
+                        }
+                        <div><label asp-for="Solicitud.Lineas[i].Observaciones">@T["Observaciones"]</label><textarea asp-for="Solicitud.Lineas[i].Observaciones" rows="2" maxlength="700"></textarea></div>
                         <button type="button" class="billing-inline-button billing-remove" data-emision-quitar>@T["Quitar línea"]</button>
                         <output class="billing-preview" data-emision-subtotal aria-live="polite"></output>
                     </div>

@@ -43,3 +43,16 @@ credentials.*.json
 [Dd]esktop.ini
 [Tt]humbs.db
 .DS_Store
+
+# Material local que no forma parte de la entrega del codigo
+*.[sS][qQ][lL]
+*.[mM][dD]
+**/[dD][oO][cC][sS]/
+**/[sS][cC][rR][iI][pP][tT][sS]/
+**/[tT][eE][sS][tT]/
+**/[tT][eE][sS][tT][sS]/
+**/[nN][oO][dD][eE]_[mM][oO][dD][uU][lL][eE][sS]/
+/.agents/
+/.codex/
+/NuGet.Config
+/Mappers/Evidencias/
